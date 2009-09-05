@@ -1,0 +1,36 @@
+hardstatus      alwayslastline "%{= mW}%H%{-}: %-Lw%n%f# %{= bW}%t%{-}%+Lw %=%l %{= ck}%Y-%m-%d %c%{-}"
+                        # hostname, window title, right aligned current load and timestamp, with colour
+altscreen       on      # enable switching to alternate screen
+deflogin        off     # no login shells
+defscrollback   5000    # scrollback buffer
+escape          `~      # use Ctrl-E for screen shortcuts
+startup_message off     # don't display annoying startup message
+screen          0       # initialise 1 screen
+#term            "xterm-256color"
+#termcap         xterm ':ds@:XT:Co#256:AB=\E[48;5;%dm:AF=\E[38;5;%dm:ti@:te@':
+#termcap         rxvt ':ds@:XT:Co#256:AB=\E[48;5;%dm:AF=\E[38;5;%dm:ti@:te@':
+#termcap         screen-256color ':ds@:XT:Co#256:AB=\E[48;5;%dm:AF=\E[38;5;%dm:ti@:te@':
+#terminfo        xterm ":ds@:XT:Co#256:AB=\E[4%?%p1%{15}%>%t8;5;%;%p1%dm:AF=\E[3%?%p1%{15}%>%t8;5;%;%p1%dm:ti@:te@:"
+#terminfo        screen-256color ":ds@:XT:Co#256:AB=\E[4%?%p1%{15}%>%t8;5;%;%p1%dm:AF=\E[3%?%p1%{15}%>%t8;5;%;%p1%dm:ti@:te@:"
+
+#term "screen.linux"
+attrcolor b ".I"
+termcapinfo xterm 'Co#256:AB=\E[48;5;%dm:AF=\E[38;5;%dm'
+termcapinfo rxvt-unicode 'Co#256:AB=\E[48;5;%dm:AF=\E[38;5;%dm'
+defbce "on"
+
+bindkey "^[[23~" select 0
+bindkey -k k1    select 1
+bindkey -k k2    select 2
+bindkey -k k3    select 3
+bindkey -k k4    select 4
+bindkey -k k5    select 5
+bindkey -k k6    select 6
+bindkey -k k7    select 7
+bindkey -k k8    select 8
+bindkey -k k9    select 9
+bindkey -k k0    select 10
+
+bindkey "^[`"    other
+
+bind m screen mocp

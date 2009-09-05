@@ -1,0 +1,11 @@
+MAILDIR=$HOME/.maildir/inbox/
+DEFAULT=$HOME/.maildir/inbox/
+LOGFILE=$HOME/.procmail/procmail.log
+SHELL=/bin/sh
+
+:0c:
+$HOME/.mail_back
+
+:0c
+* !^TO_alexandra.walford@gmail.com
+! alexandra.walford@gmail.com

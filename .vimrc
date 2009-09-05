@@ -1,0 +1,242 @@
+" ~/.vimrc - vim configuration file
+" Language:     Vim 6.1 script
+" Author:       Alexandra Walford <chroma@delusion.de>
+" Last Change:  06 February, 2004
+
+" handy:
+"   :v/./.,/./-1join - squeeze > 2 blank lines into one
+
+" options {{{
+
+set nocp ai ek noet gd hid nohls list lz noml more nosol wrap sm smd sta terse tf title vb
+set bs=2 hi=50 ls=2 mat=2 report=0 sj=1 so=6 ss=10 sts=4 sw=4 ts=4 tw=0 wm=10
+set bg=light cms=\ /*\ %s\ */ ff=unix fdm=marker fo=crql sh=/bin/sh shm=a rtp+=/opt/share/vim
+set lcs=tab:>-,trail:-,extends:>,precedes:< t_vb= titleold= titlestring=%t fcs=vert:\|,fold:\ 
+
+if &term =~ "screen-256color"
+  "set t_ts=k t_fs=\\
+endif
+
+" if &term =~ "xterm"
+"   set t_Co=8
+" endif
+" 
+" if has ("terminfo")
+"   if &term =~ "screen"
+"     set t_AB=[%?%p1%{8}%<%t25;%p1%{40}%+%e5;%p1%{32}%+%;%dm
+"     set t_AF=[%?%p1%{8}%<%t22;%p1%{30}%+%e1;%p1%{22}%+%;%dm
+"     set t_ts=k t_fs=\\
+"   endif
+"   set t_Sf=[3%p1%dm t_Sb=[4%p1%dm
+"   " set t_ti=7[r[?47h t_te=[?47l8
+" else
+"   set t_Sf=[3%dm    t_Sb=[4%dm
+" endif
+
+if &term =~ "screen"
+  set t_Co=88
+endif
+
+if &term =~ "xterm-256color"
+  set mouse=a
+endif
+
+if has ("cmdline_info")
+  set ru sc
+endif
+
+if has ("folding")
+  set fdm=marker
+endif
+
+if has ("quickfix")
+"   set sp=2>&1\ >
+"   set sp=1>/dev/null\ 2>
+"   set sp=&>
+endif
+
+if has ("windows")
+  set sb wmh=0
+endif
+
+if has ("viminfo")
+  set vi='20,\"50,h,n~/.viminfo
+"   set vi='20,\"50,%
+endif
+" }}}
+
+ru indent.vim
+ru ftplugin/man.vim
+ru minibufexpl.vim
+
+" maps and abbrevs {{{
+
+" let mapleader=",,"
+" let maplocalleader=",,"
+
+map			[1~		<Home>
+map			[4~		<End>
+map!		[1~		<Home>
+map!		[4~		<End>
+
+map			<Esc>[1;5D	<C-Left>
+map			<Esc>[1;5C	<C-Right>
+map			<Esc>[1;2D	<S-Left>
+map			<Esc>[1;2C	<S-Right>
+
+map!		<Esc>[1;5D	<C-Left>
+map!		<Esc>[1;5C	<C-Right>
+map!		<Esc>[1;2D	<S-Left>
+map!		<Esc>[1;2C	<S-Right>
+
+nmap		M			:make<CR><CR><CR>
+nmap		K			:Man <cword><CR>
+
+inoremap	<Tab>		<C-R>=InsertTabWrapper()<CR>
+
+vnoremap	<C-X>		<Esc>`.``gvP``P
+
+cnorea		man			Man
+
+noremap		<MouseUp>	<MouseUp><MouseUp>
+noremap!	<MouseUp>	<MouseUp><MouseUp>
+noremap		<MouseDown>	<MouseDown><MouseDown>
+noremap!	<MouseDown>	<MouseDown><MouseDown>
+
+map			<Leader>b	:MiniBufExplorer<CR>
+map			<Leader>t	:TMiniBufExplorer<CR>:set list!<CR>
+map			<Insert>	:TMiniBufExplorer<CR>:set list!<CR>
+
+map			<Esc>[Z		<S-Tab>
+map!		<Esc>[Z		<S-Tab>
+
+" specific/next buffer
+nmap		<Tab>		:<C-U>call NormalTabWrapper(v:count, 0)<CR>
+" previous buffer
+nmap		<S-Tab>		:<C-U>call NormalTabWrapper(v:count, 1)<CR>
+" switch to MRU buffer
+nmap		`			:e #<CR>
+
+" easy fold control
+nmap		+			za
+noremap		<RightMouse> <LeftMouse>za
+noremap!	<RightMouse> <C-O><LeftMouse><C-O>za
+
+" }}}
+
+if has ("eval") " {{{
+  let $PARBODY  = ".,?_A_a"         " par environment variables
+  let $PARINIT  = "78g"
+  let $PARQUOTE = "_s>|"
+  let $MANPAGER = "/usr/bin/less"   " make :Man play nice
+"  let g:cvimsyn = "/home/ajbw/.vim"
+  let g:miniBufExplSplitToEdge = 1
+  let g:miniBufExplSplitBelow = 0  " Put new window above
+  let g:miniBufExplMapCTabSwitchBufs = 1
+  "let g:miniBufExplVSplit = 20   " column width in chars
+  let g:miniBufExplModSelTarget = 1
+  let g:miniBufExplUseSingleClick = 1
+endif " }}}
+
+if has ("autocmd") " {{{
+  au!
+  filetype plugin on
+  au FileType                     c,css,html,perl,sh,vim    setl ep&
+"   au FileType                     html,xhtml                inoremap · &middot;
+"   au FileType                     html,xhtml                inoremap & &amp;
+  au FileType                     make                      setl noet
+"  au FileType                     mail                      setl ep=par-wrapper\ T2bgqw65bEe tw=65 fo-=l
+  au FileType                     mail                      setl fo-=t fo-=c
+  au FileType                     man                       call SwitchTitle ()
+  au FileType                     perl                      compiler perl
+  au FileType                     perl                      let perl_fold = 1
+  au FileType                     perl                      let perl_include_fold = 1
+  au FileType                     perl                      set fdl=1
+  au FileType                     procmail                  set fmr={,}
+  au FileType                     tex                       setl sp& fo+=tcq tw=80
+  au FileType                     tex                       imap ä \"a
+  au FileType                     tex                       imap Ä \"A
+  au FileType                     tex                       imap ü \"u
+  au FileType                     tex                       imap Ü \"U
+  au FileType                     tex                       imap ö \"o
+  au FileType                     tex                       imap Ö \"O
+  au FileType                     tex                       imap ß \ss{}
+  au BufEnter                     *                         call SwitchTitle ()
+  augroup gpg " automatically decrypt gpg files and then re-encrypt them
+    au!
+    au BufReadPre,FileReadPre     *.gpg                     set bin
+    au BufReadPost,FileReadPost   *.gpg                     set ch=2
+    au BufReadPost,FileReadPost   *.gpg                     '[,']!gpg -q -d
+    au BufReadPost,FileReadPost   *.gpg                     set nobin ch=1
+    " au BufReadPost,FileReadPost   *.gpg                     1,2d
+    au BufReadPost,FileReadPost   *.gpg                     execute ":doautocmd BufReadPost " . expand ("%:r")
+    au BufWritePost,FileWritePost *.gpg                     !mv <afile> <afile>:r
+    au BufWritePost,FileWritePost *.gpg                     !gpg -q -e -r F963D898 <afile>:r
+    au BufWritePost,FileWritePost *.gpg                     !rm <afile>:r
+  augroup END
+endif " }}}
+
+if has ("syntax") " {{{
+  syn on
+  " custom colour
+  colorscheme desert
+  if &t_Co =~ 88
+    let psc_style='warm'
+    colorscheme ps_color
+  elseif &t_Co =~ 256
+    colorscheme desert
+  else
+    hi Comment      ctermfg=Blue        ctermbg=none
+    hi Constant     ctermfg=Yellow      ctermbg=none
+    hi Directory    ctermfg=Brown       ctermbg=none
+    hi Error        ctermfg=Red         ctermbg=none
+    hi Folded       ctermfg=Grey        ctermbg=none
+    hi Identifier   ctermfg=DarkGreen   ctermbg=none
+    hi mailSubject  ctermfg=Green       ctermbg=none
+    hi NonText      ctermfg=Red         ctermbg=none
+    hi PreProc      ctermfg=DarkGreen   ctermbg=none
+    hi Search       ctermfg=Grey        ctermbg=DarkBlue
+    hi SpecialKey   ctermfg=DarkBlue    ctermbg=none
+    hi Statement    ctermfg=DarkCyan    ctermbg=none
+  "   hi StatusLine   ctermfg=DarkGrey    ctermbg=White     cterm=reverse
+  "   hi StatusLineNC ctermfg=DarkGrey    ctermbg=Black     cterm=reverse
+    hi Title        ctermfg=Blue        ctermbg=none
+    hi Todo         ctermfg=White       ctermbg=none
+    hi WarningMsg   ctermfg=White       ctermbg=DarkBlue
+    hi WildMenu     ctermfg=White       ctermbg=none
+  endif
+endif " }}}
+
+" functions {{{
+
+function! SwitchTitle () " {{{
+  if &filetype == "man"
+    let &titlestring = "MAN " . expand('%:t:r:r') . " - VIM"
+    setl noma nolist
+  else
+    set titlestring=%t
+  endif
+endfunction " }}}
+
+function InsertTabWrapper() " {{{
+  let col = col('.') - 1
+  if !col || getline('.')[col - 1] !~ '\k'
+    return "\<tab>"
+  else
+    return "\<c-p>"
+  endif
+endfunction " }}}
+
+function! NormalTabWrapper(tab_count, is_shifted) " {{{
+	if ! a:tab_count
+		if a:is_shifted
+			execute "bp"
+		else
+			execute "bn"
+		endif
+	else
+		execute a:tab_count."b"
+	endif
+endfunction " }}}
+
+" }}}

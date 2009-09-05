@@ -1,0 +1,122 @@
+#!/bin/zsh
+
+umask u=rwx,g=rwx
+
+eval `dircolors ~/.dir_colors`
+
+LS_OPTIONS=($LS_OPTIONS "--color=auto" "-F" "-b" "-T" "0")
+
+alias ls="/bin/ls $LS_OPTIONS"
+
+function _d() {
+	date +%Y-%m-%d
+}
+
+function _dy() {
+	date -d yesterday +%Y-%m-%d
+}
+
+function _dt() {
+	date +"%F %R"
+}
+
+# Completion
+
+zstyle ':completion:*:default' list-colors ${(s.:.)LS_COLORS}
+autoload -U compinit; compinit
+
+if [ -x /etc/profile.d/prompt.sh ]; then
+    . /etc/profile.d/prompt.sh # get nice prompts even when it's not a login shell
+else
+    PS1='$ '
+    PS2='> '
+    case "$SHELL" in
+      /bin/pdksh)
+        PS1='! $ '
+      ;;
+      /bin/ksh)
+        PS1='! ${PWD/#$HOME/~}$ '
+      ;;
+      /bin/zsh)
+        job_count="%(1j. %{[1;31m%}%j%{[0m%}.)"
+        PS1='%{[0m%}%n@%m:%~'$job_count' %{%(!.[0;31m.[0;32m)%}%#> %{[0m%}'
+        case "$TERM" in
+          screen*|xterm-256color)
+            PS1="%{k%n:%(3~|%-1~/.../%1~|%~)\\%}$PS1"
+            ;;
+          rxvt*|xterm*)
+            PS1="%{]0;%n@%m:%~%}$PS1"
+            ;;
+        esac
+        PS2="%_> "
+      ;;
+      /bin/ash)
+        PS1='$ '
+      ;;
+      *)
+        case "`id -u`" in
+          0)
+            colour="0;31m"
+            ;;
+          *)
+            colour="0;32m"
+            ;;
+        esac
+        case "$TERM" in
+          rxvt*|xterm*)
+            PS1="\[\e]0;\u@\h:\w\a\[\e[0m\]\u@\h:\w \[\e[$colour\]\\$> \[\e[0m\]"
+            ;;
+          screen*)
+            PS1="\[\ek\u:\W\e\\\\\]\[\e[0m\]\u@\h:\w \[\e[$colour\]\\$> \[\e[0m\]"
+            ;;
+          *)
+            PS1="\[\e[0m\]\u@\h:\w \[\e[$colour\]\\$> \[\e[0m\]"
+            ;;
+        esac
+        unset colour
+      ;;
+    esac
+    export PS1 PS2
+fi
+
+# Key bindings
+
+bindkey -v
+
+bindkey -a j        vi-down-line-or-history \
+                  vi-down-line-or-history \
+           "[6~"  vi-down-line-or-history
+bindkey -v        vi-down-line-or-history \
+           "[6~"  vi-down-line-or-history
+
+bindkey -a k        vi-up-line-or-history \
+                  vi-up-line-or-history \
+           "[5~"  vi-up-line-or-history
+bindkey -v        vi-up-line-or-history \
+           "[5~"  vi-up-line-or-history
+
+bindkey -v        backward-delete-char
+bindkey -v        backward-delete-char
+
+bindkey -a "[3~"  vi-delete-char
+bindkey -v "[3~"  vi-delete-char
+
+bindkey -a "[1~"  vi-beginning-of-line
+bindkey -v "[1~"  vi-beginning-of-line
+
+bindkey -a "[4~"  vi-end-of-line
+bindkey -v "[4~"  vi-end-of-line
+
+bindkey -a "[2~"  vi-insert
+bindkey -v "[2~"  overwrite-mode
+
+bindkey -a u        undo
+bindkey -a U        redo
+
+bindkey -a        history-incremental-search-backward
+bindkey -v        history-incremental-search-backward
+
+bindkey -a /        history-incremental-search-backward
+
+alias asdf="echo 'Switching to Dvorak layout; type aoeu to revert to Qwerty'; xmodmap ~/.xmodmap/dvorak"
+alias aoeu="echo 'Switching to Qwerty layout; type asdf to revert to Dvorak'; xmodmap ~/.xmodmap/qwerty"
