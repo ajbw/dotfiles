@@ -27,4 +27,4 @@ HISTSIZE=500; SAVEHIST=$HISTSIZE
 if [ "`id -u`" -eq 0 ]; then
   export PATH="$PATH:/sbin:/usr/sbin:/usr/local/sbin:/opt/sbin"
 fi
-export PATH="$PATH:$HOME/bin:/opt/bin"
+export PATH="$PATH:/opt/bin:$HOME/bin"
