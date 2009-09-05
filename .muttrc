@@ -1,0 +1,63 @@
+mailboxes =INBOX
+
+set alias_file		= ~/.mutt/aliases
+set edit_headers	= yes
+set editor			= vim
+set fast_reply		= yes
+set tunnel			= 'ssh -Cq carbon.synarch.net "/usr/sbin/dovecot -c /etc/dovecot/dovecot.conf --exec-mail imap"'
+set folder			= imap://carbon/
+set mbox			= imap://carbon/
+set spoolfile		= imap://carbon/
+set imap_idle		= yes
+set header_cache	= ~/.mutt/headers
+set realname		= 'Alexandra Walford'
+set from			= 'alexandra@walford.id.au'
+set postponed		= ~/.mutt/postponed
+set sendmail		= 'ssh -qC carbon.synarch.net /usr/sbin/sendmail -oem -oi'
+set sort			= threads
+set sort_aux		= last-date-received
+set index_format	= '%Z %[%d %b %H:%M] %-15.15L %?M?+& ? %s%*  (%?l?%4l&%4c?)'
+#set xterm_set_titles	= yes
+#set xterm_title		= 'mutt: %n'
+#set xterm_icon		= 'mutt: %n'
+set record			= '=INBOX'
+set attribution		= 'On %{%e %b %Y at %H:%M}, %n wrote:'
+
+unset signature
+
+ignore   *
+unignore from date subject to cc
+
+bind index ^ imap-fetch-mail
+bind index G last-entry
+bind generic G last-entry
+
+macro index <ESC>1 '<limit>~F | ~N | ~O<enter>'
+macro index <ESC>0 '<limit>~A<enter>'
+
+auto_view text/html
+
+source $alias_file
+
+# Colors
+
+color attachment brightmagenta default
+color error      brightred     default
+color hdrdefault magenta       default
+color header     brightmagenta default "^(from|subject|to|date):"
+color indicator  brightwhite   blue
+color markers    brightcyan    default
+color message    brightcyan    default
+color normal     default       default
+color quoted     brightblue    default
+color search     default       green
+color signature  red           default
+color status     brightwhite   cyan
+color tilde      blue          default
+color tree       magenta       default
+
+color index      magenta       default   ~p
+color index      brightmagenta default   ~N
+color index      brightmagenta default   ~O
+color index      brightblue    default   ~F
+color index      black         default   ~P
