@@ -8,18 +8,6 @@ LS_OPTIONS=($LS_OPTIONS "--color=auto" "-F" "-b" "-T" "0")
 
 alias ls="/bin/ls $LS_OPTIONS"
 
-function _d() {
-	date +%Y-%m-%d
-}
-
-function _dy() {
-	date -d yesterday +%Y-%m-%d
-}
-
-function _dt() {
-	date +"%F %R"
-}
-
 # Completion
 
 zstyle ':completion:*:default' list-colors ${(s.:.)LS_COLORS}
