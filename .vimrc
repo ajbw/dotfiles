@@ -184,26 +184,29 @@ if has ("syntax") " {{{
     let psc_style='warm'
     colorscheme ps_color
   elseif &t_Co =~ 256
-    colorscheme desert
+    let psc_style='warm'
+    colorscheme ps_color
   else
-    hi Comment      ctermfg=Blue        ctermbg=none
-    hi Constant     ctermfg=Yellow      ctermbg=none
-    hi Directory    ctermfg=Brown       ctermbg=none
-    hi Error        ctermfg=Red         ctermbg=none
-    hi Folded       ctermfg=Grey        ctermbg=none
-    hi Identifier   ctermfg=DarkGreen   ctermbg=none
-    hi mailSubject  ctermfg=Green       ctermbg=none
-    hi NonText      ctermfg=Red         ctermbg=none
-    hi PreProc      ctermfg=DarkGreen   ctermbg=none
-    hi Search       ctermfg=Grey        ctermbg=DarkBlue
-    hi SpecialKey   ctermfg=DarkBlue    ctermbg=none
-    hi Statement    ctermfg=DarkCyan    ctermbg=none
-  "   hi StatusLine   ctermfg=DarkGrey    ctermbg=White     cterm=reverse
-  "   hi StatusLineNC ctermfg=DarkGrey    ctermbg=Black     cterm=reverse
-    hi Title        ctermfg=Blue        ctermbg=none
-    hi Todo         ctermfg=White       ctermbg=none
-    hi WarningMsg   ctermfg=White       ctermbg=DarkBlue
-    hi WildMenu     ctermfg=White       ctermbg=none
+    let psc_style='warm'
+    colorscheme ps_color
+    "hi Comment      ctermfg=Blue        ctermbg=none
+    "hi Constant     ctermfg=Yellow      ctermbg=none
+    "hi Directory    ctermfg=Brown       ctermbg=none
+    "hi Error        ctermfg=Red         ctermbg=none
+    "hi Folded       ctermfg=Grey        ctermbg=none
+    "hi Identifier   ctermfg=DarkGreen   ctermbg=none
+    "hi mailSubject  ctermfg=Green       ctermbg=none
+    "hi NonText      ctermfg=Red         ctermbg=none
+    "hi PreProc      ctermfg=DarkGreen   ctermbg=none
+    "hi Search       ctermfg=Grey        ctermbg=DarkBlue
+    "hi SpecialKey   ctermfg=DarkBlue    ctermbg=none
+    "hi Statement    ctermfg=DarkCyan    ctermbg=none
+  " "  hi StatusLine   ctermfg=DarkGrey    ctermbg=White     cterm=reverse
+  " "  hi StatusLineNC ctermfg=DarkGrey    ctermbg=Black     cterm=reverse
+    "hi Title        ctermfg=Blue        ctermbg=none
+    "hi Todo         ctermfg=White       ctermbg=none
+    "hi WarningMsg   ctermfg=White       ctermbg=DarkBlue
+    "hi WildMenu     ctermfg=White       ctermbg=none
   endif
 endif " }}}
 
