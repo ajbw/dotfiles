@@ -25,3 +25,10 @@ XTerm*color14:				#34E2E2
 XTerm*color7:				#D3D7CF
 XTerm*color15:				#EEEEEC
 XTerm*charClass:			33:48,37:48,45-47:48,38:48
+URxvt.font: xft:Bitstream Vera Sans Mono:pixelsize=9
+URxvt.transparent: true
+URxvt.shading: 25
+URxvt.background: rgb:202/202/202
+URxvt.foreground: grey
+URxvt.scrollBar: false
+URxvt.color12: CornflowerBlue
