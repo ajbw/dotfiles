@@ -153,7 +153,8 @@ if has ("autocmd") " {{{
   au FileType                     perl                      let perl_include_fold = 1
   au FileType                     perl                      set fdl=1
   au FileType                     procmail                  set fmr={,}
-  au FileType                     tex                       setl sp& fo+=tcq tw=80
+  au FileType                     tex                       setl sp& fo+=tcq tw=80 nolist lbr spell spelllang=en_uk
+  au FileType                     tex                       hi SpellBad ctermfg=Red ctermbg=none
   au FileType                     tex                       imap ä \"a
   au FileType                     tex                       imap Ä \"A
   au FileType                     tex                       imap ü \"u
@@ -161,6 +162,10 @@ if has ("autocmd") " {{{
   au FileType                     tex                       imap ö \"o
   au FileType                     tex                       imap Ö \"O
   au FileType                     tex                       imap ß \ss{}
+  au FileType                     tex                       map k gk
+  au FileType                     tex                       map j gj
+  au FileType                     tex                       map $ g$
+  au FileType                     tex                       map 0 g0
   au BufEnter                     *                         call SwitchTitle ()
   augroup gpg " automatically decrypt gpg files and then re-encrypt them
     au!
