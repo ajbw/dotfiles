@@ -153,7 +153,7 @@ if has ("autocmd") " {{{
   au FileType                     perl                      let perl_include_fold = 1
   au FileType                     perl                      set fdl=1
   au FileType                     procmail                  set fmr={,}
-  au FileType                     tex                       setl sp& fo+=tcq tw=80 nolist lbr spell spelllang=en_uk
+  au FileType                     tex                       setl sp& fo+=tcq tw=80 nolist lbr spell spelllang=en_uk dy=lastline
   au FileType                     tex                       hi SpellBad ctermfg=Red ctermbg=none
   au FileType                     tex                       imap ä \"a
   au FileType                     tex                       imap Ä \"A
