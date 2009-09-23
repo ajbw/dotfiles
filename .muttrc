@@ -2,13 +2,14 @@ mailboxes =INBOX
 
 set alias_file			= ~/.mutt/aliases
 set attribution			= 'On %{%e %b %Y at %H:%M}, %n wrote:'
+set collapse_unread		= no
 set edit_headers		= yes
 set editor				= vim
 set fast_reply			= yes
 set from				= 'alexandra@walford.id.au'
 set header_cache		= ~/.mutt/headers
 set imap_idle			= yes
-set index_format		= '%Z %[%d %b %H:%M] %-15.15L %?M?+& ? %s%*  (%?l?%4l&%4c?)'
+set index_format		= '%Z %[%d %b %H:%M] %-15.15L %?M?+& ? %s%*  (%?M?+%3M&%4c?)'
 set narrow_tree			= yes
 set pager_index_lines	= 6
 set postponed			= ~/.mutt/postponed
@@ -36,6 +37,8 @@ macro index <ESC>1 '<limit>~F | ~N | ~O<enter>'
 macro index <ESC>0 '<limit>~A<enter>'
 
 auto_view text/html
+
+folder-hook . 'push <collapse-all>'
 
 source $alias_file
 
