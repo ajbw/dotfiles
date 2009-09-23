@@ -14,15 +14,16 @@ set narrow_tree			= yes
 set pager_index_lines	= 6
 set postponed			= ~/.mutt/postponed
 set realname			= 'Alexandra Walford'
-set record				= '=INBOX'
 set sort				= threads
 set sort_aux			= last-date-received
 
+set tunnel				= 'ssh -Cq carbon.synarch.net "/usr/sbin/dovecot -c /etc/dovecot/dovecot.conf --exec-mail imap"'
+set sendmail			= 'ssh -qC carbon.synarch.net /usr/sbin/sendmail -oem -oi'
+
 set folder				= imap://carbon/
 set mbox				= imap://carbon/
-set sendmail			= 'ssh -qC carbon.synarch.net /usr/sbin/sendmail -oem -oi'
 set spoolfile			= imap://carbon/
-set tunnel				= 'ssh -Cq carbon.synarch.net "/usr/sbin/dovecot -c /etc/dovecot/dovecot.conf --exec-mail imap"'
+set record				= imap://carbon/
 
 unset signature
 
@@ -59,7 +60,6 @@ color status     brightwhite   cyan
 color tilde      blue          default
 color tree       magenta       default
 
-color index      magenta       default   ~p
 color index      brightmagenta default   ~N
 color index      brightmagenta default   ~O
 color index      black         default   ~P
