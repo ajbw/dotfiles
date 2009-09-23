@@ -22,6 +22,7 @@ set index_format	= '%Z %[%d %b %H:%M] %-15.15L %?M?+& ? %s%*  (%?l?%4l&%4c?)'
 #set xterm_icon		= 'mutt: %n'
 set record			= '=INBOX'
 set attribution		= 'On %{%e %b %Y at %H:%M}, %n wrote:'
+set narrow_tree		= yes
 
 unset signature
 
