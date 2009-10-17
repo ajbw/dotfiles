@@ -24,3 +24,6 @@ bindkey -k k9    select 9
 bindkey -k k0    select 10
 
 bindkey "^[`"    other
+
+bind    ^x
+bind    .
