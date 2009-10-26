@@ -3,6 +3,7 @@ mailboxes =INBOX
 set alias_file			= ~/.mutt/aliases
 set attribution			= 'On %{%e %b %Y at %H:%M}, %n wrote:'
 set collapse_unread		= no
+set confirmappend		= no
 set edit_headers		= yes
 set editor				= vim
 set fast_reply			= yes
