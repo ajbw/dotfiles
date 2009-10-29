@@ -12,12 +12,14 @@ set from				= 'alexandra@walford.id.au'
 set header_cache		= ~/.mutt/headers
 set imap_idle			= yes
 set index_format		= '%Z %[%F %H:%M] %-15.15L %?M?+& ? %s%*  (%?M?+%3M&%4c?)'
+set mail_check			= 15
 set narrow_tree			= yes
 set pager_index_lines	= 6
 set postponed			= ~/.mutt/postponed
 set realname			= 'Alexandra Walford'
 set sort				= threads
 set sort_aux			= last-date-received
+set timeout				= 15
 
 set tunnel				= 'ssh -Cq carbon.synarch.net "/usr/sbin/dovecot -c /etc/dovecot/dovecot.conf --exec-mail imap"'
 set sendmail			= 'ssh -qC carbon.synarch.net /usr/sbin/sendmail -oem -oi'
