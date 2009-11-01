@@ -11,6 +11,7 @@ set header_cache		= ~/.mutt/headers
 set imap_idle			= yes
 set index_format		= '%Z %[%F %H:%M] %-15.15L %?M?+& ? %s%*  (%?M?+%3M&%4c?)'
 set mail_check			= 15
+set message_cachedir	= ~/.mutt/body
 set narrow_tree			= yes
 set pager_index_lines	= 6
 set postponed			= ~/.mutt/postponed
