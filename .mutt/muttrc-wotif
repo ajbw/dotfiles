@@ -1,0 +1,14 @@
+source ~/.muttrc
+
+set sendmail				= '/usr/sbin/sendmail -oem -oi'
+set folder					= imap://webmail.wotifgroup.com/
+set mbox					= imap://webmail.wotifgroup.com/
+set spoolfile				= imap://webmail.wotifgroup.com/
+set record					= imap://webmail.wotifgroup.com/archive
+set imap_user				= awalford
+set imap_check_subscribed	= yes
+set query_command			= ~/.mutt/mutt-ldap.pl
+set sig_dashes				= no
+set signature				= ~/.signature
+
+save-hook . imap://webmail.wotifgroup.com/archive

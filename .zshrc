@@ -8,6 +8,9 @@ LS_OPTIONS=($LS_OPTIONS "--color=auto" "-F" "-b" "-T" "0")
 
 alias ls="/bin/ls $LS_OPTIONS"
 
+alias mutt="/usr/bin/mutt -F ~/.mutt/muttrc-synarch"
+alias muttw="/usr/bin/mutt -F ~/.mutt/muttrc-wotif"
+
 # Completion
 
 zstyle ':completion:*:default' list-colors ${(s.:.)LS_COLORS}

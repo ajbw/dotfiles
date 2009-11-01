@@ -1,0 +1,17 @@
+source ~/.muttrc
+
+mailboxes =INBOX
+
+set from				= 'alexandra@walford.id.au'
+
+set tunnel				= 'ssh -Cq carbon.synarch.net "/usr/sbin/dovecot -c /etc/dovecot/dovecot.conf --exec-mail imap"'
+set sendmail			= 'ssh -qC carbon.synarch.net /usr/sbin/sendmail -oem -oi'
+
+set folder				= imap://carbon/
+set mbox				= imap://carbon/
+set spoolfile			= imap://carbon/
+set record				= imap://carbon/archive
+
+save-hook . imap://carbon/archive
+
+unset signature

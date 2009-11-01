@@ -1,5 +1,3 @@
-mailboxes =INBOX
-
 set alias_file			= ~/.mutt/aliases
 set attribution			= 'On %{%e %b %Y at %H:%M}, %n wrote:'
 set beep_new			= yes
@@ -9,7 +7,6 @@ set delete				= yes
 set edit_headers		= yes
 set editor				= vim
 set fast_reply			= yes
-set from				= 'alexandra@walford.id.au'
 set header_cache		= ~/.mutt/headers
 set imap_idle			= yes
 set index_format		= '%Z %[%F %H:%M] %-15.15L %?M?+& ? %s%*  (%?M?+%3M&%4c?)'
@@ -21,18 +18,6 @@ set realname			= 'Alexandra Walford'
 set sort				= threads
 set sort_aux			= last-date-received
 set timeout				= 15
-
-set tunnel				= 'ssh -Cq carbon.synarch.net "/usr/sbin/dovecot -c /etc/dovecot/dovecot.conf --exec-mail imap"'
-set sendmail			= 'ssh -qC carbon.synarch.net /usr/sbin/sendmail -oem -oi'
-
-set folder				= imap://carbon/
-set mbox				= imap://carbon/
-set spoolfile			= imap://carbon/
-set record				= imap://carbon/archive
-
-save-hook . imap://carbon/archive
-
-unset signature
 
 ignore   *
 unignore from date subject to cc
