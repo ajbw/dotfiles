@@ -6,6 +6,6 @@ SHELL=/bin/sh
 :0c:
 $HOME/.mail_back
 
-:0c
-* !^TO_alexandra.walford@gmail.com
-! alexandra.walford@gmail.com
+#:0c
+#* !^TO_alexandra.walford@gmail.com
+#! alexandra.walford@gmail.com
