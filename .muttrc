@@ -12,11 +12,14 @@ set imap_idle			= yes
 set index_format		= '%Z %[%F %H:%M] %-15.15L %?M?+& ? %s%*  (%?M?+%3M&%4c?)'
 set mail_check			= 15
 set markers				= no
+set menu_context		= 6
 set message_cachedir	= ~/.mutt/body
 set narrow_tree			= yes
+set pager_context		= 6
 set pager_index_lines	= 6
 set postponed			= ~/.mutt/postponed
 set realname			= 'Alexandra Walford'
+set search_context		= 6
 set sleep_time			= 0
 set sort				= threads
 set sort_aux			= last-date-received
@@ -35,6 +38,8 @@ folder-hook . 'push <collapse-all>'
 
 macro index  a <save-message>=archive<enter><sync-mailbox>
 macro pager  a <save-message>=archive<enter><sync-mailbox>
+
+macro index  M <tag-pattern>~N<enter><tag-prefix-cond><toggle-new><tag-prefix-cond><tag-entry>
 
 source $alias_file
 
@@ -59,3 +64,4 @@ color index      brightmagenta default   ~N
 color index      brightmagenta default   ~O
 color index      black         default   ~P
 color index      brightblue    default   ~F
+color index      red           default   '~h "urn:content-classes:calendarmessage"'
