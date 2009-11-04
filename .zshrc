@@ -32,7 +32,7 @@ else
         job_count="%(1j. %{[1;31m%}%j%{[0m%}.)"
         PS1='%{[0m%}%n@%m:%~'$job_count' %{%(!.[0;31m.[0;32m)%}%#> %{[0m%}'
         case "$TERM" in
-          screen*|xterm-256color)
+          screen*)
             PS1="%{k%n:%(3~|%-1~/.../%1~|%~)\\%}$PS1"
             ;;
           rxvt*|xterm*)
