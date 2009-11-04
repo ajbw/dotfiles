@@ -4,11 +4,10 @@ deflogin        off     # no login shells
 defscrollback   5000    # scrollback buffer
 escape          `~      # use backtick for screen shortcuts
 startup_message off     # don't display annoying startup message
-screen          0       # initialise 1 screen
 
-term            screen.linux
+term            screen-256color
 attrcolor       b ".I"
-termcapinfo     xterm 'Co#256:AB=\E[48;5;%dm:AF=\E[38;5;%dm'
+termcapinfo     xterm* '' 'Co#256:AB=\E[48;5;%dm:AF=\E[38;5;%dm'
 defbce          on
 
 bindkey "^[[23~" select 0
