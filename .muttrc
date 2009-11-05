@@ -33,6 +33,7 @@ bind index G last-entry
 bind generic G last-entry
 
 auto_view text/html
+alternative_order text/plain text
 
 folder-hook . 'push <collapse-all>'
 
