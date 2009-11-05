@@ -7,7 +7,7 @@ startup_message off     # don't display annoying startup message
 
 term            screen-256color
 attrcolor       b ".I"
-termcapinfo     xterm* '' 'Co#256:AB=\E[48;5;%dm:AF=\E[38;5;%dm'
+termcapinfo     xterm* 'Co#256:AB=\E[48;5;%dm:AF=\E[38;5;%dm' 'Co#256:AB=\E[48;5;%dm:AF=\E[38;5;%dm'
 defbce          on
 
 bindkey "^[[23~" select 0
