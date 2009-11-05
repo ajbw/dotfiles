@@ -43,25 +43,4 @@ macro index  M <tag-pattern>~N<enter><tag-prefix-cond><toggle-new><tag-prefix-co
 
 source $alias_file
 
-# Colors
-
-color attachment brightmagenta default
-color error      brightred     default
-color hdrdefault magenta       default
-color header     brightmagenta default "^(from|subject|to|date):"
-color indicator  brightwhite   blue
-color markers    brightcyan    default
-color message    brightcyan    default
-color normal     default       default
-color quoted     brightblue    default
-color search     default       green
-color signature  red           default
-color status     brightwhite   cyan
-color tilde      blue          default
-color tree       magenta       default
-
-color index      brightmagenta default   ~N
-color index      brightmagenta default   ~O
-color index      black         default   ~P
-color index      brightblue    default   ~F
-color index      red           default   '~h "urn:content-classes:calendarmessage"'
+source ~/.mutt/colors.`tty -s && tput colors || echo 16`
