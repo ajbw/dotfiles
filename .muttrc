@@ -7,6 +7,7 @@ set delete				= yes
 set edit_headers		= yes
 set editor				= vim
 set fast_reply			= yes
+set forward_format		= 'Fwd: %s'
 set header_cache		= ~/.mutt/headers
 set imap_idle			= yes
 set index_format		= '%Z %[%F %H:%M] %-15.15L %?M?+& ? %s%*  (%?M?+%3M&%4c?)'
@@ -28,7 +29,6 @@ set timeout				= 15
 ignore   *
 unignore from date subject to cc
 
-bind index ^ imap-fetch-mail
 bind index G last-entry
 bind generic G last-entry
 
