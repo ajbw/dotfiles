@@ -1,7 +1,8 @@
-image/*;	display %s
-text/html;	firefox %s; nametemplate=%s.html
-text/html;	links %s; nametemplate=%s.html
-text/html;	links -dump %s; copiousoutput
+image/*;			display %s
+text/html;			firefox %s; nametemplate=%s.html
+text/html;			links %s; nametemplate=%s.html
+text/html;			links -dump %s; copiousoutput
 application/pdf;	evince %s
 application/pdf;	pdftotext %s
-text/calendar;	~/.mutt/ical2rem.pl %s >> ~/.reminders
+text/calendar;		~/.mutt/ical2rem.pl %s >> ~/.reminders
+application/msword;	soffice-dev %s
