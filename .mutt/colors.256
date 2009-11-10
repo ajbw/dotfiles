@@ -28,9 +28,9 @@ color index      brightmagenta default   ~N
 color index      brightmagenta default   ~O
 color index      black         default   ~P
 color index      brightblue    default   ~F
-color index      red           default   '~h "urn:content-classes:calendarmessage"'
 
-color header     brightmagenta default "^(from|subject|to|date):"
+color header     brightmagenta default   "^(from|subject|to|date):"
+color header     red           default   "urn:content-classes:calendarmessage"
 
 color body       brightblue    default   "(finger|ftp|https?|news|telnet)://[^ >]*"
 color body       brightblue    default   "<URL:[^ ]*>"
@@ -39,4 +39,3 @@ color body       brightblue    default   "[[:alnum:]][-+.#_[:alnum:]]*@[-+.[:aln
 color body       brightblue    default   "mailto: *[^ ]+\(\\?subject=[^ ]+\)?"
 color body       brightblue    default   "(ftp|http)://\w[^ ]+[^.]"
 color body       brightblue    default   '[-.+\w]+@[-.\w]+[^.]'
-

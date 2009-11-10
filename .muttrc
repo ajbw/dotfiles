@@ -27,7 +27,7 @@ set sort_aux			= last-date-received
 set timeout				= 15
 
 ignore   *
-unignore from date subject to cc
+unignore from date subject to cc content-class
 
 bind index G last-entry
 bind generic G last-entry
@@ -39,6 +39,9 @@ folder-hook . 'push <collapse-all>'
 
 macro index  a <save-message>=archive<enter><sync-mailbox>
 macro pager  a <save-message>=archive<enter><sync-mailbox>
+
+macro index  S <save-message>=spam<enter>
+macro pager  S <save-message>=spam<enter>
 
 macro index  M <tag-pattern>~N<enter><tag-prefix-cond><toggle-new><tag-prefix-cond><tag-entry>
 
