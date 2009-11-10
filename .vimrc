@@ -43,6 +43,10 @@ if &term =~ "xterm-256color"
   set mouse=a
 endif
 
+if &term =~ "screen-256color"
+  set mouse=a
+endif
+
 if has ("cmdline_info")
   set ru sc
 endif
