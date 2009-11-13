@@ -152,7 +152,12 @@ if has ("autocmd") " {{{
 "   au FileType                     html,xhtml                inoremap & &amp;
   au FileType                     make                      setl noet
 "  au FileType                     mail                      setl ep=par-wrapper\ T2bgqw65bEe tw=65 fo-=l
-  au FileType                     mail                      setl fo-=t fo-=c
+  au FileType                     mail                      setl sp& fo+=tcq tw=80 nolist lbr spell spelllang=en_au dy=lastline
+  au FileType                     mail                      hi SpellBad ctermfg=Red ctermbg=none
+  au FileType                     mail                      map k gk
+  au FileType                     mail                      map j gj
+  au FileType                     mail                      map $ g$
+  au FileType                     mail                      map 0 g0
   au FileType                     man                       call SwitchTitle ()
   au FileType                     perl                      compiler perl
   au FileType                     perl                      let perl_fold = 1
