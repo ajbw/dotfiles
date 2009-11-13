@@ -154,7 +154,7 @@ sub _process_todos {
 	my ($todo, @newtodos, $leadtime);
 	my $output = "";
 
-	$output .=  'REM '.$HEADING.' MSG '.$label.' ToDos:%"%"%'."\n";
+	#$output .=  'REM '.$HEADING.' MSG '.$label.' ToDos:%"%"%'."\n";
 
 # For sorting, make sure everything's got something
 #   To sort on.  
@@ -198,7 +198,7 @@ sub _process_todos {
 		}
 		$output .=  "REM ".$due->month_abbr." ".$due->day." ".$due->year." $leadtime $priority MSG \%a $todo->{'SUMMARY'}\%\"\%\"\%\n";
 	}
-	$output .= 'REM '.$HEADING.' MSG %"%"%'."\n";
+	#$output .= 'REM '.$HEADING.' MSG %"%"%'."\n";
 	return $output;
 }
 
@@ -212,7 +212,7 @@ sub _process_todos {
 print _process_todos($hash->{'todos'}) if $PROCESS_TODOS;
 
 my ($leadtime, $yearkey, $monkey, $daykey,$uid,%eventsbyuid);
-print 'REM '.$HEADING.' MSG '.$label.' Events:%"%"%'."\n";
+#print 'REM '.$HEADING.' MSG '.$label.' Events:%"%"%'."\n";
 my $events = $hash->{'events'};
 foreach $yearkey (sort keys %{$events} ) {
     my $yearevents = $events->{$yearkey};
