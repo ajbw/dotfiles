@@ -32,6 +32,9 @@ unignore from date subject to cc content-class
 bind index G last-entry
 bind generic G last-entry
 
+macro index a <save-message>=archive<enter><sync-mailbox>
+macro pager a <save-message>=archive<enter><sync-mailbox>
+
 auto_view text/html
 alternative_order text/plain text
 
