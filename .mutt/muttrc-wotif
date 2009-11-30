@@ -1,6 +1,6 @@
 source ~/.muttrc
 
-set sendmail				= '/usr/sbin/sendmail -oem -oi'
+set sendmail				= '/usr/sbin/sendmail -C.mutt/ssmtp-wotif.conf -oem -oi'
 set folder					= imap://webmail.wotifgroup.com/
 set mbox					= imap://webmail.wotifgroup.com/
 set spoolfile				= imap://webmail.wotifgroup.com/
