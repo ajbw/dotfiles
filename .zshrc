@@ -10,6 +10,7 @@ alias ls="/bin/ls $LS_OPTIONS"
 
 alias mutt="/usr/bin/mutt -F ~/.mutt/muttrc-synarch"
 alias muttw="/usr/bin/mutt -F ~/.mutt/muttrc-wotif"
+alias muttq="/usr/bin/mutt -F ~/.mutt/muttrc-qut"
 
 # Completion
 
