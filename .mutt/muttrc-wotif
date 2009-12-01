@@ -1,17 +1,18 @@
 source ~/.muttrc
 
-set sendmail				= '/usr/sbin/sendmail -C.mutt/ssmtp-wotif.conf -oem -oi'
 set folder					= imap://webmail.wotifgroup.com/
-set mbox					= imap://webmail.wotifgroup.com/
-set spoolfile				= imap://webmail.wotifgroup.com/
-set record					= imap://webmail.wotifgroup.com/archive
+set from					= alexandra.walford@wotifgroup.com
 set imap_user				= awalford
 set imap_check_subscribed	= yes
-set query_command			= ~/.mutt/mutt-ldap.pl
+set mbox					= imap://webmail.wotifgroup.com/
+set query_command			= ~/.mutt/ldap-wotif.pl
+set record					= imap://webmail.wotifgroup.com/archive
+set sendmail				= '/usr/bin/msmtp -C.mutt/msmtp.conf -a wotif'
 set sig_dashes				= no
 set signature				= ~/.signature
-set from					= alexandra.walford@wotifgroup.com
+set spoolfile				= imap://webmail.wotifgroup.com/
 set status_format			= '-%r-WOTIF: %f [Msgs:%?M?%M/?%m%?n? New:%n?%?o? Old:%o?%?d? Del:%d?%?F? Flag:%F?%?t? Tag:%t?%?p? Post:%p?%?b? Inc:%b?%?l? %l?%?V? Showing:%V?]---(%s/%S)-%>-(%P)---'
+set use_envelope_from		= yes
 
 save-hook . imap://webmail.wotifgroup.com/archive
 folder-hook . "set index_format='%Z %[%F %H:%M] %-15.15L %?M?+& ? %s%*  (%?M?+%3M&%4c?)'"
