@@ -1,5 +1,6 @@
 set alias_file			= ~/.mutt/aliases
 set attribution			= 'On %{%e %b %Y at %H:%M}, %n wrote:'
+set beep				= no
 set beep_new			= yes
 set collapse_unread		= no
 set confirmappend		= no
