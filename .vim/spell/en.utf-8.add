@@ -37,10 +37,12 @@ proteome
 Linnean
 tapemeasure
 integrase
+dinucleotide
 operon
 oligonucleotide
+oligonucleotides
 bacteriocins
-#train
+train
 cholerae
 CTX
 ICTV
