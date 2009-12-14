@@ -4,6 +4,7 @@ set folder					= imap://webmail.wotifgroup.com/
 set from					= alexandra.walford@wotifgroup.com
 set imap_user				= awalford
 set imap_check_subscribed	= yes
+set mail_check				= 600
 set mbox					= imap://webmail.wotifgroup.com/
 set query_command			= ~/.mutt/ldap-wotif.pl
 set record					= imap://webmail.wotifgroup.com/archive
@@ -12,6 +13,7 @@ set sig_dashes				= no
 set signature				= ~/.signature
 set spoolfile				= imap://webmail.wotifgroup.com/
 set status_format			= '-%r-WOTIF: %f [Msgs:%?M?%M/?%m%?n? New:%n?%?o? Old:%o?%?d? Del:%d?%?F? Flag:%F?%?t? Tag:%t?%?p? Post:%p?%?b? Inc:%b?%?l? %l?%?V? Showing:%V?]---(%s/%S)-%>-(%P)---'
+set timeout					= 600
 set use_envelope_from		= yes
 
 save-hook . imap://webmail.wotifgroup.com/archive
