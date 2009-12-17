@@ -17,20 +17,21 @@ use strict;
 use Encode qw/encode decode/;
 use vars qw { $ldapserver $domain $username $password $basedn };
 
+$\ = "\n";
+
 # --- configuration ---
 $ldapserver = "wtfbnead1.wotifgroup.com";
-$domain = "wotifgroup";
-$username = "ldapview";
-$password = "ldapview";
-$basedn = "dc=wotifgroup,dc=com";
+$domain     = "wotifgroup";
+$username   = "ldapview";
+$password   = "ldapview";
+$basedn     = "dc=wotifgroup,dc=com";
 # --- end configuration ---
 
 #my $search=shift;
 my $search=encode("UTF-8", join(" ", @ARGV));
 
 if (!$search=~/[\.\*\w\s]+/) {
-	print("Invalid search parameters\n");
-	exit 1;
+	die "Invalid search parameters";
 }
 
 use Net::LDAP;
@@ -39,18 +40,21 @@ my $ldap = Net::LDAP->new($ldapserver) or die "$@";
 
 $ldap->bind("$domain\\$username", password=>$password);
 
-my $mesg = $ldap->search (base => $basedn,
-                          filter => "(|(cn=*$search*) (rdn=*$search*) (uid=*$search*) (mail=*$search*))",
-			  attrs => ['mail','cn']);
+my $mesg = $ldap->search(
+	base => $basedn,
+	filter => "(|(cn=*$search*) (rdn=*$search*) (uid=*$search*) (mail=*$search*))",
+	attrs => ['mail','cn']
+);
 
 $mesg->code && die $mesg->error;
 
-print(scalar($mesg->all_entries), " entries found\n");
+print(scalar($mesg->all_entries), " entries found");
 
 foreach my $entry ($mesg->all_entries) {
-	if ($entry->get_value('mail')) {
-		print($entry->get_value('mail'),"\t",
-		      decode("UTF-8", $entry->get_value('cn')),"\tFrom Exchange LDAP database\n");
-		}
-	}
+	my $mail = $entry->get_value('mail');
+	my $cn   = decode("UTF-8", $entry->get_value('cn'));
+	next if !$mail || $cn =~ m/^Admin /;
+	print join("\t", $mail, $cn, "From Exchange LDAP database");
+}
+
 $ldap->unbind;
