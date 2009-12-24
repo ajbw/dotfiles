@@ -33,7 +33,7 @@ set crypt_replysign				= no
 set crypt_replysignencrypted	= no
 set crypt_verify_sig			= yes
 
-set smime_timeout				= 300
+set smime_timeout				= 1
 
 set smime_ca_location			= ~/.smime/ca-bundle.crt
 set smime_certificates			= ~/.smime/certificates

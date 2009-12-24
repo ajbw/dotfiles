@@ -1,5 +1,6 @@
 source ~/.muttrc
 
+set alias_file				= ~/.mutt/aliases-wotif
 set crypt_autosign			= yes
 set folder					= imap://webmail.wotifgroup.com/
 set from					= alexandra.walford@wotifgroup.com

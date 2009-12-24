@@ -27,7 +27,6 @@ $password   = "ldapview";
 $basedn     = "dc=wotifgroup,dc=com";
 # --- end configuration ---
 
-#my $search=shift;
 my $search=encode("UTF-8", join(" ", @ARGV));
 
 if (!$search=~/[\.\*\w\s]+/) {
