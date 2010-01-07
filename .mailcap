@@ -1,9 +1,10 @@
-image/*;			display %s
-text/html;			firefox %s; nametemplate=%s.html
-text/html;			links %s; nametemplate=%s.html
-text/html;			links -dump %s; copiousoutput
-application/pdf;	evince %s
-application/pdf;	pdftotext %s
-text/calendar;		~/.mutt/ical2rem.pl %s >> ~/.reminders
-application/msword;	soffice-dev %s
+image/*;					display %s
+text/html;					chromium %s && sleep 3; nametemplate=%s.html; test=which chromium
+text/html;					firefox %s; nametemplate=%s.html; test=which firefox
+text/html;					links %s; nametemplate=%s.html
+text/html;					links -dump %s; copiousoutput
+application/pdf;			evince %s
+application/pdf;			pdftotext %s
+text/calendar;				~/.mutt/ical2rem.pl %s >> ~/.reminders
+application/msword;			soffice-dev %s
 application/vnd.ms-excel;	soffice-dev %s
