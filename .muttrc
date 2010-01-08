@@ -16,6 +16,7 @@ set mail_check			= 15
 set markers				= no
 set menu_context		= 6
 set message_cachedir	= ~/.mutt/body
+set mime_forward		= ask-no
 set narrow_tree			= yes
 set pager_context		= 6
 set pager_index_lines	= 6
