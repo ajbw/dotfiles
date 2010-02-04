@@ -19,8 +19,5 @@ save-hook . imap://carbon/archive
 
 unset signature
 
-lists TeaTime@hyb0r1a\.net
-subscribe TeaTime@hyb0r1a\.net
-
 set smime_is_default
 set smime_default_key		= "887e6dae.0"
