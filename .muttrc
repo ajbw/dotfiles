@@ -13,6 +13,7 @@ set header_cache		= ~/.mutt/headers
 set imap_idle			= yes
 set index_format		= '%Z %[%F %H:%M] %-15.15L %?M?+& ? %s%*  (%?M?+%3M&%4c?)'
 set mail_check			= 15
+set mark_old			= no
 set markers				= no
 set menu_context		= 6
 set message_cachedir	= ~/.mutt/body
