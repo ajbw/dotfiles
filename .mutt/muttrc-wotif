@@ -24,3 +24,5 @@ set smime_default_key		= "48420abb.0"
 save-hook . imap://webmail.wotifgroup.com/archive
 folder-hook . "set index_format='%Z %[%F %H:%M] %-15.15L %?M?+& ? %s%*  (%?M?+%3M&%4c?)'"
 folder-hook servicedesk "set index_format='%Z %[%F %H:%M] %?M?+& ? %s%*  (%?M?+%3M&%4c?)'"
+
+source $alias_file
