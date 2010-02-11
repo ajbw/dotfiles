@@ -42,6 +42,10 @@ color body       color174 color237 "^-----END PGP SIGNATURE-----"
 color body       color174 color237 "^Version: GnuPG.*"
 color body       color174 color237 "^Comment: .*"
 
+# s/mime stuff
+color body       color188 color237 "^Verification successful$"
+color body       color115 color236 "^Verification failure$"
+
 # url, email and web stuff
 color body       color174 color237 "(finger|ftp|http|https|news|telnet)://[^ >]*"
 color body       color174 color237 "<URL:[^ ]*>"

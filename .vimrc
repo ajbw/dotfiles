@@ -153,7 +153,6 @@ if has ("autocmd") " {{{
   au FileType                     make                      setl noet
 "  au FileType                     mail                      setl ep=par-wrapper\ T2bgqw65bEe tw=65 fo-=l
   au FileType                     mail                      setl sp& fo+=tcq tw=80 nolist lbr spell spelllang=en_au dy=lastline
-  au FileType                     mail                      hi SpellBad ctermfg=Red ctermbg=none
   au FileType                     mail                      map k gk
   au FileType                     mail                      map j gj
   au FileType                     mail                      map $ g$
@@ -165,7 +164,6 @@ if has ("autocmd") " {{{
   au FileType                     perl                      set fdl=1
   au FileType                     procmail                  set fmr={,}
   au FileType                     tex                       setl sp& fo+=tcq tw=80 nolist lbr spell spelllang=en_uk dy=lastline
-  au FileType                     tex                       hi SpellBad ctermfg=Red ctermbg=none
   au FileType                     tex                       imap ä \"a
   au FileType                     tex                       imap Ä \"A
   au FileType                     tex                       imap ü \"u
@@ -194,36 +192,11 @@ endif " }}}
 
 if has ("syntax") " {{{
   syn on
-  " custom colour
-  "colorscheme desert
-  "if &t_Co =~ 88
-  "  let psc_style='warm'
-  "  colorscheme ps_color
-  "elseif &t_Co =~ 256
-    "let psc_style='warm'
-    colorscheme xoria256
-  "else
-  "  let psc_style='warm'
-  "  colorscheme ps_color
-    "hi Comment      ctermfg=Blue        ctermbg=none
-    "hi Constant     ctermfg=Yellow      ctermbg=none
-    "hi Directory    ctermfg=Brown       ctermbg=none
-    "hi Error        ctermfg=Red         ctermbg=none
-    "hi Folded       ctermfg=Grey        ctermbg=none
-    "hi Identifier   ctermfg=DarkGreen   ctermbg=none
-    "hi mailSubject  ctermfg=Green       ctermbg=none
-    "hi NonText      ctermfg=Red         ctermbg=none
-    "hi PreProc      ctermfg=DarkGreen   ctermbg=none
-    "hi Search       ctermfg=Grey        ctermbg=DarkBlue
-    "hi SpecialKey   ctermfg=DarkBlue    ctermbg=none
-    "hi Statement    ctermfg=DarkCyan    ctermbg=none
-  " "  hi StatusLine   ctermfg=DarkGrey    ctermbg=White     cterm=reverse
-  " "  hi StatusLineNC ctermfg=DarkGrey    ctermbg=Black     cterm=reverse
-    "hi Title        ctermfg=Blue        ctermbg=none
-    "hi Todo         ctermfg=White       ctermbg=none
-    "hi WarningMsg   ctermfg=White       ctermbg=DarkBlue
-    "hi WildMenu     ctermfg=White       ctermbg=none
-  "endif
+  colorscheme lucius
+  hi SpellBad   ctermfg=Red ctermbg=none
+  hi SpellCap   ctermfg=12  ctermbg=none
+  hi SpellRare  ctermfg=13  ctermbg=none
+  hi SpellLocal ctermfg=14  ctermbg=none
 endif " }}}
 
 " functions {{{
