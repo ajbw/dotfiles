@@ -26,7 +26,7 @@ color quoted9    brightmagenta color235
 
 color index      brightmagenta color235   ~N
 color index      brightmagenta color235   ~O
-color index      black         color235   ~P
+color index      brightblack   color235   ~P
 color index      brightblue    color235   ~F
 
 color header     color114      color235   "^(from|subject|to|date):"

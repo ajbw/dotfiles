@@ -10,6 +10,7 @@ set editor				= vim
 set fast_reply			= yes
 set forward_format		= 'Fwd: %s'
 set header_cache		= ~/.mutt/headers
+set help				= no
 set imap_idle			= yes
 set index_format		= '%Z %[%F %H:%M] %-15.15L %?M?+& ? %s%*  (%?M?+%3M&%4c?)'
 set mail_check			= 15
