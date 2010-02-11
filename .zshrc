@@ -12,6 +12,8 @@ alias mutt="/usr/bin/mutt -F ~/.mutt/muttrc-synarch"
 alias muttw="/usr/bin/mutt -F ~/.mutt/muttrc-wotif"
 alias muttq="/usr/bin/mutt -F ~/.mutt/muttrc-qut"
 
+alias tmux="TERM=xterm-256color /usr/bin/tmux"
+
 # Completion
 
 zstyle ':completion:*:default' list-colors ${(s.:.)LS_COLORS}

@@ -36,7 +36,7 @@ endif
 " endif
 
 if &term =~ "screen"
-  set t_Co=88
+  set t_Co=256
 endif
 
 if &term =~ "xterm-256color"
@@ -195,16 +195,16 @@ endif " }}}
 if has ("syntax") " {{{
   syn on
   " custom colour
-  colorscheme desert
-  if &t_Co =~ 88
-    let psc_style='warm'
-    colorscheme ps_color
-  elseif &t_Co =~ 256
-    let psc_style='warm'
-    colorscheme ps_color
-  else
-    let psc_style='warm'
-    colorscheme ps_color
+  "colorscheme desert
+  "if &t_Co =~ 88
+  "  let psc_style='warm'
+  "  colorscheme ps_color
+  "elseif &t_Co =~ 256
+    "let psc_style='warm'
+    colorscheme xoria256
+  "else
+  "  let psc_style='warm'
+  "  colorscheme ps_color
     "hi Comment      ctermfg=Blue        ctermbg=none
     "hi Constant     ctermfg=Yellow      ctermbg=none
     "hi Directory    ctermfg=Brown       ctermbg=none
@@ -223,7 +223,7 @@ if has ("syntax") " {{{
     "hi Todo         ctermfg=White       ctermbg=none
     "hi WarningMsg   ctermfg=White       ctermbg=DarkBlue
     "hi WildMenu     ctermfg=White       ctermbg=none
-  endif
+  "endif
 endif " }}}
 
 " functions {{{
