@@ -8,3 +8,5 @@ application/pdf;			pdftotext %s
 text/calendar;				~/.mutt/ical2rem.pl %s >> ~/.reminders
 application/msword;			soffice-dev %s
 application/vnd.ms-excel;	soffice-dev %s
+application/vnd.ms-powerpoint;	soffice-dev %s
+application/vnd.openxmlformats-officedocument.wordprocessingml.document;	soffice-dev %s
