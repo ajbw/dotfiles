@@ -11,7 +11,7 @@
 set nocp ai ek noet gd hid nohls list lz noml more nosol wrap sm smd sta terse tf title vb
 set bs=2 hi=50 ls=2 mat=2 report=0 sj=1 so=6 ss=10 sts=4 sw=4 ts=4 tw=0 wm=10
 set bg=light cms=\ /*\ %s\ */ ff=unix fdm=marker fo=crql sh=/bin/sh shm=a rtp+=/opt/share/vim
-set lcs=tab:>-,trail:-,extends:>,precedes:< t_vb= titleold= titlestring=%t fcs=vert:\|,fold:\ 
+set lcs=tab:>-,trail:-,extends:>,precedes:<,eol:$ t_vb= titleold= titlestring=%t fcs=vert:\|,fold:\ 
 
 set statusline=%<%f\ %h\ %m%r\ %y\ 0x%B\ \(%bd\)%=%l,%c%V\ %P
 
@@ -163,18 +163,18 @@ if has ("autocmd") " {{{
   au FileType                     perl                      let perl_include_fold = 1
   au FileType                     perl                      set fdl=1
   au FileType                     procmail                  set fmr={,}
-  au FileType                     tex                       setl sp& fo+=tcq tw=80 nolist lbr spell spelllang=en_uk dy=lastline
-  au FileType                     tex                       imap ä \"a
-  au FileType                     tex                       imap Ä \"A
-  au FileType                     tex                       imap ü \"u
-  au FileType                     tex                       imap Ü \"U
-  au FileType                     tex                       imap ö \"o
-  au FileType                     tex                       imap Ö \"O
-  au FileType                     tex                       imap ß \ss{}
-  au FileType                     tex                       map k gk
-  au FileType                     tex                       map j gj
-  au FileType                     tex                       map $ g$
-  au FileType                     tex                       map 0 g0
+  au FileType                     tex,plaintex              setl sp& fo+=tcq tw=80 nolist lbr spell spelllang=en_uk dy=lastline
+  au FileType                     tex,plaintex              imap ä \"a
+  au FileType                     tex,plaintex              imap Ä \"A
+  au FileType                     tex,plaintex              imap ü \"u
+  au FileType                     tex,plaintex              imap Ü \"U
+  au FileType                     tex,plaintex              imap ö \"o
+  au FileType                     tex,plaintex              imap Ö \"O
+  au FileType                     tex,plaintex              imap ß \ss{}
+  au FileType                     tex,plaintex              map k gk
+  au FileType                     tex,plaintex              map j gj
+  au FileType                     tex,plaintex              map $ g$
+  au FileType                     tex,plaintex              map 0 g0
   au BufEnter                     *                         call SwitchTitle ()
   augroup gpg " automatically decrypt gpg files and then re-encrypt them
     au!
