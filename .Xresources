@@ -1,6 +1,6 @@
 XTerm*colorMode:			on
-XTerm*faceName:				Bitstream Vera Sans Mono
-XTerm*faceSize:				8
+XTerm*faceName:				Inconsolata
+XTerm*faceSize:				9
 XTerm*internalBorder:		1
 XTerm*vt100.geometry:		90x26
 XTerm*vt100.translations:	#override \n\
