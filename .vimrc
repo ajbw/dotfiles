@@ -147,6 +147,7 @@ endif " }}}
 if has ("autocmd") " {{{
   au!
   filetype plugin on
+  au BufNewFile,BufRead           *.cls                     set filetype=plaintex
   au FileType                     c,css,html,perl,sh,vim    setl ep&
 "   au FileType                     html,xhtml                inoremap · &middot;
 "   au FileType                     html,xhtml                inoremap & &amp;
