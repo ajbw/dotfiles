@@ -1,5 +1,5 @@
 image/*;					display %s
-text/html;					firefox %s; nametemplate=%s.html; test=which firefox >/dev/null
+text/html;					firefox %s && sleep 3; nametemplate=%s.html; test=which firefox >/dev/null
 text/html;					chromium %s && sleep 3; nametemplate=%s.html; test=which chromium >/dev/null
 text/html;					links %s; nametemplate=%s.html
 text/html;					links -dump %s; copiousoutput
@@ -9,5 +9,6 @@ application/pdf;			pdftotext %s
 text/calendar;				~/.mutt/ical2rem.pl %s >> ~/.reminders
 application/msword;			soffice-dev %s
 application/vnd.ms-excel;	soffice-dev %s
+application/x-msexcel;		soffice-dev %s
 application/vnd.ms-powerpoint;	soffice-dev %s
 application/vnd.openxmlformats-officedocument.wordprocessingml.document;	soffice-dev %s
