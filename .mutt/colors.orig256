@@ -1,41 +1,41 @@
 # Colors
 
-color attachment brightmagenta color235
-color error      brightred     color235
-color hdrdefault color150      color235
+color attachment brightmagenta default
+color error      brightred     default
+color hdrdefault color150      default
 color indicator  white         color60
-color markers    brightcyan    color235
-color message    color254      color235
-color normal     color254      color235
+color markers    brightcyan    default
+color message    color254      default
+color normal     color254      default
 color search     default       green
-color signature  red           color235
+color signature  red           default
 color status     color254      color238
-color tilde      blue          color235
-color tree       magenta       color235
+color tilde      blue          default
+color tree       magenta       default
 
-color quoted     color72       color235
-color quoted1    brightmagenta color235
-color quoted2    color72       color235
-color quoted3    brightmagenta color235
-color quoted4    color72       color235
-color quoted5    brightmagenta color235
-color quoted6    color72       color235
-color quoted7    brightmagenta color235
-color quoted8    color72       color235
-color quoted9    brightmagenta color235
+color quoted     color72       default
+color quoted1    brightmagenta default
+color quoted2    color72       default
+color quoted3    brightmagenta default
+color quoted4    color72       default
+color quoted5    brightmagenta default
+color quoted6    color72       default
+color quoted7    brightmagenta default
+color quoted8    color72       default
+color quoted9    brightmagenta default
 
-color index      brightmagenta color235   ~N
-color index      brightmagenta color235   ~O
-color index      brightblack   color235   ~P
-color index      brightblue    color235   ~F
+color index      brightmagenta default    ~N
+color index      brightmagenta default    ~O
+color index      brightblack   default    ~P
+color index      brightblue    default    ~F
 
-color header     color114      color235   "^(from|subject|to|date):"
-color header     red           color235   "urn:content-classes:calendarmessage"
+color header     color114      default    "^(from|subject|to|date):"
+color header     red           default    "urn:content-classes:calendarmessage"
 
-color body       color182      color235   "(finger|ftp|https?|news|telnet)://[^ >]*"
-color body       color182      color235   "<URL:[^ ]*>"
-color body       color182      color235   "www\\.[-.a-z0-9]+\\.[a-z][a-z][a-z]?([-_./~a-z0-9]+)?"
-color body       color182      color235   "[[:alnum:]][-+.#_[:alnum:]]*@[-+.[:alnum:]]*[[:alnum:]]"
-color body       color182      color235   "mailto: *[^ ]+\(\\?subject=[^ ]+\)?"
-color body       color182      color235   "(ftp|http)://\w[^ ]+[^.]"
-color body       color182      color235   '[-.+\w]+@[-.\w]+[^.]'
+color body       color182      default    "(finger|ftp|https?|news|telnet)://[^ >]*"
+color body       color182      default    "<URL:[^ ]*>"
+color body       color182      default    "www\\.[-.a-z0-9]+\\.[a-z][a-z][a-z]?([-_./~a-z0-9]+)?"
+color body       color182      default    "[[:alnum:]][-+.#_[:alnum:]]*@[-+.[:alnum:]]*[[:alnum:]]"
+color body       color182      default    "mailto: *[^ ]+\(\\?subject=[^ ]+\)?"
+color body       color182      default    "(ftp|http)://\w[^ ]+[^.]"
+color body       color182      default    '[-.+\w]+@[-.\w]+[^.]'
