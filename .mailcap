@@ -1,6 +1,6 @@
 image/*;					display %s
-text/html;					firefox %s && sleep 3; nametemplate=%s.html; test=which firefox >/dev/null
-text/html;					chromium %s && sleep 3; nametemplate=%s.html; test=which chromium >/dev/null
+text/html;					firefox %s && sleep 3; nametemplate=%s.html; test=which firefox &>/dev/null
+text/html;					chromium %s && sleep 3; nametemplate=%s.html; test=which chromium &>/dev/null
 text/html;					links %s; nametemplate=%s.html
 text/html;					links -dump %s; copiousoutput
 application/pdf;			okular %s
