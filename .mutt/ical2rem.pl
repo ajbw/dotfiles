@@ -261,6 +261,11 @@ foreach $yearkey (sort keys %{$events} ) {
                 }
                 my $start = $event->{'DTSTART'};
                 print "REM ".$start->month_abbr." ".$start->day." ".$start->year." $leadtime ";
+                my $end = $event->{'DTEND'};
+                if ($end && $end->hour > 0) {
+                    my $dur = $end->subtract_datetime($start);
+                    print sprintf('DURATION %02d:%02d ', $dur->hours, $dur->minutes);
+                }
                 if ($start->hour > 0) { 
                     print " AT ";
                     print $start->strftime("%H:%M");
