@@ -9,7 +9,7 @@
 " options {{{
 
 set nocp ai ek noet gd hid nohls list lz noml more nosol wrap sm smd sta terse tf title vb
-set bs=2 hi=50 ls=2 mat=2 report=0 sj=1 so=6 ss=10 sts=4 sw=4 ts=4 tw=0 wm=10
+set bs=2 cpt=.,w,b,u,t hi=50 ls=2 mat=2 report=0 sj=1 so=6 ss=10 sts=4 sw=4 ts=4 tw=0 wm=10
 set bg=light cms=\ /*\ %s\ */ ff=unix fdm=marker fo=crql sh=/bin/sh shm=a rtp+=/opt/share/vim
 set lcs=tab:>-,trail:-,extends:>,precedes:< t_vb= titleold= titlestring=%t fcs=vert:\|,fold:\ 
 
