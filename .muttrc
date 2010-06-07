@@ -23,6 +23,7 @@ set narrow_tree			= yes
 set pager_context		= 6
 set pager_index_lines	= 6
 set postponed			= ~/.mutt/postponed
+set print_command		= 'enscript -Email --pretty-print --word-wrap -G -P SamsungML2010 '
 set realname			= 'Alexandra Walford'
 set search_context		= 6
 set sleep_time			= 0
