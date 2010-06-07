@@ -164,18 +164,18 @@ if has ("autocmd") " {{{
   au FileType                     perl                      let perl_include_fold = 1
   au FileType                     perl                      set fdl=1
   au FileType                     procmail                  set fmr={,}
-  au FileType                     tex,plaintex              setl sp& fo+=tcq tw=80 nolist lbr spell spelllang=en_uk dy=lastline
-  au FileType                     tex,plaintex              imap ä \"a
-  au FileType                     tex,plaintex              imap Ä \"A
-  au FileType                     tex,plaintex              imap ü \"u
-  au FileType                     tex,plaintex              imap Ü \"U
-  au FileType                     tex,plaintex              imap ö \"o
-  au FileType                     tex,plaintex              imap Ö \"O
-  au FileType                     tex,plaintex              imap ß \ss{}
-  au FileType                     tex,plaintex              map k gk
-  au FileType                     tex,plaintex              map j gj
-  au FileType                     tex,plaintex              map $ g$
-  au FileType                     tex,plaintex              map 0 g0
+  au FileType                     tex,plaintex,bib          setl sp& fo+=tcq tw=80 nolist lbr spell spelllang=en_uk dy=lastline
+  au FileType                     tex,plaintex,bib          imap ä \"a
+  au FileType                     tex,plaintex,bib          imap Ä \"A
+  au FileType                     tex,plaintex,bib          imap ü \"u
+  au FileType                     tex,plaintex,bib          imap Ü \"U
+  au FileType                     tex,plaintex,bib          imap ö \"o
+  au FileType                     tex,plaintex,bib          imap Ö \"O
+  au FileType                     tex,plaintex,bib          imap ß \ss{}
+  au FileType                     tex,plaintex,bib          map k gk
+  au FileType                     tex,plaintex,bib          map j gj
+  au FileType                     tex,plaintex,bib          map $ g$
+  au FileType                     tex,plaintex,bib          map 0 g0
   au BufEnter                     *                         call SwitchTitle ()
   augroup gpg " automatically decrypt gpg files and then re-encrypt them
     au!
