@@ -60,8 +60,9 @@ mosaicism
 proteome
 coliphage
 lysogen
-bacteriocin
 prokaryotes
+prokaryote
+bacteriocin
 lyses
 virions
 lifecycle
@@ -69,7 +70,10 @@ trinucleotide
 homolog
 ortholog
 orthologous
-prokaryote
+homologs
+GenBank
+RefSeq
+NCBI
 enterobacteria
 genomics
 coliphages
@@ -80,3 +84,5 @@ Siphovirus
 Podovirus
 Myovirus
 prokaryotic
+archaeal
+SVM
