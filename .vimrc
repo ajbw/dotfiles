@@ -128,6 +128,9 @@ nmap		+			za
 noremap		<RightMouse> <LeftMouse>za
 noremap!	<RightMouse> <C-O><LeftMouse><C-O>za
 
+" remove annoying insert mode C-U mapping
+imap		<C-U>		<Esc>d0i
+
 " }}}
 
 if has ("eval") " {{{
@@ -179,6 +182,10 @@ if has ("autocmd") " {{{
   au FileType                     tex,plaintex,bib          filetype indent plugin on
   au FileType                     tex,plaintex,bib          set grepprg=grep\ -nH\ $*
   au FileType                     tex,plaintex,bib          let g:tex_flavor = "latex"
+  au FileType                     tex,plaintex,bib          let g:Tex_Com_citep = "\\citep{<++>}<++>"
+  au FileType                     tex,plaintex,bib          let g:Tex_Com_citet = "\\citet{<++>}<++>"
+  au FileType                     tex,plaintex,bib          let g:Tex_Com_ref = "\\ref{<++>}<++>"
+  au FileType                     tex,plaintex,bib          let g:Tex_PromptedCommands = "citep,citet,ref,label"
   au BufEnter                     *                         call SwitchTitle ()
   augroup gpg " automatically decrypt gpg files and then re-encrypt them
     au!
