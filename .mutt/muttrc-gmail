@@ -16,8 +16,9 @@ set status_format			= '-%r-GMAIL: %f [Msgs:%?M?%M/?%m%?n? New:%n?%?o? Old:%o?%?d
 
 unset signature
 
-macro index  a <save-message>=[Gmail]/All Mail<enter><sync-mailbox>
-macro pager  a <save-message>=[Gmail]/All Mail<enter><sync-mailbox>
+bind editor <space> noop
+macro index  a "<save-message>=[Gmail]/All Mail<enter><sync-mailbox>"
+macro pager  a "<save-message>=[Gmail]/All Mail<enter><sync-mailbox>"
 
 macro index  S <save-message>=[Gmail]/Spam<enter>
 macro pager  S <save-message>=[Gmail]/Spam<enter>
