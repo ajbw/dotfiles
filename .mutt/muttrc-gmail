@@ -8,12 +8,12 @@ set index_format			= '%Z %[%F %H:%M] %-15.15L %?M?+& ? %s%*  (%?M?+%3M&%4c?)'
 set folder					= imaps://imap.gmail.com
 set mbox					= imaps://imap.gmail.com
 set postponed				= "=[Gmail]/Drafts"
-set record					= "=[Gmail]/Sent Mail"
 set sig_dashes				= no
 set smtp_url				= smtps://alexandra@walford.id.au@smtp.gmail.com/
 set spoolfile				= imaps://imap.gmail.com
 set status_format			= '-%r-GMAIL: %f [Msgs:%?M?%M/?%m%?n? New:%n?%?o? Old:%o?%?d? Del:%d?%?F? Flag:%F?%?t? Tag:%t?%?p? Post:%p?%?b? Inc:%b?%?l? %l?%?V? Showing:%V?]---(%s/%S)-%>-(%P)---'
 
+unset record
 unset signature
 
 bind editor <space> noop

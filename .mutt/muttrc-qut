@@ -9,8 +9,10 @@ set folder					= imaps://outlook.qut.edu.au
 set mbox					= imaps://outlook.qut.edu.au
 set query_command			= ~/.mutt/mutt-ldap.pl
 set record					= imaps://outlook.qut.edu.au/archive
-set sendmail				= '/usr/bin/msmtp -C.mutt/msmtp.conf -a qut'
+#set sendmail				= '/usr/bin/msmtp -C.mutt/msmtp.conf -a qut'
 set sig_dashes				= no
+set smtp_authenticators		= login
+set smtp_url				= smtp://n4083806@outlook.qut.edu.au:587/
 set spoolfile				= imaps://outlook.qut.edu.au
 set status_format			= '-%r-QUT: %f [Msgs:%?M?%M/?%m%?n? New:%n?%?o? Old:%o?%?d? Del:%d?%?F? Flag:%F?%?t? Tag:%t?%?p? Post:%p?%?b? Inc:%b?%?l? %l?%?V? Showing:%V?]---(%s/%S)-%>-(%P)---'
 
