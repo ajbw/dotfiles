@@ -23,7 +23,27 @@ set smime_is_default
 set smime_default_key		= "48420abb.0"
 
 save-hook . imaps://wtfcorehtc1/archive
+
 folder-hook . "set index_format='%Z %[%F %H:%M] %-15.15L %?M?+& ? %s%*  (%?M?+%3M&%4c?)'"
 folder-hook servicedesk "set index_format='%Z %[%F %H:%M] %?M?+& ? %s%*  (%?M?+%3M&%4c?)'"
+folder-hook appman "set index_format='%Z %[%F %H:%M] %?M?+& ? %s%*  (%?M?+%3M&%4c?)'"
+
+folder-hook . 'uncolor index Clear'
+folder-hook . 'uncolor index "is up"'
+folder-hook . 'uncolor index Warning'
+folder-hook . 'uncolor index Critical'
+folder-hook . 'uncolor index "is down"'
+folder-hook . 'uncolor index "BACK OFFICE"'
+folder-hook appman 'color index brightgreen default Clear'
+folder-hook appman 'color index brightgreen default "is up"'
+folder-hook appman 'color index brightyellow default Warning'
+folder-hook appman 'color index brightred default Critical'
+folder-hook appman 'color index brightred default "is down"'
+folder-hook appman 'color index brightblack default "BACK OFFICE"'
+
+folder-hook . 'uncolor index Failed-over'
+folder-hook . 'uncolor index "Restored Service"'
+folder-hook neustar 'color index brightred default Failed-over'
+folder-hook neustar 'color index brightgreen default "Restored Service"'
 
 source $alias_file
