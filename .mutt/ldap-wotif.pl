@@ -49,7 +49,9 @@ $mesg->code && die $mesg->error;
 
 print(scalar($mesg->all_entries), " entries found");
 
-foreach my $entry ($mesg->all_entries) {
+foreach my $entry (sort {
+			$a->get_value('cn') cmp $b->get_value('cn')
+		} $mesg->all_entries) {
 	my $mail = $entry->get_value('mail');
 	my $cn   = decode("UTF-8", $entry->get_value('cn'));
 	next if !$mail || $cn =~ m/^Admin /;
