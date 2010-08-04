@@ -3,7 +3,6 @@ text/html;					firefox %s && sleep 3; nametemplate=%s.html; test=which firefox &
 text/html;					iceweasel %s && sleep 3; nametemplate=%s.html; test=which iceweasel &>/dev/null
 text/html;					links %s; nametemplate=%s.html
 text/html;					links -dump %s; copiousoutput
-application/pdf;			okular %s
 application/pdf;			evince %s
 application/pdf;			pdftotext %s
 text/calendar;				~/.mutt/ical2rem.pl %s >> ~/.reminders
