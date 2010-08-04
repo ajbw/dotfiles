@@ -136,6 +136,7 @@ bind "c"                 view_week
 bind "C"                 view_month
 bind "?"                 help
 bind "\\Cl"              refresh
+bind "."                 refresh
 bind "q"                 quit
 
 bind "<return>"          entry_complete
