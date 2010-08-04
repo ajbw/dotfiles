@@ -27,6 +27,7 @@ save-hook . imaps://wtfcorehtc1/archive
 folder-hook . "set index_format='%Z %[%F %H:%M] %-15.15L %?M?+& ? %s%*  (%?M?+%3M&%4c?)'"
 folder-hook servicedesk "set index_format='%Z %[%F %H:%M] %?M?+& ? %s%*  (%?M?+%3M&%4c?)'"
 folder-hook appman "set index_format='%Z %[%F %H:%M] %?M?+& ? %s%*  (%?M?+%3M&%4c?)'"
+folder-hook logwatch "set index_format='%Z %[%F %H:%M] %?M?+& ? %s%*  (%?M?+%3M&%4c?)'"
 
 folder-hook . 'uncolor index Clear'
 folder-hook . 'uncolor index "is up"'
@@ -45,5 +46,12 @@ folder-hook . 'uncolor index Failed-over'
 folder-hook . 'uncolor index "Restored Service"'
 folder-hook neustar 'color index brightred default Failed-over'
 folder-hook neustar 'color index brightgreen default "Restored Service"'
+
+folder-hook . 'uncolor index "New : Critical -"'
+folder-hook . 'uncolor index "New : High -"'
+folder-hook . 'uncolor index "New reply to Request"'
+folder-hook servicedesk 'color index brightred default "New : Critical -"'
+folder-hook servicedesk 'color index brightred default "New : High -"'
+folder-hook servicedesk 'color index brightgreen default "New reply to Request"'
 
 source $alias_file
