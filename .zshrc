@@ -19,7 +19,14 @@ alias mutts="/usr/bin/mutt -F ~/.mutt/muttrc-synarch"
 alias muttw="/usr/bin/mutt -F ~/.mutt/muttrc-wotif"
 alias muttq="/usr/bin/mutt -F ~/.mutt/muttrc-qut"
 
-alias tmux="TERM=xterm-256color /usr/bin/tmux"
+case "$(uname)" in
+	Darwin)
+		alias tmux="TERM=xterm-256color /opt/local/bin/tmux"
+		;;
+	*)
+		alias tmux="TERM=xterm-256color /usr/bin/tmux"
+		;;
+esac
 
 # Completion
 
