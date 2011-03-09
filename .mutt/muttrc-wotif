@@ -1,28 +1,26 @@
 source ~/.muttrc
 
 set alias_file				= ~/.mutt/aliases-wotif
-set crypt_autosign			= yes
-set folder					= imaps://wtfcorehtc1/
+set crypt_autosign			= no
+set folder					= imaps://webmail/
 set from					= alexandra.walford@wotifgroup.com
 set imap_user				= awalford
 set imap_check_subscribed	= yes
-set mail_check				= 600
-set mbox					= imaps://wtfcorehtc1/
+set mbox					= imaps://webmail/
 set query_command			= ~/.mutt/ldap-wotif.pl
-set record					= imaps://wtfcorehtc1/archive
+set record					= imaps://webmail/archive
 set sig_dashes				= no
 set signature				= ~/.signature
+set smime_is_default
+set smime_default_key		= "48420abb.0"
 set smtp_authenticators		= login
-set smtp_url				= smtp://awalford@wtfcorehtc1:587/
-set spoolfile				= imaps://wtfcorehtc1/
+set smtp_url				= smtp://awalford@webmail:587/
+set spoolfile				= imaps://webmail/
 set status_format			= '-%r-WOTIF: %f [Msgs:%?M?%M/?%m%?n? New:%n?%?o? Old:%o?%?d? Del:%d?%?F? Flag:%F?%?t? Tag:%t?%?p? Post:%p?%?b? Inc:%b?%?l? %l?%?V? Showing:%V?]---(%s/%S)-%>-(%P)---'
 set timeout					= 600
 set use_envelope_from		= yes
 
-set smime_is_default
-set smime_default_key		= "48420abb.0"
-
-save-hook . imaps://wtfcorehtc1/archive
+save-hook . imaps://webmail/archive
 
 folder-hook . "set index_format='%Z %[%F %H:%M] %-15.15L %?M?+& ? %s%*  (%?M?+%3M&%4c?)'"
 folder-hook servicedesk "set index_format='%Z %[%F %H:%M] %?M?+& ? %s%*  (%?M?+%3M&%4c?)'"
