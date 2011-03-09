@@ -3,7 +3,7 @@ source ~/.muttrc
 set from					= a.walford@student.qut.edu.au
 set imap_keepalive			= 60
 set imap_user				= n4083806
-set imap_pass				= os778HW+
+set imap_pass				= aHycF3sw
 set imap_check_subscribed	= yes
 set index_format			= '%Z %[%F %H:%M] %-15.15L %?M?+& ? %s%*  (%?M?+%3M&%4c?)'
 set folder					= imaps://outlook.qut.edu.au
