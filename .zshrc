@@ -2,9 +2,15 @@
 
 umask u=rwx,g=rwx
 
-eval `dircolors ~/.dir_colors`
-
-LS_OPTIONS=($LS_OPTIONS "--color=auto" "-F" "-b" "-T" "0")
+case "$(uname)" in
+	Darwin)
+		LS_OPTIONS=("-G" "-F" "-b" "-T")
+		;;
+	*)
+		eval `dircolors ~/.dir_colors`
+		LS_OPTIONS=($LS_OPTIONS "--color=auto" "-F" "-b" "-T" "0")
+		;;
+esac
 
 alias ls="/bin/ls $LS_OPTIONS"
 
@@ -13,7 +19,14 @@ alias mutts="/usr/bin/mutt -F ~/.mutt/muttrc-synarch"
 alias muttw="/usr/bin/mutt -F ~/.mutt/muttrc-wotif"
 alias muttq="/usr/bin/mutt -F ~/.mutt/muttrc-qut"
 
-alias tmux="TERM=xterm-256color /usr/bin/tmux"
+case "$(uname)" in
+	Darwin)
+		alias tmux="TERM=xterm-256color /opt/local/bin/tmux"
+		;;
+	*)
+		alias tmux="TERM=xterm-256color /usr/bin/tmux"
+		;;
+esac
 
 # Completion
 
