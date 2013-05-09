@@ -22,9 +22,17 @@ export EDITOR=vim;   VISUAL=$EDITOR
 # History
 
 HISTFILE=~/.zhistory
-HISTSIZE=500; SAVEHIST=$HISTSIZE
+HISTSIZE=5000; SAVEHIST=$HISTSIZE
 
 if [ "`id -u`" -eq 0 ]; then
   export PATH="$PATH:/sbin:/usr/sbin:/usr/local/sbin:/opt/sbin"
 fi
-export PATH="$PATH:/opt/bin:$HOME/bin"
+export PATH="$PATH:/opt/bin:$HOME/bin:/opt/local/bin"
+
+export EC2_HOME=~/Downloads/ec2-api-tools-1.5.2.4
+export EC2_PRIVATE_KEY=~/.ec2/pk-DSCVY2MBFREH7E6FC5LM2SQTBVZ4HX4N.pem
+export EC2_CERT=~/.ec2/cert-DSCVY2MBFREH7E6FC5LM2SQTBVZ4HX4N.pem
+export EC2_URL=https://ec2.us-west-1.amazonaws.com
+export PATH=$PATH:~/Downloads/ec2-api-tools-1.5.2.4/bin
+export JAVA_HOME=/Library/Java/Home
+export CLASSPATH="$HOME/lib/*"
