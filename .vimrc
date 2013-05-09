@@ -1,14 +1,13 @@
 " ~/.vimrc - vim configuration file
 " Language:     Vim 6.1 script
-" Author:       Alexandra Walford <chroma@delusion.de>
-" Last Change:  06 February, 2004
+" Author:       Alexandra Walford <alexandra@walford.id.au>
 
 " handy:
 "   :v/./.,/./-1join - squeeze > 2 blank lines into one
 
 " options {{{
 
-set nocp ai ek noet gd hid nohls list lz noml more nosol wrap sm smd sta terse tf title vb
+set nocp ai ek et gd hid nohls list lz noml more nu nosol wrap sm smd sta terse tf title vb
 set bs=2 cpt=.,w,b,u,t hi=50 ls=2 mat=2 report=0 sj=1 so=6 ss=10 sts=4 sw=4 ts=4 tw=0 wm=10
 set bg=light cms=\ /*\ %s\ */ ff=unix fdm=marker fo=crql sh=/bin/sh shm=a rtp+=/opt/share/vim
 set lcs=tab:>-,trail:-,extends:>,precedes:< t_vb= titleold= titlestring=%t fcs=vert:\|,fold:\ 
@@ -34,6 +33,12 @@ endif
 " else
 "   set t_Sf=[3%dm    t_Sb=[4%dm
 " endif
+
+if &term =~ "xterm-color"
+  set t_Co=16
+  set t_AB=[%?%p1%{8}%<%t%p1%{40}%+%e%p1%{92}%+%;%dm
+  set t_AF=[%?%p1%{8}%<%t%p1%{30}%+%e%p1%{82}%+%;%dm
+endif
 
 if &term =~ "screen"
   set t_Co=256
@@ -99,6 +104,8 @@ nmap		M			:make<CR><CR><CR>
 nmap		K			:Man <cword><CR>
 
 inoremap	<Tab>		<C-R>=InsertTabWrapper()<CR>
+inoremap <Tab> <C-N>
+inoremap <S-Tab> <C-P>
 
 vnoremap	<C-X>		<Esc>`.``gvP``P
 
@@ -129,7 +136,7 @@ noremap		<RightMouse> <LeftMouse>za
 noremap!	<RightMouse> <C-O><LeftMouse><C-O>za
 
 " remove annoying insert mode C-U mapping
-imap		<C-U>		<Esc>d0i
+"imap		<C-U>		<Esc>d0i
 
 " }}}
 
@@ -186,6 +193,12 @@ if has ("autocmd") " {{{
   au FileType                     tex,plaintex,bib          let g:Tex_Com_citet = "\\citet{<++>}<++>"
   au FileType                     tex,plaintex,bib          let g:Tex_Com_ref = "\\ref{<++>}<++>"
   au FileType                     tex,plaintex,bib          let g:Tex_PromptedCommands = "citep,citet,ref,label"
+  au FileType                     crontab                   set nobackup nowritebackup
+  au FileType                     mvn_pom                   set sts=2 sw=2 ts=2
+  au FileType                     java                      vmap = :JavaFormat<CR>
+  au FileType                     java                      cmap gg=G :%JavaFormat<CR>
+  au BufRead,BufNewFile *.vcl :set ft=vcl
+  au! Syntax vcl source ~/.vim/syntax/vcl.vim
   au BufEnter                     *                         call SwitchTitle ()
   augroup gpg " automatically decrypt gpg files and then re-encrypt them
     au!
@@ -208,6 +221,7 @@ if has ("syntax") " {{{
   hi SpellCap   ctermfg=12  ctermbg=none
   hi SpellRare  ctermfg=13  ctermbg=none
   hi SpellLocal ctermfg=14  ctermbg=none
+  hi SpecialKey guifg=#000000
 endif " }}}
 
 " functions {{{
