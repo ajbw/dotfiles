@@ -35,6 +35,27 @@ alias git-cleanup='if git branch -l --merged | grep -qv "^*"; then git branch -d
 zstyle ':completion:*:default' list-colors ${(s.:.)LS_COLORS}
 autoload -U compinit; compinit
 
+# Initialize colors.
+autoload -U colors
+colors
+
+# Allow for functions in the prompt.
+setopt PROMPT_SUBST
+
+# Autoload zsh functions.
+fpath=(~/.zsh/functions $fpath)
+autoload -U ~/.zsh/functions/*(:t)
+
+# Enable auto-execution of functions.
+typeset -ga preexec_functions
+typeset -ga precmd_functions
+typeset -ga chpwd_functions
+
+# Append git functions needed for prompt.
+preexec_functions+='preexec_update_git_vars'
+precmd_functions+='precmd_update_git_vars'
+chpwd_functions+='chpwd_update_git_vars'
+
 if [ -x /etc/profile.d/prompt.sh ]; then
     . /etc/profile.d/prompt.sh # get nice prompts even when it's not a login shell
 else
