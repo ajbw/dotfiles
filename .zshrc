@@ -69,8 +69,7 @@ else
         PS1='! ${PWD/#$HOME/~}$ '
       ;;
       /bin/zsh)
-        job_count="%(1j. %{[1;31m%}%j%{[0m%}.)"
-        PS1='%{[0m%}%n@%m:%~'$job_count' %{%(!.[0;31m.[0;32m)%}%#> %{[0m%}'
+        PS1=$'%{$reset_color%}%n@%m:%~$(prompt_have_krb5_ticket)$(prompt_git_info)$(prompt_background_jobs) %{%(!.$fg_no_bold[red].$fg_no_bold[green])%}%#> %{$reset_color%}'
         case "$TERM" in
           screen*)
             #PS1="%{k%n:%(3~|%-1~/.../%1~|%~)\\%}$PS1"

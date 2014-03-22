@@ -1,0 +1,3 @@
+if ! klist -t &>/dev/null; then
+    printf "%s" " %{$fg[red]%}!"
+fi
