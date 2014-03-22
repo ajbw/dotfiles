@@ -36,3 +36,5 @@ export EC2_URL=https://ec2.us-west-1.amazonaws.com
 export PATH=$PATH:~/Downloads/ec2-api-tools-1.5.2.4/bin
 export JAVA_HOME=/Library/Java/Home
 export CLASSPATH="$HOME/lib/*"
+
+export DOCKER_HOST=tcp://127.0.0.1:4243
