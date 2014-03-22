@@ -209,6 +209,7 @@ if has ("autocmd") " {{{
   au FileType                     java                      cmap gg=G :%JavaFormat<CR>
   au FileType                     puppet                    filetype indent plugin on
   au FileType                     ruby,python,yaml          filetype indent plugin on
+  au BufRead,BufNewFile           *.pp                      :set ft=puppet
   au BufRead,BufNewFile           *.md                      :set ft=markdown
   au BufRead,BufNewFile           *.vcl                     :set ft=vcl
   au BufRead,BufNewFile           *.eyaml                   :set ft=yaml nowrap
