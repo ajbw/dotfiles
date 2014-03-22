@@ -4,7 +4,7 @@
 [color]
     ui = true
 [core]
-    editor = /opt/local/bin/vim
+    editor = vim
     excludesfile = /Users/awalford/.gitignore
 [alias]
     lg = log --color --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit
