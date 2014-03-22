@@ -28,6 +28,8 @@ case "$(uname)" in
 		;;
 esac
 
+alias git-cleanup='if git branch -l --merged | grep -qv "^*"; then git branch -d $(git branch -l --merged | grep -v "^*"); fi; git remote prune origin'
+
 # Completion
 
 zstyle ':completion:*:default' list-colors ${(s.:.)LS_COLORS}
