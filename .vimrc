@@ -209,8 +209,8 @@ if has ("autocmd") " {{{
   au FileType                     java                      cmap gg=G :%JavaFormat<CR>
   au FileType                     puppet                    filetype indent plugin on
   au FileType                     ruby,python,yaml          filetype indent plugin on
-  au BufRead,BufNewFile *.vcl :set ft=vcl
-  au! Syntax vcl source ~/.vim/syntax/vcl.vim
+  au BufRead,BufNewFile           *.vcl                     :set ft=vcl
+  au! Syntax                      vcl                       source ~/.vim/syntax/vcl.vim
   au BufEnter                     *                         call SwitchTitle ()
   augroup gpg " automatically decrypt gpg files and then re-encrypt them
     au!
