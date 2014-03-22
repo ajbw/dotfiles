@@ -1,0 +1,23 @@
+[user]
+    name = Alexandra Spillane
+    email = alexandra.spillane@wotifgroup.com
+[color]
+    ui = true
+[core]
+    editor = /opt/local/bin/vim
+    excludesfile = /Users/awalford/.gitignore
+[alias]
+    lg = log --color --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit
+    lgs = log --stat --color --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit
+    dt = difftool
+    pw = push origin $(git rev-parse --abbrev-ref HEAD)
+    b = checkout -b
+    c = checkout
+[diff]
+    tool = vimdiff
+[merge]
+    tool = vimdiff
+[difftool]
+    prompt = false
+[push]
+    default = simple

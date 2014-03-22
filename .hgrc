@@ -1,8 +1,0 @@
-[ui]
-username = Alexandra Walford <alexandra@walford.id.au>
-editor = vim
-merge = vimdiff
-
-[merge-tools]
-vimdiff.executable = vim
-vimdiff.args = -d $local $other
