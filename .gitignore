@@ -29,6 +29,7 @@ vbox/
 .Xauthority
 .anyconnect
 .bash_history
+.bogofilter/wordlist.db
 .boot2docker/
 .cache/
 .cisco/
@@ -43,11 +44,17 @@ vbox/
 .irb_history
 .keepassx/
 .lesshst
+.links2/
 .local/
 .locks/
 .macports
+.maildir
+.mysql_history
 .nbprofiler/
+.procmail/
+.rbenv/
 .rnd
+.ruby-version
 .ssh/
 .sqldeveloper/
 .subversion/
