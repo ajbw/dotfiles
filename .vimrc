@@ -137,6 +137,11 @@ nmap		+			za
 noremap		<RightMouse> <LeftMouse>za
 noremap!	<RightMouse> <C-O><LeftMouse><C-O>za
 
+" 3-way diffs
+nmap    dR :diffg REMOTE<CR>
+nmap    dB :diffg BASE<CR>
+nmap    dL :diffg LOCAL<CR>
+
 " remove annoying insert mode C-U mapping
 "imap		<C-U>		<Esc>d0i
 
