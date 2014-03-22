@@ -142,6 +142,9 @@ nmap    dR :diffg REMOTE<CR>
 nmap    dB :diffg BASE<CR>
 nmap    dL :diffg LOCAL<CR>
 
+" easier yank to system clipboard
+vmap Y "*y
+
 " remove annoying insert mode C-U mapping
 "imap		<C-U>		<Esc>d0i
 
