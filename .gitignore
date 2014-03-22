@@ -51,6 +51,7 @@ vbox/
 .ssh/
 .sqldeveloper/
 .subversion/
+.vim/.netrwhist
 .viminfo
 .wireshark/
 .wireshark-etc/
