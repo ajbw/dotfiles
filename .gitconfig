@@ -1,10 +1,10 @@
 [user]
     name = Alexandra Spillane
-    email = alexandra.spillane@wotifgroup.com
+    email = alexandra@spillane.me
 [color]
     ui = true
 [core]
-    editor = /opt/local/bin/vim
+    editor = vim
     excludesfile = /Users/awalford/.gitignore
 [alias]
     lg = log --color --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit
@@ -20,4 +20,4 @@
 [difftool]
     prompt = false
 [push]
-    default = simple
+    default = current
