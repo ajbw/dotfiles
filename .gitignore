@@ -60,6 +60,7 @@ vbox/
 .subversion/
 .vim/.netrwhist
 .viminfo
+.virtualenvs/
 .wireshark/
 .wireshark-etc/
 .zcompdump
