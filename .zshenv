@@ -38,3 +38,8 @@ export JAVA_HOME=/Library/Java/Home
 export CLASSPATH="$HOME/lib/*"
 
 export DOCKER_HOST=tcp://127.0.0.1:4243
+
+if which virtualenvwrapper.sh-2.7 &>/dev/null; then
+    export WORKON_HOME=$HOME/.virtualenvs
+    source `which virtualenvwrapper.sh-2.7`
+fi
