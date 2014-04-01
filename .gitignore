@@ -20,6 +20,7 @@ resume/
 svn/
 tmp/
 uni/
+vagrant/
 vbox/
 .Trash/
 .CFUserTextEncoding
@@ -60,6 +61,7 @@ vbox/
 .sqldeveloper/
 .subversion/
 .testenv/
+.vagrant.d/
 .vim/.netrwhist
 .viminfo
 .virtualenvs/
