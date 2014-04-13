@@ -214,6 +214,7 @@ if has ("autocmd") " {{{
   au BufRead,BufNewFile           *.vcl                     :set ft=vcl
   au BufRead,BufNewFile           *.eyaml                   :set ft=yaml nowrap
   au! Syntax                      vcl                       source ~/.vim/syntax/vcl.vim
+  au FileType                     conf,sh                   setl fdm=expr foldexpr=getline(v:lnum)[0]==\"#\"
   au BufEnter                     *                         call SwitchTitle ()
   augroup gpg " automatically decrypt gpg files and then re-encrypt them
     au!
