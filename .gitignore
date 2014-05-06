@@ -38,6 +38,7 @@ vbox/
 .cpan/
 .cups/
 .dropbox/
+.dropbox-master/
 .fontconfig/
 .fonts/
 .gem/
@@ -57,6 +58,7 @@ vbox/
 .rbenv/
 .rnd
 .ruby-version
+.serverauth.*
 .ssh/
 .sqldeveloper/
 .subversion/
@@ -70,3 +72,4 @@ vbox/
 .xenmaster/
 .zcompdump
 .zhistory
+.zsh/localenv
