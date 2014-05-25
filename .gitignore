@@ -53,6 +53,8 @@ vbox/
 .maildir
 .mysql_history
 .nbprofiler/
+.node-gyp/
+.npm/
 .procmail/
 .python-eggs/
 .rbenv/
