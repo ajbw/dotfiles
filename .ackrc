@@ -1,1 +1,2 @@
 --type-add=puppet:ext:pp
+--type-add=scss:ext:scss
