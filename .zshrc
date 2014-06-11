@@ -21,7 +21,7 @@ alias muttq="/usr/bin/mutt -F ~/.mutt/muttrc-qut"
 
 case "$(uname)" in
 	Darwin)
-		alias tmux="TERM=xterm-256color /opt/local/bin/tmux"
+		alias tmux="TERM=xterm-256color /usr/local/bin/tmux"
 		;;
 	*)
 		alias tmux="TERM=xterm-256color /usr/bin/tmux"
