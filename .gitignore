@@ -1,6 +1,7 @@
 *.pyc
 .*.swp
 
+Applications/
 Desktop/
 Documents/
 Downloads/
