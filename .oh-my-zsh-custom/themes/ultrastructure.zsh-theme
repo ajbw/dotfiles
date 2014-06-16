@@ -47,7 +47,7 @@ ZSH_THEME_KRB5_NO_TICKET=" %{$fg[red]%}⚠ %{$reset_color%}"
 MODE_INDICATOR=" %{$fg_bold[red]%}✍ %{$reset_color%}"
 INS_MODE_INDICATOR=" %{$fg_bold[green]%}✍ %{$reset_color%}"
 
-RPS1='$(vi_mode_better_prompt_info)${return_code}$(have_krb5_ticket)'
+RPS1='$(vi_mode_prompt_info)${return_code}$(have_krb5_ticket)'
 
 function accept-line-or-clear-warning () {
 	if [[ -z $BUFFER ]]; then
