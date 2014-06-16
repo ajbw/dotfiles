@@ -59,6 +59,7 @@ vbox/
 .npm/
 .oh-my-zsh-custom/docker.zsh
 .oh-my-zsh-custom/homebrew.zsh
+.oh-my-zsh-custom/rbenv.zsh
 .procmail/
 .python-eggs/
 .rbenv/
