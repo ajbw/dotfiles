@@ -33,6 +33,7 @@ vbox/
 .bash_history
 .bogofilter/wordlist.db
 .boot2docker/
+.bundler/
 .cache/
 .cisco/
 .config/
@@ -73,6 +74,7 @@ vbox/
 .wireshark/
 .wireshark-etc/
 .xenmaster/
-.zcompdump
+.zcompdump*
 .zhistory
+.zsh-update
 .zsh/localenv

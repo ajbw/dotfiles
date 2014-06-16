@@ -1,1 +1,0 @@
-printf "%s" "%(1j. %{$fg_bold[red]%}%j%{$reset_color%}.)"
