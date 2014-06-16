@@ -57,6 +57,8 @@ vbox/
 .nbprofiler/
 .node-gyp/
 .npm/
+.oh-my-zsh-custom/docker.zsh
+.oh-my-zsh-custom/homebrew.zsh
 .procmail/
 .python-eggs/
 .rbenv/
