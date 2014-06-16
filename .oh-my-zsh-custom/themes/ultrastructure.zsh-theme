@@ -23,7 +23,9 @@ local pwd="%{$fg[magenta]%}%3~%{$reset_color%}"
 local ref=$(command git symbolic-ref HEAD 2> /dev/null) || \
 local ref=$(command git rev-parse --short HEAD 2> /dev/null)
 
-PROMPT='${time} ${user}${host}:${pwd} %{$fg[red]%}${ref#refs/heads/} $(git_prompt_status)%{$reset_color%}%# '
+local jobs="%(1j.%{$fg[red]%}%j .)"
+
+PROMPT='${time} ${user}${host}:${pwd} %{$fg[red]%}${ref#refs/heads/} $(git_prompt_status)${jobs}%{$reset_color%}%# '
 
 ZSH_THEME_GIT_PROMPT_PREFIX=" %{$fg[red]%}"
 ZSH_THEME_GIT_PROMPT_SUFFIX="%{$reset_color%} "
