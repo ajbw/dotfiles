@@ -20,12 +20,9 @@ local host="@%{$fg[blue]%}%m%{$reset_color%}"
 # Compacted $PWD
 local pwd="%{$fg[magenta]%}%3~%{$reset_color%}"
 
-local ref=$(command git symbolic-ref HEAD 2> /dev/null) || \
-local ref=$(command git rev-parse --short HEAD 2> /dev/null)
-
 local jobs="%(1j.%{$fg[red]%}%j .)"
 
-PROMPT='${time} ${user}${host}:${pwd} %{$fg[red]%}${ref#refs/heads/} $(git_prompt_status)${jobs}%{$reset_color%}%# '
+PROMPT='${time} ${user}${host}:${pwd} %{$fg[red]%}$(git_branch_name) $(git_prompt_status)${jobs}%{$reset_color%}%# '
 
 ZSH_THEME_GIT_PROMPT_PREFIX=" %{$fg[red]%}"
 ZSH_THEME_GIT_PROMPT_SUFFIX="%{$reset_color%} "
