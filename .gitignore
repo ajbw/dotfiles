@@ -71,6 +71,7 @@ vbox/
 .vim/.netrwhist
 .viminfo
 .virtualenvs/
+.warprc
 .wireshark/
 .wireshark-etc/
 .xenmaster/
