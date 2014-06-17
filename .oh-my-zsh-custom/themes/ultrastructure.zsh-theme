@@ -6,12 +6,12 @@
 # The exit code visual cues will only display once.
 # (i.e. they will be reset, even if you hit enter a few times on empty command prompts)
 
-# local time, color coded by last return code
+# Local time, color coded by last return code
 time_enabled="%(?..%{$fg[red]%})%D{%H:%M:%S}%{$reset_color%}"
 time_disabled="%{$fg[green]%}%*%{$reset_color%}"
 time=$time_enabled
 
-# user part, color coded by privileges
+# User part, color coded by privileges
 local user="%(!.%{$fg[red]%}.%{$fg[green]%})%n%{$reset_color%}"
 
 # Hostname part.
@@ -20,9 +20,13 @@ local host="@%{$fg[blue]%}%m%{$reset_color%}"
 # Compacted $PWD
 local pwd="%{$fg[magenta]%}%3~%{$reset_color%}"
 
-local jobs="%(1j.%{$fg[red]%}%j .)"
+# Backgrounded jobs
+local jobs="%(1j.%{$fg_bold[red]%}%j .)"
 
-PROMPT='${time} ${user}${host}:${pwd} %{$fg[red]%}$(git_branch_name) $(git_prompt_status)${jobs}%{$reset_color%}%# '
+# End marker
+local endmarker="%(!.%{$fg[red]%}.%{$fg[green]%})%#%{$fg_bold[black]%}>%{$reset_color%}"
+
+PROMPT='${time} ${user}${host}:${pwd} %{$fg[red]%}$(git_branch_name) $(git_prompt_status)${jobs}%{$reset_color%}${endmarker} '
 
 ZSH_THEME_GIT_PROMPT_PREFIX=" %{$fg[red]%}"
 ZSH_THEME_GIT_PROMPT_SUFFIX="%{$reset_color%} "
