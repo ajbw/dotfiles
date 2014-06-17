@@ -24,7 +24,7 @@ local pwd="%{$fg[magenta]%}%3~%{$reset_color%}"
 local jobs="%(1j.%{$fg_bold[red]%}%j .)"
 
 # End marker
-local endmarker="%(!.%{$fg[red]%}.%{$fg[green]%})%#%{$fg_bold[black]%}>%{$reset_color%}"
+local endmarker="%(!.%{$fg[red]%}.%{$fg[green]%})%#%{$reset_color%}>%{$reset_color%}"
 
 PROMPT='${time} ${user}${host}:${pwd} %{$fg[red]%}$(git_branch_name) $(git_prompt_status)${jobs}%{$reset_color%}${endmarker} '
 
