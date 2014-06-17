@@ -29,7 +29,7 @@ local jobs="%(1j.%{$fg_bold[red]%}%j .)"
 # End marker
 local endmarker="%(!.%{$fg[red]%}.%{$fg_bold[black]%})%#%{$fg_bold[black]%}>%{$reset_color%}"
 
-PROMPT='${time} ${user}${host}:${pwd} %{$fg[red]%}$(git_branch_name) $(git_prompt_status)${jobs}%{$reset_color%}${endmarker} '
+PROMPT='${time} ${user}${host}:${pwd} %{$fg[red]%}$(current_branch) $(git_prompt_status)${jobs}%{$reset_color%}${endmarker} '
 
 ZSH_THEME_GIT_PROMPT_PREFIX=" %{$fg[red]%}"
 ZSH_THEME_GIT_PROMPT_SUFFIX="%{$reset_color%} "
