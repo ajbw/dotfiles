@@ -49,7 +49,7 @@ local _end="%(!.%{$fg[red]%}.%{$fg_bold[black]%})%#%{$fg_bold[black]%}>%{$reset_
 function _us_git_part() {
     local _branch=$(current_branch)
     if [[ -n "$_branch" ]]; then
-        echo "%{$fg[red]%}$_branch $(git_prompt_status) "
+        echo "%{$fg[red]%}$_branch $(git_prompt_status)"
     fi
 }
 
