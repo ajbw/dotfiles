@@ -18,7 +18,7 @@ time=$time_enabled
 local user="%(!.%{$fg[red]%}.%{$fg[green]%})%n%{$reset_color%}"
 
 # Hostname part.
-local host="@%{$fg[blue]%}%m%{$reset_color%}"
+local host="%{$fg[blue]%}%m%{$reset_color%}"
 
 # Compacted $PWD
 local pwd="%{$fg[magenta]%}%3~%{$reset_color%}"
@@ -26,10 +26,21 @@ local pwd="%{$fg[magenta]%}%3~%{$reset_color%}"
 # Backgrounded jobs
 local jobs="%(1j.%{$fg_bold[red]%}%j .)"
 
+# Separators
+local _at="%{$fg_bold[black]%}@"
+local _colon="%{$fg_bold[black]%}:"
 # End marker
 local endmarker="%(!.%{$fg[red]%}.%{$fg_bold[black]%})%#%{$fg_bold[black]%}>%{$reset_color%}"
 
-PROMPT='${time} ${user}${host}:${pwd} %{$fg[red]%}$(current_branch) $(git_prompt_status)${jobs}%{$reset_color%}${endmarker} '
+# Git info
+function _us_git_part() {
+    local _branch=$(current_branch)
+    if [[ -n "$_branch" ]]; then
+        echo "%{$fg[red]%}$_branch $(git_prompt_status) "
+    fi
+}
+
+PROMPT='${time} ${user}${_at}${host}${_colon}${pwd} $(_us_git_part)${jobs}${endmarker} '
 
 ZSH_THEME_GIT_PROMPT_PREFIX=" %{$fg[red]%}"
 ZSH_THEME_GIT_PROMPT_SUFFIX="%{$reset_color%} "
