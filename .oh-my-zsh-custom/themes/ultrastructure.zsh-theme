@@ -10,7 +10,7 @@ BASE16_SCHEME="chalk"
 BASE16_VARIANT="dark"
 
 # Local time, color coded by last return code
-time_enabled="%(?..%{$fg[red]%})%D{%H:%M:%S}%{$reset_color%}"
+time_enabled="%(?.%{$fg_bold[black]%}.%{$fg[red]%})%D{%H:%M:%S}%{$reset_color%}"
 time_disabled="%{$fg[green]%}%*%{$reset_color%}"
 time=$time_enabled
 
