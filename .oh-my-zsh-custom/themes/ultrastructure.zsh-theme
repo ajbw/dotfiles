@@ -1,47 +1,10 @@
-# the idea of this theme is to contain a lot of info in a small string, by
-# compressing some parts and colorcoding, which bring useful visual cues,
-# while limiting the amount of colors and such to keep it easy on the eyes.
-# When a command exited >0, the timestamp will be in red and the exit code
-# will be on the right edge.
-# The exit code visual cues will only display once.
-# (i.e. they will be reset, even if you hit enter a few times on empty command prompts)
+## Plugin variables
 
+# base16 plugin config
 BASE16_SCHEME="chalk"
 BASE16_VARIANT="dark"
 
-# Local time, color coded by last return code
-time_enabled="%(?.%{$fg_bold[black]%}.%{$fg[red]%})%D{%H:%M:%S}%{$reset_color%}"
-time_disabled="%{$fg[green]%}%*%{$reset_color%}"
-time=$time_enabled
-
-# User part, color coded by privileges
-local user="%(!.%{$fg[red]%}.%{$fg[green]%})%n%{$reset_color%}"
-
-# Hostname part.
-local host="%{$fg[blue]%}%m%{$reset_color%}"
-
-# Compacted $PWD
-local pwd="%{$fg[magenta]%}%3~%{$reset_color%}"
-
-# Backgrounded jobs
-local jobs="%(1j.%{$fg_bold[red]%}%j .)"
-
-# Separators
-local _at="%{$fg_bold[black]%}@"
-local _colon="%{$fg_bold[black]%}:"
-# End marker
-local endmarker="%(!.%{$fg[red]%}.%{$fg_bold[black]%})%#%{$fg_bold[black]%}>%{$reset_color%}"
-
-# Git info
-function _us_git_part() {
-    local _branch=$(current_branch)
-    if [[ -n "$_branch" ]]; then
-        echo "%{$fg[red]%}$_branch $(git_prompt_status) "
-    fi
-}
-
-PROMPT='${time} ${user}${_at}${host}${_colon}${pwd} $(_us_git_part)${jobs}${endmarker} '
-
+# git plugin config
 ZSH_THEME_GIT_PROMPT_PREFIX=" %{$fg[red]%}"
 ZSH_THEME_GIT_PROMPT_SUFFIX="%{$reset_color%} "
 ZSH_THEME_GIT_PROMPT_DIRTY="%{$fg[yellow]%}☂ " # Ⓓ
@@ -55,27 +18,60 @@ ZSH_THEME_GIT_PROMPT_UNMERGED="%{$fg[magenta]%}❕ " # ⓤ ⑊
 ZSH_THEME_GIT_PROMPT_AHEAD="%{$fg[blue]%}⬆ "
 ZSH_THEME_GIT_PROMPT_BEHIND="%{$fg[blue]%}⬇ "
 
-# elaborate exitcode on the right when >0
-return_code_enabled="%(?.. %{$fg[red]%}%? ↵%{$reset_color%})"
-return_code_disabled=
-return_code=$return_code_enabled
-
+# krb5 plugin config
 ZSH_THEME_KRB5_NO_TICKET=" %{$fg[red]%}⚠ %{$reset_color%}"
 
+# vi-mode plugin config
 MODE_INDICATOR=" %{$fg_bold[red]%}✍ %{$reset_color%}"
 INS_MODE_INDICATOR=" %{$fg_bold[green]%}✍ %{$reset_color%}"
 
-RPS1='$(vi_mode_prompt_info)${return_code}$(have_krb5_ticket)'
+## Local prompt variables
+
+# Local time, color coded by last return code
+_time_enabled="%(?.%{$fg_bold[black]%}.%{$fg[red]%})%D{%H:%M:%S}%{$reset_color%}"
+_time_disabled="%{$fg[green]%}%D{%H:%M:%S}%{$reset_color%}"
+_time=$_time_enabled
+
+# User part, color coded by privileges
+local _user="%(!.%{$fg[red]%}.%{$fg[green]%})%n"
+# Hostname part.
+local _host="%{$fg[blue]%}%m"
+# Compacted $PWD
+local _pwd="%{$fg[magenta]%}%3~"
+# Backgrounded jobs - display when at least one job is running backgrounded
+local _jobs="%(1j.%{$fg_bold[red]%}%j .)"
+# Separators
+local _at="%{$fg_bold[black]%}@"
+local _colon="%{$fg_bold[black]%}:"
+local _end="%(!.%{$fg[red]%}.%{$fg_bold[black]%})%#%{$fg_bold[black]%}>%{$reset_color%}"
+
+# Git info
+function _us_git_part() {
+    local _branch=$(current_branch)
+    if [[ -n "$_branch" ]]; then
+        echo "%{$fg[red]%}$_branch $(git_prompt_status) "
+    fi
+}
+
+# Display exit code when the previous command exited with an error
+_rc_enabled="%(?.. %{$fg[red]%}%? ↵%{$reset_color%})"
+_rc_disabled=""
+_rc=$_rc_enabled
 
 function accept-line-or-clear-warning () {
 	if [[ -z $BUFFER ]]; then
-		time=$time_disabled
-		return_code=$return_code_disabled
+		_time=$_time_disabled
+		_rc=$_rc_disabled
 	else
-		time=$time_enabled
-		return_code=$return_code_enabled
+		_time=$_time_enabled
+		_rc=$_rc_enabled
 	fi
 	zle accept-line
 }
 zle -N accept-line-or-clear-warning
 bindkey '^M' accept-line-or-clear-warning
+
+## Prompts
+
+PROMPT='${_time} ${_user}${_at}${_host}${_colon}${_pwd} $(_us_git_part)${_jobs}${_end} '
+RPS1='$(vi_mode_prompt_info)${_rc}$(have_krb5_ticket)'
