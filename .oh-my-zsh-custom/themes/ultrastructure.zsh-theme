@@ -29,7 +29,7 @@ INS_MODE_INDICATOR=" %{$fg_bold[green]%}✍ %{$reset_color%}"
 
 # Local time, color coded by last return code
 _time_enabled="%(?.%{$fg_bold[black]%}.%{$fg[red]%})%D{%H:%M:%S}%{$reset_color%}"
-_time_disabled="%{$fg[green]%}%D{%H:%M:%S}%{$reset_color%}"
+_time_disabled="%{$fg_bold[black]%}%D{%H:%M:%S}%{$reset_color%}"
 _time=$_time_enabled
 
 # User part, color coded by privileges
