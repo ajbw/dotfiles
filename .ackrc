@@ -1,3 +1,4 @@
 --type-add=puppet:ext:pp
 --type-add=scss:ext:scss
 --type-add=erb:ext:erb
+--type-add=spec:ext:spec
