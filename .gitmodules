@@ -13,3 +13,6 @@
 [submodule ".oh-my-zsh-custom/plugins/base16-shell/base16-shell"]
 	path = .oh-my-zsh-custom/plugins/base16-shell/base16-shell
 	url = git@github.com:chriskempson/base16-shell.git
+[submodule ".vim/bundle/suckless"]
+	path = .vim/bundle/suckless
+	url = git@github.com:fabi1cazenave/suckless.vim.git
