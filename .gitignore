@@ -44,6 +44,8 @@ vbox/
 .fontconfig/
 .fonts/
 .gem/
+.grails/
+.grails_history
 .inkscape-etc/
 .irb_history
 .keepassx/
