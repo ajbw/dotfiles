@@ -67,7 +67,7 @@ if has ("quickfix")
 endif
 
 if has ("windows")
-  set sb wmh=0
+  set sb spr wmh=0
 endif
 
 if has ("viminfo")
