@@ -7,9 +7,9 @@
 
 " options {{{
 
-set nocp ai cul ek et gd hid hls list lz noml more nu nosol wrap sm smd sta terse tf title vb
+set nocp ai cul ek et gd hid hls list lz noml more nu nosol wrap sm smd sta terse tf title udf vb
 set bs=2 cpt=.,w,b,u,t hi=50 ls=2 mat=2 report=0 sj=1 so=6 ss=10 sts=4 sw=4 ts=4 tw=0 wm=10
-set bg=dark cms=\ /*\ %s\ */ ff=unix fdm=marker fo=crql sh=/bin/sh shm=a rtp+=/opt/share/vim
+set bg=dark cms=\ /*\ %s\ */ ff=unix fdm=marker fo=crql sh=/bin/sh shm=a rtp+=/opt/share/vim udir=~/.vim/undo
 set lcs=tab:>-,trail:-,extends:>,precedes:< t_vb= titleold= titlestring=%t fcs=vert:\|,fold:\ 
 
 set statusline=%<%f\ %h\ %m%r\ %y\ 0x%B\ \(%bd\)%=%l,%c%V\ %P

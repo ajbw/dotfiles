@@ -75,6 +75,7 @@ vbox/
 .testenv/
 .vagrant.d/
 .vim/.netrwhist
+.vim/undo
 .viminfo
 .virtualenvs/
 .warprc
