@@ -1,0 +1,1 @@
+alias vssh='vagrant ssh'
