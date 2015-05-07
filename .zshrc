@@ -60,4 +60,7 @@ export PATH="/usr/local/bin:/usr/local/opt/coreutils/libexec/gnubin:$PATH:$HOME/
 
 export PINENTRY_USER_DATA=$TTY
 
+GPG_TTY=$(tty)
+export GPG_TTY
+
 if which rbenv > /dev/null; then eval "$(rbenv init -)"; fi
