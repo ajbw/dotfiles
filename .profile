@@ -20,3 +20,5 @@ fi
 if [ -d "$HOME/bin" ] ; then
     PATH="$HOME/bin:$PATH"
 fi
+
+if which rbenv > /dev/null; then eval "$(rbenv init -)"; fi

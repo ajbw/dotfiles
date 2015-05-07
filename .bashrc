@@ -97,3 +97,5 @@ fi
 if [ -f /etc/bash_completion ]; then
     . /etc/bash_completion
 fi
+
+if which rbenv > /dev/null; then eval "$(rbenv init -)"; fi

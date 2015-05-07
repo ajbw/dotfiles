@@ -48,7 +48,7 @@ ZSH_CUSTOM=~/.oh-my-zsh-custom
 # Which plugins would you like to load? (plugins can be found in ~/.oh-my-zsh/plugins/*)
 # Custom plugins may be added to ~/.oh-my-zsh/custom/plugins/
 # Example format: plugins=(rails git textmate ruby lighthouse)
-plugins=(git brew bundler fabric vi-mode wd krb5 base16-shell vagrant)
+plugins=(git brew bundler fabric vi-mode wd krb5 base16-shell vagrant rbenv)
 
 source $ZSH/oh-my-zsh.sh
 
@@ -59,3 +59,5 @@ export PATH="/usr/bin:/bin:/usr/sbin:/sbin:/usr/local/bin:/opt/X11/bin:/usr/loca
 export PATH="/usr/local/bin:/usr/local/opt/coreutils/libexec/gnubin:$PATH:$HOME/bin"
 
 export PINENTRY_USER_DATA=$TTY
+
+if which rbenv > /dev/null; then eval "$(rbenv init -)"; fi
