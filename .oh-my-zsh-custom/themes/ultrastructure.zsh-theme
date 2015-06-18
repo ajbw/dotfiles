@@ -1,7 +1,7 @@
 ## Plugin variables
 
 # base16 plugin config
-BASE16_SCHEME="chalk"
+BASE16_SCHEME="bright"
 BASE16_VARIANT="dark"
 
 # git plugin config
