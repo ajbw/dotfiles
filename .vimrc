@@ -183,6 +183,8 @@ if has ("autocmd") " {{{
   au FileType                     perl                      let perl_fold = 1
   au FileType                     perl                      let perl_include_fold = 1
   au FileType                     perl                      set fdl=1
+  au FileType                     perl                      let g:syntastic_perl_checkers = ['perl']
+  au FileType                     perl                      let g:syntastic_enable_perl_checker = 1
   au FileType                     procmail                  set fmr={,}
   au FileType                     tex,plaintex,bib          setl sp& fo+=tcq tw=80 nolist lbr spell spelllang=en_us,en_au dy=lastline sw=2 isk+=:
   au FileType                     tex,plaintex,bib          setl sts=2 sw=2 ts=2
@@ -214,6 +216,7 @@ if has ("autocmd") " {{{
   au BufRead,BufNewFile           *.md                      :set ft=markdown tw=120 spell
   au BufRead,BufNewFile           *.vcl                     :set ft=vcl
   au BufRead,BufNewFile           *.eyaml                   :set ft=yaml nowrap
+  au BufRead,BufNewFile           hopscotch-*/*/conf/*.txt                   :set ft=nginx
   au! Syntax                      vcl                       source ~/.vim/syntax/vcl.vim
   au FileType                     conf,sh                   setl fdm=expr foldexpr=getline(v:lnum)[0]==\"#\"
   au BufEnter                     *                         call SwitchTitle ()
@@ -234,12 +237,14 @@ endif " }}}
 if has ("syntax") " {{{
   syn on
   let base16colorspace=256
-  colorscheme base16-chalk
+  colorscheme base16-atelierdune
   hi SpellBad   ctermfg=Red ctermbg=none
   hi SpellCap   ctermfg=12  ctermbg=none
   hi SpellRare  ctermfg=13  ctermbg=none
   hi SpellLocal ctermfg=14  ctermbg=none
   hi SpecialKey guifg=#000000
+  hi Comment term=bold ctermfg=25 guifg=#005faf
+  hi Statement term=bold ctermfg=Magenta guifg=#20201d
 endif " }}}
 
 " functions {{{
