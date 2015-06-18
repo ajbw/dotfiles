@@ -1,5 +1,5 @@
 OPTIONS=color,hilite_pet,lit_corridor,DECgraphics,boulder:8
 #OPTIONS=msg_window:f,sortloot=loot,disclose:+i+a+v+g+c
 OPTIONS=autodig,!autopickup
-OPTIONS=number_pad
-NAME=Aurea
+#OPTIONS=number_pad
+NAME=Adinthrae
