@@ -29,6 +29,7 @@ vbox/
 .Rapp.history
 .Rhistory
 .Xauthority
+.account
 .anyconnect
 .bash_history
 .bogofilter/wordlist.db
