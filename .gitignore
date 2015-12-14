@@ -34,12 +34,15 @@ vbox/
 .bash_history
 .bogofilter/wordlist.db
 .boot2docker/
+.bundle/
 .bundler/
 .cache/
+.chef/
 .cisco/
 .config/
 .cpan/
 .cups/
+.docker/
 .dropbox/
 .dropbox-master/
 .fontconfig/
