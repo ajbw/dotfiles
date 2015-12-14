@@ -56,7 +56,7 @@ source $ZSH/oh-my-zsh.sh
 
 export PATH="/usr/bin:/bin:/usr/sbin:/sbin:/usr/local/bin:/opt/X11/bin:/usr/local/ncbi/blast/bin:/usr/texbin"
 # export MANPATH="/usr/local/man:$MANPATH"
-export PATH="/usr/local/bin:/usr/local/opt/coreutils/libexec/gnubin:$PATH:$HOME/bin"
+export PATH="/usr/local/bin:/usr/local/opt/gnu-sed/libexec/gnubin:/usr/local/opt/coreutils/libexec/gnubin:$PATH:$HOME/bin"
 
 export PINENTRY_USER_DATA=$TTY
 #eval $(perl -I${HOME}/perl5/lib/perl5 -Mlocal::lib)
