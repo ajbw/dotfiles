@@ -247,8 +247,10 @@ endif " }}}
 
 if has ("syntax") " {{{
   syn on
-  let base16colorspace=256
-  colorscheme base16-atelierdune
+  "et base16colorspace=256
+  "colorscheme base16-atelierdune
+  " jellybeans, devbox-dark-256, wombat256mod, xoria256
+  colorscheme jellybeans
   hi SpellBad   ctermfg=Red ctermbg=none
   hi SpellCap   ctermfg=12  ctermbg=none
   hi SpellRare  ctermfg=13  ctermbg=none
