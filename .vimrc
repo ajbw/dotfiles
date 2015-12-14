@@ -82,6 +82,8 @@ ru minibufexpl.vim
 
 execute pathogen#infect()
 
+let NERDTreeWinPos = "right"
+
 " maps and abbrevs {{{
 
 " let mapleader=",,"
@@ -148,6 +150,9 @@ vmap Y "*y
 " remove annoying insert mode C-U mapping
 "imap		<C-U>		<Esc>d0i
 
+" NERDtree hotkey
+nmap ,, :NERDTree<CR>
+
 " }}}
 
 if has ("eval") " {{{
@@ -167,6 +172,7 @@ endif " }}}
 if has ("autocmd") " {{{
   au!
   filetype plugin on
+  autocmd bufenter * if (winnr("$") == 1 && exists("b:NERDTreeType") && b:NERDTreeType == "primary") | q | endif
   au BufNewFile,BufRead           *.cls                     set filetype=plaintex nospell
   au FileType                     c,css,html,perl,sh,vim    setl ep&
 "   au FileType                     html,xhtml                inoremap · &middot;
