@@ -8,7 +8,7 @@
 " options {{{
 
 set nocp ai cul ek et gd hid hls list lz noml more nu nosol wrap sm smd sta terse tf title udf vb
-set bs=2 cpt=.,w,b,u,t hi=50 ls=2 mat=2 report=0 sj=1 so=6 ss=10 sts=4 sw=4 ts=4 tw=0 wm=10
+set bs=2 cpt=.,w,b,u,t fdls=1 hi=50 ls=2 mat=2 report=0 sj=1 so=6 ss=10 sts=4 sw=4 ts=4 tw=0 wm=10
 set bg=dark cms=\ /*\ %s\ */ ff=unix fdm=marker fo=crql sh=/bin/sh shm=a rtp+=/opt/share/vim udir=~/.vim/undo
 set lcs=tab:>-,trail:-,extends:>,precedes:< t_vb= titleold= titlestring=%t fcs=vert:\|,fold:\ 
 
@@ -217,17 +217,19 @@ if has ("autocmd") " {{{
   au FileType                     java                      vmap = :JavaFormat<CR>
   au FileType                     java                      cmap gg=G :%JavaFormat<CR>
   au FileType                     puppet                    filetype indent plugin on
-  au FileType                     ruby,python,yaml          filetype indent plugin on
+  au FileType                     ruby,python,yaml,eruby    filetype indent plugin on
   au FileType                     ruby,python,yaml          :setl tw=80 fdm=syntax
   au FileType                     ruby                      :setl sts=2 sw=2 ts=2
   au FileType                     ruby                      let g:syntastic_ruby_checkers = ['rubocop']
   au FileType                     ruby                      let g:syntastic_enable_ruby_checker = 1
+  au FileType                     eruby                     let g:syntastic_eruby_checkers = ['ruby']
+  au FileType                     eruby                     let g:syntastic_enable_eruby_checker = 1
   au BufRead,BufNewFile           *.pp                      :set ft=puppet
   au BufRead,BufNewFile           *.md                      :set ft=markdown tw=120 spell
   au BufRead,BufNewFile           *.vcl                     :set ft=vcl
   au BufRead,BufNewFile           *.eyaml                   :set ft=yaml nowrap
   au BufRead,BufNewFile           hopscotch-*/*/conf/*.txt                   :set ft=nginx
-  au FileType                     json                      setl foldmethod=syntax 
+  au FileType                     json                      setl foldmethod=syntax sts=2 sw=2 ts=2
   au! Syntax                      vcl                       source ~/.vim/syntax/vcl.vim
   au FileType                     conf,sh                   setl fdm=expr foldexpr=getline(v:lnum)[0]==\"#\"
   au BufEnter                     *                         call SwitchTitle ()
