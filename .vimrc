@@ -217,17 +217,19 @@ if has ("autocmd") " {{{
   au FileType                     java                      vmap = :JavaFormat<CR>
   au FileType                     java                      cmap gg=G :%JavaFormat<CR>
   au FileType                     puppet                    filetype indent plugin on
-  au FileType                     ruby,python,yaml          filetype indent plugin on
+  au FileType                     ruby,python,yaml,eruby    filetype indent plugin on
   au FileType                     ruby,python,yaml          :setl tw=80 fdm=syntax
   au FileType                     ruby                      :setl sts=2 sw=2 ts=2
   au FileType                     ruby                      let g:syntastic_ruby_checkers = ['rubocop']
   au FileType                     ruby                      let g:syntastic_enable_ruby_checker = 1
+  au FileType                     eruby                     let g:syntastic_eruby_checkers = ['ruby']
+  au FileType                     eruby                     let g:syntastic_enable_eruby_checker = 1
   au BufRead,BufNewFile           *.pp                      :set ft=puppet
   au BufRead,BufNewFile           *.md                      :set ft=markdown tw=120 spell
   au BufRead,BufNewFile           *.vcl                     :set ft=vcl
   au BufRead,BufNewFile           *.eyaml                   :set ft=yaml nowrap
   au BufRead,BufNewFile           hopscotch-*/*/conf/*.txt                   :set ft=nginx
-  au FileType                     json                      setl foldmethod=syntax 
+  au FileType                     json                      setl foldmethod=syntax sts=2 sw=2 ts=2
   au! Syntax                      vcl                       source ~/.vim/syntax/vcl.vim
   au FileType                     conf,sh                   setl fdm=expr foldexpr=getline(v:lnum)[0]==\"#\"
   au BufEnter                     *                         call SwitchTitle ()
