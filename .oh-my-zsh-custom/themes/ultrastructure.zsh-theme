@@ -58,6 +58,12 @@ _rc_enabled="%(?.. %{$fg[red]%}%? ↵%{$reset_color%})"
 _rc_disabled=""
 _rc=$_rc_enabled
 
+# Current rbenv ruby version
+function _ruby_version() {
+    echo -n "%{$fg[green]%}"
+    rbenv local 2>/dev/null || rbenv global
+}
+
 function accept-line-or-clear-warning () {
 	if [[ -z $BUFFER ]]; then
 		_time=$_time_disabled
@@ -73,5 +79,5 @@ bindkey '^M' accept-line-or-clear-warning
 
 ## Prompts
 
-PROMPT='${_time} ${_user}${_at}${_host}${_colon}${_pwd} $(_us_git_part)${_jobs}${_end} '
+PROMPT='${_time} ${_user}${_at}${_host}${_colon}${_pwd} $(_ruby_version) $(_us_git_part)${_jobs}${_end} '
 RPS1='$(vi_mode_prompt_info)${_rc}$(have_krb5_ticket)'
