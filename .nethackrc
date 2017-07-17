@@ -1,4 +1,5 @@
-OPTIONS=color,hilite_pet,lit_corridor,DECgraphics,boulder:8
+#OPTIONS=color,hilite_pet,lit_corridor,DECgraphics,boulder:8
+OPTIONS=color,hilite_pet,lit_corridor
 #OPTIONS=msg_window:f,sortloot=loot,disclose:+i+a+v+g+c
 OPTIONS=autodig,!autopickup
 OPTIONS=number_pad
