@@ -64,6 +64,14 @@ function _ruby_version() {
     rbenv local 2>/dev/null || rbenv global
 }
 
+# am I recording?
+function _script_running() {
+    local _pproc=$(ps -p $(ps -p $$ -o ppid=) -o comm=)
+    if [ $_pproc = "script" ]; then
+        echo -n "%{$fg[red]%}RECORDING "
+    fi
+}
+
 function accept-line-or-clear-warning () {
 	if [[ -z $BUFFER ]]; then
 		_time=$_time_disabled
@@ -79,5 +87,5 @@ bindkey '^M' accept-line-or-clear-warning
 
 ## Prompts
 
-PROMPT='${_time} ${_user}${_at}${_host}${_colon}${_pwd} $(_ruby_version) $(_us_git_part)${_jobs}${_end} '
+PROMPT='${_time} ${_user}${_at}${_host}${_colon}${_pwd} $(_ruby_version) $(_us_git_part)${_jobs}$(_script_running)${_end} '
 RPS1='$(vi_mode_prompt_info)${_rc}$(have_krb5_ticket)'
