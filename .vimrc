@@ -7,12 +7,51 @@
 
 " options {{{
 
-set nocp ai cul ek et gd hid hls list lz noml more nu nosol wrap sm smd sta terse tf title udf vb
-set bs=2 cpt=.,w,b,u,t fdls=1 hi=50 ls=2 mat=2 report=0 sj=1 so=6 ss=10 sts=4 sw=4 ts=4 tw=0 wm=10
+set nocompatible
+set autoindent
+"set cursorline
+set esckeys
+set expandtab
+set gdefault
+set hidden
+set hlsearch
+set list
+set lazyredraw
+set nomodeline
+set more
+set number
+set nostartofline
+set wrap
+set showmatch
+set showmode
+set smarttab
+set terse
+set ttyfast
+set title
+set udf
+set vb
+set bs=2
+set cpt=.,w,b,u,t
+set fdls=0
+set hi=50
+set ls=2
+set mat=2
+set report=0
+set sj=1
+set so=6
+set ss=10
+set sts=2
+set sw=2
+set ts=2
+set tw=0
+set wm=10
 set bg=dark cms=\ /*\ %s\ */ ff=unix fdm=marker fo=crql sh=/bin/sh shm=a rtp+=/opt/share/vim udir=~/.vim/undo
-set lcs=tab:>-,trail:-,extends:>,precedes:< t_vb= titleold= titlestring=%t fcs=vert:\|,fold:\ 
+set lcs=tab:>-,trail:-,extends:>,precedes:< t_vb= titleold= fcs=vert:\|,fold:\ 
+set ttymouse=sgr
 
-set statusline=%<%f\ %h\ %m%r\ %y\ 0x%B\ \(%bd\)%=%l,%c%V\ %P
+set t_ts=k t_fs=\\
+"
+"set statusline=%<%f\ %h\ %m%r\ %y\ 0x%B\ \(%bd\)%=%l,%c%V\ %P
 
 if &term =~ "screen-256color"
   "set t_ts=k t_fs=\\
@@ -21,7 +60,7 @@ endif
 " if &term =~ "xterm"
 "   set t_Co=8
 " endif
-" 
+"
 " if has ("terminfo")
 "   if &term =~ "screen"
 "     set t_AB=[%?%p1%{8}%<%t25;%p1%{40}%+%e5;%p1%{32}%+%;%dm
@@ -78,11 +117,16 @@ endif
 
 ru indent.vim
 ru ftplugin/man.vim
-ru minibufexpl.vim
+"ru minibufexpl.vim
 
 execute pathogen#infect()
 
 let NERDTreeWinPos = "right"
+
+let g:indentLine_color_term = 236
+let g:indentLine_char = 'â”‚'
+
+let g:syntastic_ignore_files = [ 'session\.rb', 'manage_cluster\.rb', 'config_loader\.rb', 'ecs_service_resources\.rb' ]
 
 " maps and abbrevs {{{
 
@@ -131,8 +175,6 @@ map!		<Esc>[Z		<S-Tab>
 nmap		<Tab>		:<C-U>call NormalTabWrapper(v:count, 0)<CR>
 " previous buffer
 nmap		<S-Tab>		:<C-U>call NormalTabWrapper(v:count, 1)<CR>
-" switch to MRU buffer
-nmap		`			:e #<CR>
 
 " easy fold control
 nmap		+			za
@@ -152,6 +194,13 @@ vmap Y "*y
 
 " NERDtree hotkey
 nmap ,, :NERDTree<CR>
+
+" foo[bar]  ->  bar
+nmap X dw%x``x
+
+" pry
+nmap _ ggOrequire 'pry'<Esc><C-O>Obinding.pry<Esc>
+nmap d_ :g/^\(require 'pry'\\| *binding\.pry\)$/d<CR>
 
 " }}}
 
@@ -175,7 +224,7 @@ if has ("autocmd") " {{{
   autocmd bufenter * if (winnr("$") == 1 && exists("b:NERDTreeType") && b:NERDTreeType == "primary") | q | endif
   au BufNewFile,BufRead           *.cls                     set filetype=plaintex nospell
   au FileType                     c,css,html,perl,sh,vim    setl ep&
-"   au FileType                     html,xhtml                inoremap · &middot;
+"   au FileType                     html,xhtml                inoremap Â· &middot;
 "   au FileType                     html,xhtml                inoremap & &amp;
   au FileType                     make                      setl noet
 "  au FileType                     mail                      setl ep=par-wrapper\ T2bgqw65bEe tw=65 fo-=l
@@ -194,13 +243,13 @@ if has ("autocmd") " {{{
   au FileType                     procmail                  set fmr={,}
   au FileType                     tex,plaintex,bib          setl sp& fo+=tcq tw=80 nolist lbr spell spelllang=en_us,en_au dy=lastline sw=2 isk+=:
   au FileType                     tex,plaintex,bib          setl sts=2 sw=2 ts=2
-  au FileType                     tex,plaintex,bib          imap ä \"a
-  au FileType                     tex,plaintex,bib          imap Ä \"A
-  au FileType                     tex,plaintex,bib          imap ü \"u
-  au FileType                     tex,plaintex,bib          imap Ü \"U
-  au FileType                     tex,plaintex,bib          imap ö \"o
-  au FileType                     tex,plaintex,bib          imap Ö \"O
-  au FileType                     tex,plaintex,bib          imap ß \ss{}
+  au FileType                     tex,plaintex,bib          imap Ã¤ \"a
+  au FileType                     tex,plaintex,bib          imap Ã„ \"A
+  au FileType                     tex,plaintex,bib          imap Ã¼ \"u
+  au FileType                     tex,plaintex,bib          imap Ãœ \"U
+  au FileType                     tex,plaintex,bib          imap Ã¶ \"o
+  au FileType                     tex,plaintex,bib          imap Ã– \"O
+  au FileType                     tex,plaintex,bib          imap ÃŸ \ss{}
   au FileType                     tex,plaintex,bib          map k gk
   au FileType                     tex,plaintex,bib          map j gj
   au FileType                     tex,plaintex,bib          map $ g$
@@ -214,16 +263,30 @@ if has ("autocmd") " {{{
   au FileType                     tex,plaintex,bib          let g:Tex_PromptedCommands = "citep,citet,ref,label"
   au FileType                     crontab                   set nobackup nowritebackup
   au FileType                     mvn_pom                   set sts=2 sw=2 ts=2
-  au FileType                     java                      vmap = :JavaFormat<CR>
-  au FileType                     java                      cmap gg=G :%JavaFormat<CR>
+  au FileType                     java                      set sts=4 sw=4 ts=4
+  au FileType                     java                      filetype indent plugin on
+  au FileType                     java                      let g:syntastic_java_javac_classpath = "/Users/aspillane/git/exp/aws-resource-destroyer-lambda/target/classes/com/expedia/www/aws/resource/destroyer:/Users/aspillane/.m2/repository/"
   au FileType                     puppet                    filetype indent plugin on
   au FileType                     ruby,python,yaml,eruby    filetype indent plugin on
-  au FileType                     ruby,python,yaml          :setl tw=80 fdm=syntax
-  au FileType                     ruby                      :setl sts=2 sw=2 ts=2
+  au FileType                     python,yaml               :setl tw=80 fdm=syntax
+  au FileType                     ruby                      :setl sts=2 sw=2 ts=2 tw=150
+  au FileType                     ruby                      let ruby_fold = 1
+  au FileType                     ruby                      let ruby_foldable_groups = 'def'
+  au BufRead,BufNewFile           *_spec.rb                 let ruby_foldable_groups = 'def do'
   au FileType                     ruby                      let g:syntastic_ruby_checkers = ['rubocop']
   au FileType                     ruby                      let g:syntastic_enable_ruby_checker = 1
+  au FileType                     ruby                      let g:syntastic_always_populate_loc_list = 1
+  au FileType                     ruby                      set path+=.,**
+  au BufRead,BufNewFile           manage_cluster.rb         let g:fastfold_savehook = 0
+"  au BufRead,BufNewFile           session.rb                filetype plugin off
+  au BufRead,BufNewFile           session.rb                let ruby_fold = 0
+  au BufRead,BufNewFile           session.rb                let g:fastfold_savehook = 0
+  au BufRead,BufNewFile           session.rb                set re=1
+"  au BufRead,BufNewFile           session.rb                let g:syntastic_enable_ruby_checker = 0
+"  au BufRead,BufNewFile           session.rb                let g:syntastic_ruby_checkers = []
   au FileType                     eruby                     let g:syntastic_eruby_checkers = ['ruby']
   au FileType                     eruby                     let g:syntastic_enable_eruby_checker = 1
+  au FileType                     eruby                     let g:syntastic_always_populate_loc_list = 1
   au BufRead,BufNewFile           *.pp                      :set ft=puppet
   au BufRead,BufNewFile           *.md                      :set ft=markdown tw=120 spell
   au BufRead,BufNewFile           *.vcl                     :set ft=vcl
@@ -232,6 +295,8 @@ if has ("autocmd") " {{{
   au FileType                     json                      setl foldmethod=syntax sts=2 sw=2 ts=2
   au! Syntax                      vcl                       source ~/.vim/syntax/vcl.vim
   au FileType                     conf,sh                   setl fdm=expr foldexpr=getline(v:lnum)[0]==\"#\"
+  au FileType                     javascript                let g:jsx_ext_required = 0
+  au FileType                     javascript                let g:syntastic_javascript_checkers = ['eslint']
   au BufEnter                     *                         call SwitchTitle ()
   augroup gpg " automatically decrypt gpg files and then re-encrypt them
     au!
@@ -260,7 +325,13 @@ if has ("syntax") " {{{
   hi SpecialKey guifg=#000000
   hi Comment term=bold ctermfg=25 guifg=#005faf
   hi Statement term=bold ctermfg=Magenta guifg=#20201d
+  hi Folded term=standout ctermfg=145 ctermbg=234 gui=italic guifg=#a0a8b0 guibg=#384048
+  hi VertSplit term=reverse ctermfg=231 ctermbg=59 guifg=#777777 guibg=#403c41
+  let g:airline_theme='cool'
+  syn sync fromstart
 endif " }}}
+
+match Todo /\[fargate\]/
 
 " functions {{{
 
@@ -269,7 +340,7 @@ function! SwitchTitle () " {{{
     let &titlestring = "MAN " . expand('%:t:r:r') . " - VIM"
     setl noma nolist
   else
-    set titlestring=%t
+    set titlestring=[%{substitute(getcwd(),'/Users/aspillane','~','')}]\ %f
   endif
 endfunction " }}}
 
