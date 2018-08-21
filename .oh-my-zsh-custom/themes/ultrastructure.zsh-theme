@@ -45,6 +45,8 @@ local _at="%{$fg_bold[black]%}@"
 local _colon="%{$fg_bold[black]%}:"
 local _end="%(!.%{$fg[red]%}.%{$fg_bold[black]%})%#%{$fg_bold[black]%}>%{$reset_color%}"
 
+GIT_TOPLEVEL=$(git rev-parse --show-toplevel)
+
 # Git info
 function _us_git_part() {
     local _branch=$(current_branch)
