@@ -99,3 +99,4 @@ if [ -f /etc/bash_completion ]; then
 fi
 
 if which rbenv > /dev/null; then eval "$(rbenv init -)"; fi
+[ -f ~/.fzf.colors ] && source ~/.fzf.colors
