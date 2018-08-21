@@ -31,6 +31,8 @@ vbox/
 .Xauthority
 .account
 .anyconnect
+.aws/credentials
+.babel.json
 .bash_history
 .bogofilter/wordlist.db
 .boot2docker/
@@ -49,6 +51,7 @@ vbox/
 .fonts/
 .gem/
 .gnupg/
+.gnupg-2.0/
 .grails/
 .grails_history
 .inkscape-etc/
@@ -58,17 +61,22 @@ vbox/
 .links2/
 .local/
 .locks/
+.m2/
 .macports
 .maildir
 .mysql_history
 .nbprofiler/
+.node_repl_history
 .node-gyp/
 .npm/
+.nvm/
 .oh-my-zsh-custom/docker.zsh
 .oh-my-zsh-custom/homebrew.zsh
 .oh-my-zsh-custom/rbenv.zsh
+.oracle_jre_usage/
 .perl5/
 .procmail/
+.pry_history
 .python-eggs/
 .rbenv/
 .rnd
@@ -79,6 +87,7 @@ vbox/
 .subversion/
 .testenv/
 .vagrant.d/
+.vault-token
 .vim/.netrwhist
 .vim/undo
 .viminfo
@@ -89,5 +98,6 @@ vbox/
 .xenmaster/
 .zcompdump*
 .zhistory
+.zsh_history
 .zsh-update
 .zsh/localenv
