@@ -72,3 +72,10 @@ PERL5LIB="/Users/aspillane/.perl5/lib/perl5${PERL5LIB+:}${PERL5LIB}"; export PER
 PERL_LOCAL_LIB_ROOT="/Users/aspillane/.perl5${PERL_LOCAL_LIB_ROOT+:}${PERL_LOCAL_LIB_ROOT}"; export PERL_LOCAL_LIB_ROOT;
 PERL_MB_OPT="--install_base \"/Users/aspillane/.perl5\""; export PERL_MB_OPT;
 PERL_MM_OPT="INSTALL_BASE=/Users/aspillane/.perl5"; export PERL_MM_OPT;
+export PATH="/usr/local/opt/curl/bin:$PATH"
+
+export NVM_DIR="$HOME/.nvm"
+. "/usr/local/opt/nvm/nvm.sh"
+[ -f ~/.fzf.colors ] && source ~/.fzf.colors
+
+export RIPGREP_CONFIG_PATH="$HOME/.ripgreprc"
