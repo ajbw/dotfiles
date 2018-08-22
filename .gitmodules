@@ -76,3 +76,6 @@
 [submodule ".vim/bundle/denite.nvim"]
 	path = .vim/bundle/denite.nvim
 	url = git@github.com:Shougo/denite.nvim.git
+[submodule ".vim/bundle/vim-colorschemes"]
+	path = .vim/bundle/vim-colorschemes
+	url = git@github.com:jsatk/vim-colorschemes.git
