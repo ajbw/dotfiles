@@ -214,6 +214,10 @@ nmap X dw%x``x
 nmap _ ggOrequire 'pry'<Esc><C-O>Obinding.pry<Esc>
 nmap d_ :g/^\(require 'pry'\\| *binding\.pry\)$/d<CR>
 
+" denite
+nmap ;; :Denite file/rec directory_rec<CR>
+nmap ;t :Denite tag<CR>
+
 " }}}
 
 if has ("eval") " {{{

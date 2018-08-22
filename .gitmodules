@@ -76,3 +76,6 @@
 [submodule ".vim/bundle/vim-textobj-ruby"]
 	path = .vim/bundle/vim-textobj-ruby
 	url = git@github.com:rhysd/vim-textobj-ruby.git
+[submodule ".vim/bundle/denite.nvim"]
+	path = .vim/bundle/denite.nvim
+	url = git@github.com:Shougo/denite.nvim.git
