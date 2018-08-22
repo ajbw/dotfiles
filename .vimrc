@@ -281,10 +281,8 @@ if has ("autocmd") " {{{
   au FileType                     puppet                    filetype indent plugin on
   au FileType                     ruby,python,yaml,eruby    filetype indent plugin on
   au FileType                     python,yaml               :setl tw=80 fdm=syntax
-  au FileType                     ruby                      :setl sts=2 sw=2 ts=2 tw=150
+  au FileType                     ruby                      :setl sts=2 sw=2 ts=2 tw=150 fdls=2
   au FileType                     ruby                      let ruby_fold = 1
-  au FileType                     ruby                      let ruby_foldable_groups = 'def'
-  "au BufRead,BufNewFile           *_spec.rb                 let ruby_foldable_groups = 'def do'
   au FileType                     ruby                      let g:syntastic_ruby_checkers = ['rubocop']
   au FileType                     ruby                      let g:syntastic_enable_ruby_checker = 1
   au FileType                     ruby                      let g:syntastic_always_populate_loc_list = 1
