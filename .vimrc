@@ -7,49 +7,61 @@
 
 " options {{{
 
-set nocompatible
 set autoindent
+set background=dark
+set backspace=2
+set commentstring=\ /*\ %s\ */
+set complete=.,w,b,u,t
 "set cursorline
 set esckeys
 set expandtab
+set fileformat=unix
+set fillchars=vert:\|,fold:\ 
+set foldlevelstart=0
+set foldmethod=marker
+set formatoptions=crql
 set gdefault
 set hidden
+set history=50
 set hlsearch
-set list
+set laststatus=2
 set lazyredraw
-set nomodeline
+set list
+set listchars=tab:>-,trail:-,extends:>,precedes:<
+set matchtime=2
 set more
-set number
+set nocompatible
+set nomodeline
 set nostartofline
-set wrap
+set number
+set report=0
+set runtimepath+=/opt/share/vim
+set scrolljump=1
+set scrolloff=6
+set shell=/bin/sh
+set shiftwidth=2
+set shortmess=a
 set showmatch
 set showmode
+set sidescroll=10
 set smarttab
+set softtabstop=2
+set tabstop=2
 set terse
-set ttyfast
+set textwidth=0
 set title
-set udf
-set vb
-set bs=2
-set cpt=.,w,b,u,t
-set fdls=0
-set hi=50
-set ls=2
-set mat=2
-set report=0
-set sj=1
-set so=6
-set ss=10
-set sts=2
-set sw=2
-set ts=2
-set tw=0
-set wm=10
-set bg=dark cms=\ /*\ %s\ */ ff=unix fdm=marker fo=crql sh=/bin/sh shm=a rtp+=/opt/share/vim udir=~/.vim/undo
-set lcs=tab:>-,trail:-,extends:>,precedes:< t_vb= titleold= fcs=vert:\|,fold:\ 
+set titleold=
+set ttyfast
 set ttymouse=sgr
+set undodir=~/.vim/undo
+set undofile
+set visualbell
+set wrap
+set wrapmargin=10
 
-set t_ts=k t_fs=\\
+set t_vb=
+set t_ts=k
+set t_fs=\\
 "
 "set statusline=%<%f\ %h\ %m%r\ %y\ 0x%B\ \(%bd\)%=%l,%c%V\ %P
 
@@ -272,7 +284,7 @@ if has ("autocmd") " {{{
   au FileType                     ruby                      :setl sts=2 sw=2 ts=2 tw=150
   au FileType                     ruby                      let ruby_fold = 1
   au FileType                     ruby                      let ruby_foldable_groups = 'def'
-  au BufRead,BufNewFile           *_spec.rb                 let ruby_foldable_groups = 'def do'
+  "au BufRead,BufNewFile           *_spec.rb                 let ruby_foldable_groups = 'def do'
   au FileType                     ruby                      let g:syntastic_ruby_checkers = ['rubocop']
   au FileType                     ruby                      let g:syntastic_enable_ruby_checker = 1
   au FileType                     ruby                      let g:syntastic_always_populate_loc_list = 1
