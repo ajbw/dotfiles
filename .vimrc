@@ -217,6 +217,14 @@ nmap d_ :g/^\(require 'pry'\\| *binding\.pry\)$/d<CR>
 " denite
 nmap ;; :Denite file/rec directory_rec<CR>
 nmap ;t :Denite tag<CR>
+nmap ;g :Denite grep<CR>
+
+call denite#custom#var('grep', 'command', ['rg'])
+call denite#custom#var('grep', 'default_opts', ['--vimgrep', '--no-heading'])
+call denite#custom#var('grep', 'recursive_opts', [])
+call denite#custom#var('grep', 'pattern_opt', ['--regexp'])
+call denite#custom#var('grep', 'separator', ['--'])
+call denite#custom#var('grep', 'final_opts', [])
 
 " }}}
 
