@@ -64,6 +64,7 @@ vbox/
 .m2/
 .macports
 .maildir
+.mono/
 .mysql_history
 .nbprofiler/
 .node_repl_history

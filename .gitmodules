@@ -31,9 +31,6 @@
 [submodule ".vim/bundle/vim-vividchalk"]
 	path = .vim/bundle/vim-vividchalk
 	url = git@github.com:tpope/vim-vividchalk.git
-[submodule ".vim/bundle/vim-colorschemes"]
-	path = .vim/bundle/vim-colorschemes
-	url = git@github.com:flazz/vim-colorschemes.git
 [submodule ".vim/bundle/vim-rbenv"]
 	path = .vim/bundle/vim-rbenv
 	url = git@github.com:tpope/vim-rbenv.git
@@ -79,3 +76,6 @@
 [submodule ".vim/bundle/denite.nvim"]
 	path = .vim/bundle/denite.nvim
 	url = git@github.com:Shougo/denite.nvim.git
+[submodule ".vim/bundle/vim-colorschemes"]
+	path = .vim/bundle/vim-colorschemes
+	url = git@github.com:jsatk/vim-colorschemes.git
