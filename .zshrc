@@ -79,3 +79,5 @@ export NVM_DIR="$HOME/.nvm"
 [ -f ~/.fzf.colors ] && source ~/.fzf.colors
 
 export RIPGREP_CONFIG_PATH="$HOME/.ripgreprc"
+
+export MANPAGER='col -bx | vim -c ":set ft=man nonu nolist" -R -'
