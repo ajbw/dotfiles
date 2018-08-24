@@ -142,6 +142,8 @@ let g:indentLine_char = '│'
 
 let g:syntastic_ignore_files = [ 'session\.rb', 'manage_cluster\.rb', 'config_loader\.rb', 'ecs_service_resources\.rb' ]
 
+let g:ruby_foldable_groups = 'def do'
+
 " maps and abbrevs {{{
 
 " let mapleader=",,"
