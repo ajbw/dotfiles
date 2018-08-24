@@ -127,11 +127,13 @@ if has ("viminfo")
 endif
 " }}}
 
+runtime bundle/vim-pathogen/autoload/pathogen.vim
+execute pathogen#infect()
+execute pathogen#helptags()
+
 ru indent.vim
 ru ftplugin/man.vim
 "ru minibufexpl.vim
-
-execute pathogen#infect()
 
 let NERDTreeWinPos = "right"
 
