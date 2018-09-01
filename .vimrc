@@ -140,9 +140,18 @@ let NERDTreeWinPos = "right"
 let g:indentLine_color_term = 236
 let g:indentLine_char = '│'
 
-let g:syntastic_ignore_files = [ 'session\.rb', 'manage_cluster\.rb', 'config_loader\.rb', 'ecs_service_resources\.rb' ]
-
 let g:ruby_foldable_groups = 'def do'
+
+let g:ale_echo_msg_error_str = 'E'
+let g:ale_echo_msg_warning_str = 'W'
+let g:ale_echo_msg_format = '[%linter%] %s [%severity%]'
+let g:ale_fixers = { 'ruby': [ 'rubocop' ] }
+let g:ale_sign_error = 'E>'
+let g:ale_sign_warning = '>>'
+let g:ale_open_list = 1
+let g:ale_keep_list_window_open = 1
+
+let g:airline#extensions#ale#enabled = 1
 
 " maps and abbrevs {{{
 
@@ -219,7 +228,7 @@ nmap _ ggOrequire 'pry'<Esc><C-O>Obinding.pry<Esc>
 nmap d_ :g/^\(require 'pry'\\| *binding\.pry\)$/d<CR>
 
 " denite
-nmap ;; :Denite file/rec directory_rec<CR>
+nmap ;f :Denite file/rec directory_rec<CR>
 nmap ;t :Denite tag<CR>
 nmap ;g :Denite grep<CR>
 
