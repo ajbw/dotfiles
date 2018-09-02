@@ -50,6 +50,7 @@ vbox/
 .dropbox-master/
 .fontconfig/
 .fonts/
+.gauge/
 .gem/
 .gnupg/
 .gnupg-2.0/
