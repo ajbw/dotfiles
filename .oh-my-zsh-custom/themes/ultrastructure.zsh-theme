@@ -1,49 +1,45 @@
 ## Plugin variables
 
-# base16 plugin config
-BASE16_SCHEME="bright"
-BASE16_VARIANT="dark"
-
 # git plugin config
-ZSH_THEME_GIT_PROMPT_PREFIX=" %{$fg[red]%}"
-ZSH_THEME_GIT_PROMPT_SUFFIX="%{$reset_color%} "
-ZSH_THEME_GIT_PROMPT_DIRTY="%{$fg[yellow]%}☂ " # Ⓓ
-ZSH_THEME_GIT_PROMPT_UNTRACKED="%{$fg[red]%}✚ " # ⓣ
-#ZSH_THEME_GIT_PROMPT_CLEAN="%{$fg[green]%}☀ " # Ⓞ
-ZSH_THEME_GIT_PROMPT_ADDED="%{$fg[green]%}✚ " # ⓐ ⑃
-ZSH_THEME_GIT_PROMPT_MODIFIED="%{$fg[yellow]%}✱ "  # ⓜ ⑁
-ZSH_THEME_GIT_PROMPT_DELETED="%{$fg[red]%}✖ " # ⓧ ⑂
-ZSH_THEME_GIT_PROMPT_RENAMED="%{$fg[blue]%}➜ " # ⓡ ⑄
-ZSH_THEME_GIT_PROMPT_UNMERGED="%{$fg[magenta]%}❕ " # ⓤ ⑊
-ZSH_THEME_GIT_PROMPT_AHEAD="%{$fg[blue]%}⬆ "
-ZSH_THEME_GIT_PROMPT_BEHIND="%{$fg[blue]%}⬇ "
+ZSH_THEME_GIT_PROMPT_PREFIX=" %{%F{red}%}"
+ZSH_THEME_GIT_PROMPT_SUFFIX="%{%b%f%} "
+ZSH_THEME_GIT_PROMPT_DIRTY="%{%F{yellow}%}☂ " # Ⓓ
+ZSH_THEME_GIT_PROMPT_UNTRACKED="%{%F{red}%}✚ " # ⓣ
+#ZSH_THEME_GIT_PROMPT_CLEAN="%{%F{green}%}☀ " # Ⓞ
+ZSH_THEME_GIT_PROMPT_ADDED="%{%F{green}%}✚ " # ⓐ ⑃
+ZSH_THEME_GIT_PROMPT_MODIFIED="%{%F{yellow}%}✱ "  # ⓜ ⑁
+ZSH_THEME_GIT_PROMPT_DELETED="%{%F{red}%}✖ " # ⓧ ⑂
+ZSH_THEME_GIT_PROMPT_RENAMED="%{%F{blue}%}➜ " # ⓡ ⑄
+ZSH_THEME_GIT_PROMPT_UNMERGED="%{%F{magenta}%}❕ " # ⓤ ⑊
+ZSH_THEME_GIT_PROMPT_AHEAD="%{%F{blue}%}⬆ "
+ZSH_THEME_GIT_PROMPT_BEHIND="%{%F{blue}%}⬇ "
 
 # krb5 plugin config
-ZSH_THEME_KRB5_NO_TICKET=" %{$fg[red]%}⚠ %{$reset_color%}"
+ZSH_THEME_KRB5_NO_TICKET=" %{%F{red}%}⚠ %{%b%f%}"
 
 # vi-mode plugin config
-MODE_INDICATOR=" %{$fg_bold[red]%}✍ %{$reset_color%}"
-INS_MODE_INDICATOR=" %{$fg_bold[green]%}✍ %{$reset_color%}"
+MODE_INDICATOR=" %{%F{red}%B%}✍ %{%b%f%}"
+INS_MODE_INDICATOR=" %{%F{green}%B%}✍ %{%b%f%}"
 
 ## Local prompt variables
 
 # Local time, color coded by last return code
-_time_enabled="%(?.%{$fg_bold[black]%}.%{$fg[red]%})%D{%H:%M:%S}%{$reset_color%}"
-_time_disabled="%{$fg_bold[black]%}%D{%H:%M:%S}%{$reset_color%}"
+_time_enabled="%(?.%{%F{242}%B%}.%{%F{red}%})%D{%H:%M:%S}%{%b%f%}"
+_time_disabled="%{%F{242}%B%}%D{%H:%M:%S}%{%b%f%}"
 _time=$_time_enabled
 
 # User part, color coded by privileges
-local _user="%(!.%{$fg[red]%}.%{$fg[green]%})%n"
+local _user="%(!.%{%F{red}%}.%{%F{green}%})%n"
 # Hostname part.
-local _host="%{$fg[blue]%}%m"
+local _host="%{%F{blue}%}%m"
 # Compacted $PWD
-local _pwd="%{$fg[magenta]%}%3~"
+local _pwd="%{%F{magenta}%}%3~"
 # Backgrounded jobs - display when at least one job is running backgrounded
-local _jobs="%(1j.%{$fg_bold[red]%}%j .)"
+local _jobs="%(1j.%{%F{red}%B%}%j .)"
 # Separators
-local _at="%{$fg_bold[black]%}@"
-local _colon="%{$fg_bold[black]%}:"
-local _end="%(!.%{$fg[red]%}.%{$fg_bold[black]%})%#%{$fg_bold[black]%}>%{$reset_color%}"
+local _at="%{%F{242}%B%}@"
+local _colon="%{%F{242}%B%}:"
+local _end="%(!.%{%F{red}%}.%{%F{242}%B%})%#%{%F{242}%B%}>%{%b%f%}"
 
 GIT_TOPLEVEL=$(git rev-parse --show-toplevel)
 
@@ -51,18 +47,18 @@ GIT_TOPLEVEL=$(git rev-parse --show-toplevel)
 function _us_git_part() {
     local _branch=$(current_branch)
     if [[ -n "$_branch" ]]; then
-        echo "%{$fg[red]%}$_branch $(git_prompt_status)"
+        echo "%{%F{red}%}$_branch $(git_prompt_status)"
     fi
 }
 
 # Display exit code when the previous command exited with an error
-_rc_enabled="%(?.. %{$fg[red]%}%? ↵%{$reset_color%})"
+_rc_enabled="%(?.. %{%F{red}%}%? ↵%{%b%f%})"
 _rc_disabled=""
 _rc=$_rc_enabled
 
 # Current rbenv ruby version
 function _ruby_version() {
-    echo -n "%{$fg[green]%}"
+    echo -n "%{%F{green}%}"
     rbenv local 2>/dev/null || rbenv global
 }
 
@@ -70,7 +66,7 @@ function _ruby_version() {
 function _script_running() {
     local _pproc=$(ps -p $(ps -p $$ -o ppid=) -o comm=)
     if [ $_pproc = "script" ]; then
-        echo -n "%{$fg[red]%}RECORDING "
+        echo -n "%{%F{red}%}RECORDING "
     fi
 }
 
