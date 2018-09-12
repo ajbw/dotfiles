@@ -247,7 +247,8 @@ call denite#custom#var('grep', 'pattern_opt', ['--regexp'])
 call denite#custom#var('grep', 'separator', ['--'])
 call denite#custom#var('grep', 'final_opts', [])
 
-call denite#custom#map('insert', '<CR>', '<denite:do_action:split>')
+call denite#custom#map('insert', '<C-I>', '<denite:do_action:split>')
+call denite#custom#map('insert', '<C-V>', '<denite:do_action:vsplit>')
 
 " }}}
 
