@@ -7,3 +7,9 @@ alias rr="rbenv rehash"
 alias grbom="git rebase origin/master"
 alias 'gpu!'='git push -u origin $(current_branch) -f'
 alias gpr="hub pull-request"
+
+alias pe="pass edit"
+alias pgpu="pass git push"
+alias pgl="pass git pull"
+alias psh="pass show"
+alias pmv="pass mv"
