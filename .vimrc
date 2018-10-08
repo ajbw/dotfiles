@@ -328,6 +328,7 @@ if has ("autocmd") " {{{
   au BufRead,BufNewFile           session.rb                let ruby_fold = 0
   au BufRead,BufNewFile           session.rb                let g:fastfold_savehook = 0
   au BufRead,BufNewFile           session.rb                set re=1
+  au BufRead,BufNewFile           session.rb                let b:ale_enabled = 0
 "  au BufRead,BufNewFile           session.rb                let g:syntastic_enable_ruby_checker = 0
 "  au BufRead,BufNewFile           session.rb                let g:syntastic_ruby_checkers = []
   au FileType                     eruby                     let g:syntastic_eruby_checkers = ['ruby']
