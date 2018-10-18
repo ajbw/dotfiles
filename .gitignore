@@ -77,6 +77,7 @@ vbox/
 .nvm/
 .oh-my-zsh-custom/docker.zsh
 .oh-my-zsh-custom/homebrew.zsh
+.oh-my-zsh-custom/hub.zsh
 .oh-my-zsh-custom/rbenv.zsh
 .oracle_jre_usage/
 .password-store/
