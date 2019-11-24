@@ -37,6 +37,8 @@ COMPLETION_WAITING_DOTS="true"
 # much, much faster.
 # DISABLE_UNTRACKED_FILES_DIRTY="true"
 
+ZSH_DISABLE_COMPFIX="true"
+
 # Uncomment the following line if you want to change the command execution time
 # stamp shown in the history command output.
 # The optional three formats: "mm/dd/yyyy"|"dd.mm.yyyy"|"yyyy-mm-dd"
@@ -48,7 +50,7 @@ ZSH_CUSTOM=~/.oh-my-zsh-custom
 # Which plugins would you like to load? (plugins can be found in ~/.oh-my-zsh/plugins/*)
 # Custom plugins may be added to ~/.oh-my-zsh/custom/plugins/
 # Example format: plugins=(rails git textmate ruby lighthouse)
-plugins=(git brew bundler fabric vi-mode wd krb5 vagrant rbenv)
+plugins=(git brew bundler vi-mode wd rbenv)
 
 source $ZSH/oh-my-zsh.sh
 
@@ -84,3 +86,4 @@ fi
 export RIPGREP_CONFIG_PATH="$HOME/.ripgreprc"
 
 export MANPAGER='col -bx | vim -c ":set ft=man nonu nolist" -R -'
+export PATH="/usr/local/opt/mysql-client/bin:$PATH"
