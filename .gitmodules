@@ -85,6 +85,9 @@
 [submodule ".vim/bundle/vim-dispatch"]
 	path = .vim/bundle/vim-dispatch
 	url = git@github.com:tpope/vim-dispatch.git
+[submodule ".vim/bundle/goyo.vim"]
+	path = .vim/bundle/goyo.vim
+	url = git@github.com:junegunn/goyo.vim.git
 [submodule ".vim/bundle/vim-test"]
 	path = .vim/bundle/vim-test
 	url = git@github.com:janko-m/vim-test.git
