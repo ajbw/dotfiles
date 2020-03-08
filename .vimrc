@@ -164,6 +164,8 @@ let g:ale_lint_on_insert_leave = 1
 
 let g:airline#extensions#ale#enabled = 1
 
+let g:markdown_folding = 1
+
 " maps and abbrevs {{{
 
 " let mapleader=",,"
