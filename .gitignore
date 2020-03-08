@@ -92,6 +92,7 @@ vbox/
 .serverauth.*
 .ssh/
 .sqldeveloper/
+.sqlite_history
 .subversion/
 .testenv/
 .vagrant.d/
