@@ -36,6 +36,39 @@ antigen apply
 
 alias ls="ls -G --color=always"
 
+alias ewetest="aws_key_gen login -p ewetest -r arn:aws:iam::408096535527:role/EWETEST_Admins"
+alias eweprodp="aws_key_gen login -a EXPESO -p eweprodp -r arn:aws:iam::308506315341:role/EWEAWS_Admins"
+alias cat-sandbox="aws_key_gen login -p cat-sandbox -r arn:aws:iam::937035319337:role/Admin"
+alias nimbus-test="aws_key_gen login -p nimbus-test -r arn:aws:iam::085881308644:role/Admin"
+alias nimbus-prod="aws_key_gen login -a DECAF -p nimbus-prod -r arn:aws:iam::681113838903:role/Admin"
+alias lodgingpartner-test="aws_key_gen login -p lodgingpartner-test -r arn:aws:iam::829706961041:role/User"
+alias lodgingpartner-prod="aws_key_gen login -a DECAF -p lodgingpartner-prod -r arn:aws:iam::597452752987:role/Admin"
+
+alias nimbus-test-default="aws_key_gen login -p default -r arn:aws:iam::085881308644:role/Admin"
+
+alias rr="rbenv rehash"
+
+alias grbom="git rebase origin/master"
+alias 'gpu!'='git push -u origin $(current_branch) -f'
+alias gpr="hub pull-request"
+
+alias pe="pass edit"
+alias pgpu="pass git push"
+alias pgl="pass git pull"
+alias psh="pass show"
+alias pmv="pass mv"
+alias prm="pass rm"
+alias potp="pass otp"
+alias p="pass"
+
+function id2ip () {
+  aws --region us-west-2 ec2 describe-instances --instance-ids $1 | jq '.Reservations[].Instances[].NetworkInterfaces[].PrivateIpAddress'
+}
+
+alias gcl='if git branch -l --merged | grep -qv "^*"; then git branch -d $(git branch -l --merged | grep -v "^*"); fi; git remote prune origin'
+alias gpu='git push -u origin $(current_branch)'
+alias gsps='git --no-pager show --pretty=short --show-signature'
+
 export PATH="/usr/bin:/bin:/usr/sbin:/sbin:/usr/local/bin:/opt/X11/bin:/usr/local/ncbi/blast/bin:/usr/texbin"
 # export MANPATH="/usr/local/man:$MANPATH"
 export PATH="/usr/local/bin:/usr/local/opt/gnu-sed/libexec/gnubin:/usr/local/opt/coreutils/libexec/gnubin:$PATH:$HOME/bin"
