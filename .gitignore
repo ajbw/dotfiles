@@ -35,7 +35,7 @@ vbox/
 .Xauthority
 .account
 .anyconnect
-.aws/credentials
+.aws/
 .babel.json
 .bash_history
 .bogofilter/wordlist.db
