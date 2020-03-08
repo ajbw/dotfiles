@@ -168,7 +168,7 @@ let g:markdown_folding = 1
 
 " maps and abbrevs {{{
 
-" let mapleader=",,"
+let mapleader="\""
 " let maplocalleader=",,"
 
 map			[1~		<Home>
@@ -241,9 +241,9 @@ nmap _ ggOrequire 'pry'<Esc><C-O>Obinding.pry<Esc>
 nmap d_ :g/^\(require 'pry'\\| *binding\.pry\)$/d<CR>
 
 " denite
-nmap ;f :Denite file/rec directory_rec<CR>
-nmap ;t :Denite tag<CR>
-nmap ;g :Denite grep<CR>
+nmap <Leader>F :Denite file/rec directory_rec<CR>
+nmap <Leader>T :Denite tag<CR>
+nmap <Leader>G :Denite grep<CR>
 
 call denite#custom#var('grep', 'command', ['rg'])
 call denite#custom#var('grep', 'default_opts', ['--vimgrep', '--no-heading'])
