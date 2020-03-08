@@ -351,6 +351,8 @@ if has ("autocmd") " {{{
   au FileType                     javascript                let g:syntastic_javascript_checkers = ['eslint']
   au FileType                     gitcommit                 setl fo+=n flp=^\\s*\\d\\+\\.\\s\\+\\\|^[-*+]\\s\\+\\\|^\\[^\\ze[^\\]]\\+\\]:
   au BufEnter                     *                         call SwitchTitle ()
+  au BufRead                      !/notes.md                setl tw=200
+  au BufWritePost                 !/notes.md                call UpdateNotes ()
   augroup gpg " automatically decrypt gpg files and then re-encrypt them
     au!
     au BufReadPre,FileReadPre     *.gpg                     set bin
@@ -416,6 +418,12 @@ function! NormalTabWrapper(tab_count, is_shifted) " {{{
 	else
 		execute a:tab_count."b"
 	endif
+endfunction " }}}
+
+function UpdateNotes() " {{{
+  Gw
+  execute ":Git commit -m " . strftime("%Y-%m-%d")
+  Git push
 endfunction " }}}
 
 " }}}
