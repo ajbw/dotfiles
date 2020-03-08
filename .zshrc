@@ -100,3 +100,7 @@ export RIPGREP_CONFIG_PATH="$HOME/.ripgreprc"
 
 export MANPAGER='col -bx | vim -c ":set ft=man nonu nolist" -R -'
 export PATH="/usr/local/opt/mysql-client/bin:$PATH"
+
+if [ -f ~/.zshrc-local ]; then
+  source ~/.zshrc-local
+fi

@@ -107,3 +107,4 @@ vbox/
 .zsh_history
 .zsh-update
 .zsh/localenv
+.zshrc-local
