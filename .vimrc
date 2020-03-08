@@ -349,6 +349,7 @@ if has ("autocmd") " {{{
   au FileType                     conf,sh                   setl fdm=expr foldexpr=getline(v:lnum)[0]==\"#\"
   au FileType                     javascript                let g:jsx_ext_required = 0
   au FileType                     javascript                let g:syntastic_javascript_checkers = ['eslint']
+  au FileType                     gitcommit                 setl fo+=n flp=^\\s*\\d\\+\\.\\s\\+\\\|^[-*+]\\s\\+\\\|^\\[^\\ze[^\\]]\\+\\]:
   au BufEnter                     *                         call SwitchTitle ()
   augroup gpg " automatically decrypt gpg files and then re-encrypt them
     au!
