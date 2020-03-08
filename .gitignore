@@ -35,8 +35,11 @@ vbox/
 .Rhistory
 .Xauthority
 .account
+.android/
+.antigen/
 .anyconnect
 .aws/
+.aws_key_gen/
 .babel.json
 .bash_history
 .bogofilter/wordlist.db
@@ -52,6 +55,7 @@ vbox/
 .docker/
 .dropbox/
 .dropbox-master/
+.emulator_console_auth_token
 .fzf.*sh
 .fontconfig/
 .fonts/
@@ -59,11 +63,13 @@ vbox/
 .gem/
 .gnupg/
 .gnupg-2.0/
+.gradle/
 .grails/
 .grails_history
 .inkscape-etc/
 .irb_history
 .keepassx/
+.kube/
 .lesshst
 .links2/
 .local/
@@ -77,6 +83,7 @@ vbox/
 .node_repl_history
 .node-gyp/
 .npm/
+.npmrc
 .nvm/
 .oh-my-zsh-custom/docker.zsh
 .oh-my-zsh-custom/homebrew.zsh
@@ -96,6 +103,7 @@ vbox/
 .sqldeveloper/
 .sqlite_history
 .subversion/
+.terraform.d/
 .testenv/
 .vagrant.d/
 .vault-token
