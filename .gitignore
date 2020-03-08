@@ -2,6 +2,7 @@ tags
 *.pyc
 .*.swp
 
+\!/
 Applications/
 Desktop/
 Documents/
