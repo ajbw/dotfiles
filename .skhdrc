@@ -1,0 +1,4 @@
+shift + alt + cmd - up : yabai -m window --warp north
+shift + alt + cmd - down : yabai -m window --warp south
+shift + alt + cmd - right : yabai -m window --warp east
+shift + alt + cmd - left : yabai -m window --warp west
