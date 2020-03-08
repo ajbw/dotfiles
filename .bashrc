@@ -100,3 +100,5 @@ fi
 
 if which rbenv > /dev/null; then eval "$(rbenv init -)"; fi
 [ -f ~/.fzf.colors ] && source ~/.fzf.colors
+
+[ -f ~/.fzf.bash ] && source ~/.fzf.bash
