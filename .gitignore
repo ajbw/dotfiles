@@ -52,6 +52,7 @@ vbox/
 .docker/
 .dropbox/
 .dropbox-master/
+.fzf.*sh
 .fontconfig/
 .fonts/
 .gauge/
