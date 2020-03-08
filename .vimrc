@@ -23,6 +23,7 @@ set foldlevelstart=0
 set foldmethod=marker
 set formatoptions=crql
 set gdefault
+set guifont=Jetbrains\ Mono
 set hidden
 set history=50
 set hlsearch
