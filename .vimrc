@@ -10,6 +10,7 @@
 set autoindent
 set background=dark
 set backspace=2
+set clipboard=unnamed
 set commentstring=\ /*\ %s\ */
 set complete=.,w,b,u,t
 "set cursorline
