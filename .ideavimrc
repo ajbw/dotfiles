@@ -1,0 +1,5 @@
+nnoremap w [w
+nnoremap b [b
+vnoremap w [w
+vnoremap b [b
+source ~/.vimrc
