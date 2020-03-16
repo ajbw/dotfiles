@@ -69,7 +69,12 @@ alias potp="pass otp"
 alias p="pass"
 
 function id2ip () {
-  aws --region us-west-2 ec2 describe-instances --instance-ids $1 | jq '.Reservations[].Instances[].NetworkInterfaces[].PrivateIpAddress'
+  REGION=$2
+  if [ "${REGION}" = "" ]; then
+    REGION=us-west-2
+  fi
+  aws --region "${REGION}" ec2 describe-instances --instance-ids "${1}" \
+    | jq '.Reservations[].Instances[].NetworkInterfaces[].PrivateIpAddress'
 }
 
 alias gcl='if git branch -l --merged | grep -qv "^*"; then git branch -d $(git branch -l --merged | grep -v "^*"); fi; git remote prune origin'
