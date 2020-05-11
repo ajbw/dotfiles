@@ -52,7 +52,6 @@
     dir                       # current directory
     virtualenv                # python virtual environment
     rbenv                     # active ruby version
-    java_version              # active java version
     aws                       # active AWS profile
     kubecontext               # active k8s context
     vcs                       # git status
