@@ -8,31 +8,13 @@ while [[ $(yabai -m query --spaces | jq '. | length') < 6 ]]; do
   yabai -m space --create
 done
 
-yabai -m space 1 --label main
-yabai -m space main --layout float
-yabai -m space 2 --label messaging
-yabai -m space messaging --layout bsp
-yabai -m space 3 --label firefox
-yabai -m space firefox --layout bsp
-yabai -m space 4 --label iterm
-yabai -m space iterm --layout bsp
-yabai -m space 5 --label outlook
-yabai -m space outlook --layout bsp
-yabai -m space 6 --label bluejeans
-yabai -m space bluejeans --layout bsp
+yabai -m space 1 --layout float
+yabai -m space 2 --layout bsp
+yabai -m space 3 --layout bsp
+yabai -m space 4 --layout bsp
+yabai -m space 5 --layout bsp
+yabai -m space 6 --layout bsp
 
 # rules
 
-yabai -m rule --add app=Firefox space=firefox
-yabai -m rule --add app=iTerm2 space=iterm
-yabai -m rule --add app=IntelliJ space=intellij
-yabai -m rule --add app=Slack space=messaging
-yabai -m rule --add app=Messages space=messaging
-yabai -m rule --add app=Outlook space=outlook
 yabai -m rule --add app=Outlook title=Reminder topmost=on sticky=on
-yabai -m rule --add app=BlueJeans space=bluejeans
-yabai -m rule --add app=Bitwarden space=main
-
-# signals
-
-yabai -m signal --add event=display_added action="yabai -m space iterm --display 2"
