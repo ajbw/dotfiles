@@ -60,6 +60,7 @@
     # =========================[ Line #2 ]=========================
     newline                   # \n
     # virtualenv              # python virtual environment
+    background_jobs
     prompt_char               # prompt symbol
   )
 
