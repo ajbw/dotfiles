@@ -159,8 +159,10 @@ let g:ale_set_quickfix = 1
 let g:ale_keep_list_window_open = 1
 let g:ale_list_window_size = 2
 
-let g:ale_lint_delay = 1000
-let g:ale_lint_on_insert_leave = 1
+let g:ale_lint_on_text_changed = 'never'
+let g:ale_lint_on_insert_leave = 0
+let g:ale_lint_on_enter = 0
+let g:ale_lint_on_save = 1
 
 let g:airline#extensions#ale#enabled = 1
 
