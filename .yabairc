@@ -1,6 +1,11 @@
 # configuration
 
 yabai -m config focus_follows_mouse autoraise
+yabai -m config window_shadow float
+yabai -m config window_opacity on
+yabai -m config active_window_opacity 1.0
+yabai -m config normal_window_opacity 0.8
+yabai -m config window_gap 5
 
 # spaces
 
@@ -8,13 +13,16 @@ while [[ $(yabai -m query --spaces | jq '. | length') < 6 ]]; do
   yabai -m space --create
 done
 
-yabai -m space 1 --layout float
-yabai -m space 2 --layout bsp
-yabai -m space 3 --layout bsp
-yabai -m space 4 --layout bsp
-yabai -m space 5 --layout bsp
-yabai -m space 6 --layout bsp
+yabai -m config layout bsp
+yabai -m config --space 1 layout float
+
+yabai -m space 1 --label main
+yabai -m space 2 --label messaging
+yabai -m space 3 --label firefox
+yabai -m space 4 --label iterm
+yabai -m space 5 --label outlook
 
 # rules
 
-yabai -m rule --add app=Outlook title=Reminder topmost=on sticky=on
+yabai -m rule --add app=Outlook title=Reminder layer=above sticky=on
+yabai -m rule --add app="Cisco AnyConnect Secure Mobility Client" layer=below sticky=on opacity=0.2
