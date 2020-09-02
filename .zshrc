@@ -42,16 +42,17 @@ antigen apply
 
 alias ls="ls -G --color=always"
 
-alias ewetest="aws_key_gen login -p ewetest -r arn:aws:iam::408096535527:role/EWETEST_Admins"
-alias eweprodp="aws_key_gen login -a EXPESO -p eweprodp -r arn:aws:iam::308506315341:role/EWEAWS_Admins"
-alias cat-sandbox="aws_key_gen login -p cat-sandbox -r arn:aws:iam::937035319337:role/Admin"
-alias nimbus-test="aws_key_gen login -p nimbus-test -r arn:aws:iam::085881308644:role/Admin"
-alias nimbus-prod="aws_key_gen login -a DECAF -p nimbus-prod -r arn:aws:iam::681113838903:role/Admin"
-alias nimbus-prodp="aws_key_gen login -a EXPESO -p nimbus-prodp -r arn:aws:iam::244559034330:role/Admin"
-alias lodgingpartner-test="aws_key_gen login -p lodgingpartner-test -r arn:aws:iam::829706961041:role/User"
-alias lodgingpartner-prod="aws_key_gen login -a DECAF -p lodgingpartner-prod -r arn:aws:iam::597452752987:role/Admin"
-alias connectedtrips-test="aws_key_gen login -p connectedtrips-test -r arn:aws:iam::042074587677:role/Admin"
-alias connectedtrips-prod="aws_key_gen login -a DECAF -p connectedtrips-prod -r arn:aws:iam::852182478929:role/Admin"
+alias ewetest="aws_key_gen login -p ewetest -r arn:aws:iam::408096535527:role/EWETEST_ReadOnly"
+alias eweprodp="aws_key_gen login -a EXPESO -p eweprodp -r arn:aws:iam::308506315341:role/EWEAWS_ReadOnly"
+alias cat-sandbox="aws_key_gen login -p cat-sandbox -r arn:aws:iam::937035319337:role/ReadOnly"
+alias nimbus-test="aws_key_gen login -p nimbus-test -r arn:aws:iam::085881308644:role/User"
+alias nimbus-prod="aws_key_gen login -a DECAF -p nimbus-prod -r arn:aws:iam::681113838903:role/User"
+alias nimbus-prodp="aws_key_gen login -a EXPESO -p nimbus-prodp -r arn:aws:iam::244559034330:role/User"
+alias lodgingpartner-test="aws_key_gen login -p lodgingpartner-test -r arn:aws:iam::829706961041:role/ReadOnly"
+alias lodgingpartner-prod="aws_key_gen login -a DECAF -p lodgingpartner-prod -r arn:aws:iam::597452752987:role/ReadOnly"
+alias connectedtrips-test="aws_key_gen login -p connectedtrips-test -r arn:aws:iam::042074587677:role/ReadOnly"
+alias connectedtrips-prod="aws_key_gen login -a DECAF -p connectedtrips-prod -r arn:aws:iam::852182478929:role/ReadOnly"
+alias hiflexpoc="aws_key_gen login -p hiflexpoc -r arn:aws:iam::815294430419:role/ReadOnly"
 
 alias rr="rbenv rehash"
 
