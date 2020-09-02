@@ -89,6 +89,12 @@ function ymovewin() {
   yabai -m query --windows | jq -r ".[] | select(.app == \"${_window}\") | .id" | xargs -R 1 -I ID yabai -m window ID --space ${_space}
 }
 
+function ymovespace() {
+  _space=$1
+  _display=$2
+  yabai -m space "${_space}" --display "${_display}"
+}
+
 function yshowspace() {
   _label=$1
   yabai -m query --spaces | jq ".[] | select(.label == \"${_label}\")"
