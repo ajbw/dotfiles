@@ -27,3 +27,5 @@
   keepBackup = false
 [hub]
 	host = ewegithub.sb.karmalab.net
+[pull]
+	rebase = false
