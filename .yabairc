@@ -16,14 +16,21 @@ done
 
 yabai -m config layout bsp
 yabai -m config --space 1 layout float
+yabai -m config --space 2 layout bsp
+yabai -m config --space 3 layout bsp
+yabai -m config --space 4 layout bsp
+yabai -m config --space 5 layout bsp
 
-yabai -m space 1 --label main
-yabai -m space 2 --label messaging
-yabai -m space 3 --label firefox
-yabai -m space 4 --label iterm
-yabai -m space 5 --label outlook
+yabai -m space 1 --label main --layout float
+yabai -m space 2 --label messaging --layout bsp
+yabai -m space 3 --label firefox --layout bsp
+yabai -m space 4 --label iterm --layout bsp
+yabai -m space 5 --label outlook --layout bsp
 
 # rules
 
 yabai -m rule --add app=Outlook title=Reminder layer=above sticky=on
 yabai -m rule --add app="Cisco AnyConnect Secure Mobility Client" layer=below sticky=on opacity=0.2
+yabai -m rule --add app="Step Two" layer=above
+yabai -m rule --add app=iTerm2 space=iterm
+yabai -m rule --add app="IntelliJ IDEA" title=Licenses manage=off
