@@ -65,6 +65,8 @@ set wrapmargin=10
 set t_vb=
 set t_ts=k
 set t_fs=\\
+set t_ZH=[3m
+set t_ZR=[23m
 "
 "set statusline=%<%f\ %h\ %m%r\ %y\ 0x%B\ \(%bd\)%=%l,%c%V\ %P
 
@@ -380,7 +382,7 @@ if has ("syntax") " {{{
   hi SpellRare  ctermfg=13  ctermbg=none
   hi SpellLocal ctermfg=14  ctermbg=none
   hi SpecialKey guifg=#000000
-  hi Comment term=bold ctermfg=25 guifg=#005faf
+  hi Comment term=bold ctermfg=25 guifg=#005faf gui=italic cterm=italic
   hi Statement term=bold ctermfg=Magenta guifg=#20201d
   hi Folded term=standout ctermfg=145 ctermbg=234 gui=italic guifg=#a0a8b0 guibg=#384048
   hi VertSplit term=reverse ctermfg=231 ctermbg=59 guifg=#777777 guibg=#403c41
