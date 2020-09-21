@@ -23,7 +23,7 @@ set foldlevelstart=0
 set foldmethod=marker
 set formatoptions=crql
 set gdefault
-set guifont=Jetbrains\ Mono
+set guifont=VictorMono\ Nerd\ Font
 set hidden
 set history=50
 set hlsearch
@@ -105,6 +105,10 @@ if &term =~ "xterm-256color"
 endif
 
 if &term =~ "screen-256color"
+  set mouse=a
+endif
+
+if &term =~ "xterm-kitty"
   set mouse=a
 endif
 
