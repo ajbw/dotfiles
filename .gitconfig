@@ -1,6 +1,6 @@
 [user]
   name = Alexandra Spillane
-  email = alexandra@spillane.me
+  email = aspillane@expediagroup.com
 [color]
   ui = true
 [core]
@@ -29,3 +29,18 @@
 	host = ewegithub.sb.karmalab.net
 [pull]
 	rebase = false
+[fetch]
+    prune = true
+[pager]
+  diff = delta
+  log = delta
+  reflog = delta
+  show = delta
+[delta]
+  plus-style = "syntax #012800"
+  minus-style = "syntax #340001"
+  syntax-theme = Monokai Extended
+  navigate = true
+
+[interactive]
+  diffFilter = delta --color-only
