@@ -67,6 +67,7 @@ vbox/
 .gradle/
 .grails/
 .grails_history
+.idea/
 .inkscape-etc/
 .irb_history
 .keepassx/
