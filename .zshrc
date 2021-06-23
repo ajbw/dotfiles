@@ -136,7 +136,7 @@ fi
 
 export RIPGREP_CONFIG_PATH="$HOME/.ripgreprc"
 
-export MANPAGER='col -bx | vim -c ":set ft=man nonu nolist" -R -'
+export MANPAGER="/bin/sh -c \"col -b | vim -c 'runtime ftplugin/man.vim | set ft=man ro nomod nolist iskeyword+=:' -\""
 export PATH="/usr/local/opt/mysql-client/bin:$PATH"
 
 if [ -f ~/.zshrc-local ]; then
