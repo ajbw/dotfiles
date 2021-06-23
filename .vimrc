@@ -63,8 +63,8 @@ set wrap
 set wrapmargin=10
 
 set t_vb=
-set t_ts=k
-set t_fs=\\
+"set t_ts=k
+"set t_fs=\\
 set t_ZH=[3m
 set t_ZR=[23m
 "
@@ -329,7 +329,7 @@ if has ("autocmd") " {{{
   au FileType                     java                      let g:syntastic_java_javac_classpath = "/Users/aspillane/git/exp/aws-resource-destroyer-lambda/target/classes/com/expedia/www/aws/resource/destroyer:/Users/aspillane/.m2/repository/"
   au FileType                     puppet                    filetype indent plugin on
   au FileType                     ruby,python,yaml,eruby    filetype indent plugin on
-  au FileType                     python,yaml               :setl tw=80 fdm=syntax
+  au FileType                     python,yaml               :setl tw=150 fdm=syntax
   au FileType                     ruby                      :setl sts=2 sw=2 ts=2 tw=150 fdls=2
   au FileType                     ruby                      let ruby_fold = 1
   au FileType                     ruby                      let g:syntastic_ruby_checkers = ['rubocop']
