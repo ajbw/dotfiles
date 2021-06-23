@@ -10,10 +10,6 @@ yabai -m config window_gap 5
 
 # spaces
 
-while [[ $(yabai -m query --spaces | jq '. | length') < 6 ]]; do
-  yabai -m space --create
-done
-
 yabai -m config layout bsp
 yabai -m config --space 1 layout float
 yabai -m config --space 2 layout bsp
