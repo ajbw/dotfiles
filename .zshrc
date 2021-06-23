@@ -75,6 +75,8 @@ alias prm="pass rm"
 alias potp="pass otp"
 alias p="pass"
 
+alias k="kubectl"
+
 function id2ip () {
   REGION=$2
   if [ "${REGION}" = "" ]; then
