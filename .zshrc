@@ -58,8 +58,13 @@ alias rr="rbenv rehash"
 
 alias grbom="git rebase origin/master"
 alias 'gpu!'='git push -u origin $(current_branch) -f'
+alias 'gpu!!'='git push -u origin $(current_branch) -f --delete'
 alias gpr="hub pull-request"
 alias gce='git commit --allow-empty'
+alias gcma='git checkout main'
+alias gdb='git branch -d'
+alias 'gdb!'='git branch -D'
+alias gcob='git checkout -b'
 
 alias pe="pass edit"
 alias pgpu="pass git push"
