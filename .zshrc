@@ -33,7 +33,7 @@ antigen bundle mafredri/zsh-async
 
 antigen theme romkatv/powerlevel10k
 
-antigen bundle zdharma/fast-syntax-highlighting
+antigen bundle zdharma-continuum/fast-syntax-highlighting
 antigen bundle zsh-users/zsh-autosuggestions
 
 antigen apply
