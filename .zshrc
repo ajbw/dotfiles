@@ -76,6 +76,10 @@ alias potp="pass otp"
 alias p="pass"
 
 alias k="kubectl"
+alias s="saml2aws login -a sea"
+alias d="saml2aws login -a decaf"
+alias e="saml2aws login -a expeso"
+alias eks="aws eks --region us-west-2 update-kubeconfig --name kmc-default --alias kmc-default"
 
 function id2ip () {
   REGION=$2
