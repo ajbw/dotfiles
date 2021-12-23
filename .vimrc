@@ -59,6 +59,7 @@ set ttymouse=sgr
 set undodir=~/.vim/undo
 set undofile
 set visualbell
+set wildmode=longest:full
 set wrap
 set wrapmargin=10
 
