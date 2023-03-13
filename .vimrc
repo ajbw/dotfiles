@@ -137,9 +137,9 @@ if has ("viminfo")
 endif
 " }}}
 
-runtime bundle/vim-pathogen/autoload/pathogen.vim
-execute pathogen#infect()
-execute pathogen#helptags()
+" runtime bundle/vim-pathogen/autoload/pathogen.vim
+" execute pathogen#infect()
+" execute pathogen#helptags()
 
 ru indent.vim
 ru ftplugin/man.vim
@@ -248,11 +248,6 @@ nmap X dw%x``x
 " pry
 nmap _ ggOrequire 'pry'<Esc><C-O>Obinding.pry<Esc>
 nmap d_ :g/^\(require 'pry'\\| *binding\.pry\)$/d<CR>
-
-" denite
-nmap <Leader>F :Denite file/rec directory_rec<CR>
-nmap <Leader>T :Denite tag<CR>
-nmap <Leader>G :Denite grep<CR>
 
 call denite#custom#var('grep', 'command', ['rg'])
 call denite#custom#var('grep', 'default_opts', ['--vimgrep', '--no-heading'])
