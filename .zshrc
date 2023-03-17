@@ -65,15 +65,7 @@ alias gcma='git checkout main'
 alias gdb='git branch -d'
 alias 'gdb!'='git branch -D'
 alias gcob='git checkout -b'
-
-alias pe="pass edit"
-alias pgpu="pass git push"
-alias pgl="pass git pull"
-alias psh="pass show"
-alias pmv="pass mv"
-alias prm="pass rm"
-alias potp="pass otp"
-alias p="pass"
+alias gmt='git mergetool'
 
 alias k="kubectl"
 alias s="saml2aws login -a sea"
@@ -131,10 +123,9 @@ PERL_MB_OPT="--install_base \"/Users/aspillane/.perl5\""; export PERL_MB_OPT;
 PERL_MM_OPT="INSTALL_BASE=/Users/aspillane/.perl5"; export PERL_MM_OPT;
 export PATH="/usr/local/opt/curl/bin:$PATH"
 
-if [ -x "/usr/local/opt/nvm/nvm.sh" ]; then
-  export NVM_DIR="$HOME/.nvm"
-  . "/usr/local/opt/nvm/nvm.sh"
-fi
+export NVM_DIR="$HOME/.nvm"
+[ -s "/usr/local/opt/nvm/nvm.sh" ] && \. "/usr/local/opt/nvm/nvm.sh"  # This loads nvm
+[ -s "/usr/local/opt/nvm/etc/bash_completion.d/nvm" ] && \. "/usr/local/opt/nvm/etc/bash_completion.d/nvm"  # This loads nvm bash_completion
 
 [ -f ~/.fzf.colors ] && source ~/.fzf.colors
 
@@ -153,3 +144,9 @@ fi
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
 
 eval "$(zoxide init zsh)"
+
+export PATH="${PATH}:${HOME}/.krew/bin"
+
+jdk11
+
+export EDITOR=/usr/bin/vim
