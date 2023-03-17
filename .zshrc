@@ -5,7 +5,8 @@ if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]
   source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
 fi
 
-source /usr/local/share/antigen/antigen.zsh
+test -f /usr/local/share/antigen/antigen.zsh && source /usr/local/share/antigen/antigen.zsh
+test -f /opt/homebrew/share/antigen/antigen.zsh && source /opt/homebrew/share/antigen/antigen.zsh
 
 # Uncomment the following line to use case-sensitive completion.
 CASE_SENSITIVE="true"
@@ -29,7 +30,7 @@ antigen bundle vi-mode
 antigen bundle wd
 antigen bundle rbenv
 
-antigen bundle mafredri/zsh-async
+antigen bundle mafredri/zsh-async@main
 
 antigen theme romkatv/powerlevel10k
 
@@ -143,6 +144,7 @@ fi
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
 
+eval "$(/opt/homebrew/bin/brew shellenv)"
 eval "$(zoxide init zsh)"
 
 export PATH="${PATH}:${HOME}/.krew/bin"
