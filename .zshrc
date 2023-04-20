@@ -149,6 +149,4 @@ eval "$(zoxide init zsh)"
 
 export PATH="${PATH}:${HOME}/.krew/bin"
 
-jdk11
-
 export EDITOR=/usr/bin/vim
