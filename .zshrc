@@ -154,3 +154,5 @@ export EDITOR=/usr/bin/vim
 __git_files () { 
     _wanted files expl 'local files' _files     
 }
+[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+export PATH="/opt/homebrew/opt/teleport@11.3/bin:$PATH"
