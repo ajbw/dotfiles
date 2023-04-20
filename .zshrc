@@ -114,7 +114,7 @@ export PINENTRY_USER_DATA=$TTY
 GPG_TTY=$(tty)
 export GPG_TTY
 
-export PATH="$PATH:$HOME/.rbenv/bin"
+export PATH="$HOME/.rbenv/shims:$PATH"
 if which rbenv > /dev/null; then eval "$(rbenv init -)"; fi
 
 PATH="/Users/aspillane/.perl5/bin${PATH+:}${PATH}"; export PATH;
