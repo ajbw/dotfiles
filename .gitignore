@@ -14,7 +14,7 @@ Dropbox (Personal)/
 Library/
 Movies/
 Music/
-OneDrive - Expedia Group/
+OneDrive - Expedia Group
 Pictures/
 Public/
 Sites/
@@ -107,6 +107,7 @@ vbox/
 .subversion/
 .terraform.d/
 .testenv/
+.tsh/
 .vagrant.d/
 .vault-token
 .vim/.netrwhist
@@ -120,6 +121,7 @@ vbox/
 .zcompdump*
 .zhistory
 .zsh_history
+.zsh_sessions/
 .zsh-update
 .zsh/localenv
 .zshrc-local
