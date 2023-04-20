@@ -150,3 +150,7 @@ eval "$(zoxide init zsh)"
 export PATH="${PATH}:${HOME}/.krew/bin"
 
 export EDITOR=/usr/bin/vim
+
+__git_files () { 
+    _wanted files expl 'local files' _files     
+}
