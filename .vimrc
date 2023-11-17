@@ -348,7 +348,7 @@ if has ("autocmd") " {{{
   au BufRead,BufNewFile           *.vcl                     :set ft=vcl
   au BufRead,BufNewFile           *.eyaml                   :set ft=yaml nowrap
   au BufRead,BufNewFile           hopscotch-*/*/conf/*.txt                   :set ft=nginx
-  au FileType                     json                      setl foldmethod=syntax sts=2 sw=2 ts=2
+  au FileType                     json                      setl foldmethod=syntax sts=4 sw=4 ts=4
   au! Syntax                      vcl                       source ~/.vim/syntax/vcl.vim
   au FileType                     conf,sh                   setl fdm=expr foldexpr=getline(v:lnum)[0]==\"#\"
   au FileType                     javascript                let g:jsx_ext_required = 0
@@ -366,7 +366,7 @@ if has ("autocmd") " {{{
     " au BufReadPost,FileReadPost   *.gpg                     1,2d
     au BufReadPost,FileReadPost   *.gpg                     execute ":doautocmd BufReadPost " . expand ("%:r")
     au BufWritePost,FileWritePost *.gpg                     !mv <afile> <afile>:r
-    au BufWritePost,FileWritePost *.gpg                     !gpg -q -e -r F963D898 <afile>:r
+    au BufWritePost,FileWritePost *.gpg                     !gpg -q -e -r 0599BB41D50DC9817B8FBA67B56A9678CD5963C7 <afile>:r
     au BufWritePost,FileWritePost *.gpg                     !rm <afile>:r
   augroup END
 endif " }}}
