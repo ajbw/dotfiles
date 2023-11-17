@@ -20,6 +20,7 @@ ZSH_DISABLE_COMPFIX="true"
 # stamp shown in the history command output.
 # The optional three formats: "mm/dd/yyyy"|"dd.mm.yyyy"|"yyyy-mm-dd"
 HIST_STAMPS="yyyy-mm-dd"
+HISTSIZE=1000000000
 
 antigen use oh-my-zsh
 
@@ -58,6 +59,7 @@ alias hiflexpoc="aws_key_gen login -p hiflexpoc -r arn:aws:iam::815294430419:rol
 alias rr="rbenv rehash"
 
 alias grbom="git rebase origin/master"
+alias grboma="git rebase origin/main"
 alias 'gpu!'='git push -u origin $(current_branch) -f'
 alias 'gpu!!'='git push -u origin $(current_branch) -f --delete'
 alias gpr="hub pull-request"
