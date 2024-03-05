@@ -47,3 +47,13 @@
   diffFilter = delta --color-only
 [format]
   pretty = format:%C(yellow)commit %C(auto)%H %d%nParent(s): %p%nAuthor:    %aN <%ae>%nDate:      %aD (%ar)%n%n%B
+
+# when interacting with the orgs in GHEC, rewrite the host to "ghec"
+[url "git@ghec:eg-internal"]
+  insteadOf = git@github.com:eg-internal
+[url "git@ghec:eg-copilot"]
+  insteadOf = git@github.com:eg-copilot
+[url "git@ghec:eg-ghec-test"]
+  insteadOf = git@github.com:eg-ghec-test
+[url "git@ghec:aspillane_expedia"]
+  insteadOf = git@github.com:aspillane_expedia

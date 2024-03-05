@@ -5,7 +5,8 @@ if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]
   source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
 fi
 
-source /usr/local/share/antigen/antigen.zsh
+test -f /usr/local/share/antigen/antigen.zsh && source /usr/local/share/antigen/antigen.zsh
+test -f /opt/homebrew/share/antigen/antigen.zsh && source /opt/homebrew/share/antigen/antigen.zsh
 
 # Uncomment the following line to use case-sensitive completion.
 CASE_SENSITIVE="true"
@@ -19,6 +20,7 @@ ZSH_DISABLE_COMPFIX="true"
 # stamp shown in the history command output.
 # The optional three formats: "mm/dd/yyyy"|"dd.mm.yyyy"|"yyyy-mm-dd"
 HIST_STAMPS="yyyy-mm-dd"
+HISTSIZE=1000000000
 
 antigen use oh-my-zsh
 
@@ -29,7 +31,7 @@ antigen bundle vi-mode
 antigen bundle wd
 antigen bundle rbenv
 
-antigen bundle mafredri/zsh-async
+antigen bundle mafredri/zsh-async@main
 
 antigen theme romkatv/powerlevel10k
 
@@ -57,6 +59,7 @@ alias hiflexpoc="aws_key_gen login -p hiflexpoc -r arn:aws:iam::815294430419:rol
 alias rr="rbenv rehash"
 
 alias grbom="git rebase origin/master"
+alias grboma="git rebase origin/main"
 alias 'gpu!'='git push -u origin $(current_branch) -f'
 alias 'gpu!!'='git push -u origin $(current_branch) -f --delete'
 alias gpr="hub pull-request"
@@ -65,15 +68,7 @@ alias gcma='git checkout main'
 alias gdb='git branch -d'
 alias 'gdb!'='git branch -D'
 alias gcob='git checkout -b'
-
-alias pe="pass edit"
-alias pgpu="pass git push"
-alias pgl="pass git pull"
-alias psh="pass show"
-alias pmv="pass mv"
-alias prm="pass rm"
-alias potp="pass otp"
-alias p="pass"
+alias gmt='git mergetool'
 
 alias k="kubectl"
 alias s="saml2aws login -a sea"
@@ -121,7 +116,7 @@ export PINENTRY_USER_DATA=$TTY
 GPG_TTY=$(tty)
 export GPG_TTY
 
-export PATH="$PATH:$HOME/.rbenv/bin"
+export PATH="$HOME/.rbenv/shims:$PATH"
 if which rbenv > /dev/null; then eval "$(rbenv init -)"; fi
 
 PATH="/Users/aspillane/.perl5/bin${PATH+:}${PATH}"; export PATH;
@@ -131,10 +126,9 @@ PERL_MB_OPT="--install_base \"/Users/aspillane/.perl5\""; export PERL_MB_OPT;
 PERL_MM_OPT="INSTALL_BASE=/Users/aspillane/.perl5"; export PERL_MM_OPT;
 export PATH="/usr/local/opt/curl/bin:$PATH"
 
-if [ -x "/usr/local/opt/nvm/nvm.sh" ]; then
-  export NVM_DIR="$HOME/.nvm"
-  . "/usr/local/opt/nvm/nvm.sh"
-fi
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
+[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
 
 [ -f ~/.fzf.colors ] && source ~/.fzf.colors
 
@@ -152,5 +146,16 @@ fi
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
 
+eval "$(/opt/homebrew/bin/brew shellenv)"
 eval "$(zoxide init zsh)"
 eval "$(/usr/libexec/path_helper)"
+
+export PATH="${PATH}:${HOME}/.krew/bin"
+
+export EDITOR=/usr/bin/vim
+
+__git_files () { 
+    _wanted files expl 'local files' _files     
+}
+[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+export PATH="/opt/homebrew/opt/teleport@11.3/bin:$PATH"
