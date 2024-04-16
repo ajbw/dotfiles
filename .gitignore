@@ -125,3 +125,4 @@ vbox/
 .zsh-update
 .zsh/localenv
 .zshrc-local
+.zsh_plugins.zsh
