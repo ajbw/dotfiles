@@ -27,24 +27,12 @@ antidote load
 
 alias ls="ls -G --color=always"
 
-alias ewetest="aws_key_gen login -p ewetest -r arn:aws:iam::408096535527:role/EWETEST_ReadOnly"
-alias eweprodp="aws_key_gen login -a EXPESO -p eweprodp -r arn:aws:iam::308506315341:role/EWEAWS_ReadOnly"
-alias cat-sandbox="aws_key_gen login -p cat-sandbox -r arn:aws:iam::937035319337:role/ReadOnly"
-alias nimbus-test="aws_key_gen login -p nimbus-test -r arn:aws:iam::085881308644:role/User"
-alias nimbus-prod="aws_key_gen login -a DECAF -p nimbus-prod -r arn:aws:iam::681113838903:role/User"
-alias nimbus-prodp="aws_key_gen login -a EXPESO -p nimbus-prodp -r arn:aws:iam::244559034330:role/User"
-alias lodgingpartner-test="aws_key_gen login -p lodgingpartner-test -r arn:aws:iam::829706961041:role/ReadOnly"
-alias lodgingpartner-prod="aws_key_gen login -a DECAF -p lodgingpartner-prod -r arn:aws:iam::597452752987:role/ReadOnly"
-alias connectedtrips-test="aws_key_gen login -p connectedtrips-test -r arn:aws:iam::042074587677:role/ReadOnly"
-alias connectedtrips-prod="aws_key_gen login -a DECAF -p connectedtrips-prod -r arn:aws:iam::852182478929:role/ReadOnly"
-alias hiflexpoc="aws_key_gen login -p hiflexpoc -r arn:aws:iam::815294430419:role/ReadOnly"
-
 alias rr="rbenv rehash"
 
 alias grbom="git rebase origin/master"
 alias grboma="git rebase origin/main"
-alias 'gpu!'='git push -u origin $(current_branch) -f'
-alias 'gpu!!'='git push -u origin $(current_branch) -f --delete'
+alias 'gpu!'='git push -u origin $(git branch --show-current) -f'
+alias 'gpu!!'='git push -u origin $(git branch --show-current) -f --delete'
 alias gpr="hub pull-request"
 alias gce='git commit --allow-empty'
 alias gcma='git checkout main'
@@ -52,12 +40,9 @@ alias gdb='git branch -d'
 alias 'gdb!'='git branch -D'
 alias gcob='git checkout -b'
 alias gmt='git mergetool'
+alias gst='git status'
 
 alias k="kubectl"
-alias s="saml2aws login -a sea"
-alias d="saml2aws login -a decaf"
-alias e="saml2aws login -a expeso"
-alias eks="aws eks --region us-west-2 update-kubeconfig --name kmc-default --alias kmc-default"
 
 function id2ip () {
   REGION=$2
@@ -69,7 +54,7 @@ function id2ip () {
 }
 
 alias gcl='if git branch -l --merged | grep -qv "^*"; then git branch -d $(git branch -l --merged | grep -v "^*"); fi; git remote prune origin'
-alias gpu='git push -u origin $(current_branch)'
+alias gpu='git push -u origin $(git branch --show-current)'
 alias gsps='git --no-pager show --pretty=short --show-signature'
 
 function ymovewin() {
