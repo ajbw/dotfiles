@@ -5,8 +5,7 @@ if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]
   source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
 fi
 
-test -f /usr/local/share/antigen/antigen.zsh && source /usr/local/share/antigen/antigen.zsh
-test -f /opt/homebrew/share/antigen/antigen.zsh && source /opt/homebrew/share/antigen/antigen.zsh
+test -f /opt/homebrew/opt/antidote/share/antidote/antidote.zsh && source /opt/homebrew/opt/antidote/share/antidote/antidote.zsh
 
 # Uncomment the following line to use case-sensitive completion.
 CASE_SENSITIVE="true"
@@ -22,23 +21,7 @@ ZSH_DISABLE_COMPFIX="true"
 HIST_STAMPS="yyyy-mm-dd"
 HISTSIZE=1000000000
 
-antigen use oh-my-zsh
-
-antigen bundle git
-antigen bundle brew
-antigen bundle bundler
-antigen bundle vi-mode
-antigen bundle wd
-antigen bundle rbenv
-
-antigen bundle mafredri/zsh-async@main
-
-antigen theme romkatv/powerlevel10k
-
-antigen bundle zdharma-continuum/fast-syntax-highlighting
-antigen bundle zsh-users/zsh-autosuggestions
-
-antigen apply
+antidote load
 
 # User configuration
 
