@@ -1,0 +1,11 @@
+davidde/git
+wintermi/zsh-brew
+jeffreytse/zsh-vi-mode
+mfaerevaag/wd
+
+# mafredri/zsh-async@main
+
+romkatv/powerlevel10k
+
+zdharma-continuum/fast-syntax-highlighting
+zsh-users/zsh-autosuggestions
