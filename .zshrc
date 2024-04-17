@@ -126,4 +126,10 @@ __git_files () {
     _wanted files expl 'local files' _files     
 }
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
-export PATH="/opt/homebrew/opt/teleport@11.3/bin:$PATH"
+export PATH="/opt/homebrew/bin:$PATH"
+
+ZVM_LINE_INIT_MODE=$ZVM_MODE_INSERT
+
+alias staging="AWS_REGION=ap-southeast-2 aws-vault exec montu-staging"
+alias prod="AWS_REGION=ap-southeast-2 aws-vault exec montu-prod"
+alias playground="AWS_REGION=ap-southeast-2 aws-vault exec montu-playground"
