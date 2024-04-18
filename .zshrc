@@ -97,6 +97,8 @@ export PATH="/usr/local/opt/curl/bin:$PATH"
 export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+[ -s "/opt/homebrew/opt/nvm/nvm.sh" ] && \. "/opt/homebrew/opt/nvm/nvm.sh"  # This loads nvm
+[ -s "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm" ] && \. "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm"  # This loads nvm bash_completion
 
 [ -f ~/.fzf.colors ] && source ~/.fzf.colors
 
@@ -122,9 +124,9 @@ export PATH="${PATH}:${HOME}/.krew/bin"
 
 export EDITOR=/usr/bin/vim
 
-__git_files () { 
-    _wanted files expl 'local files' _files     
-}
+# __git_files () { 
+#     _wanted files expl 'local files' _files     
+# }
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
 export PATH="/opt/homebrew/bin:$PATH"
 
