@@ -187,6 +187,12 @@ let g:airline#extensions#ale#enabled = 1
 
 let g:markdown_folding = 1
 
+let test#typescript#jest#executable = 'yarn test'
+let g:test#typescript#runner = 'jest'
+let test#javascript#jest#executable = 'yarn test'
+let g:test#javascript#runner = 'jest'
+let test#strategy = 'vimterminal'
+
 " maps and abbrevs {{{
 
 let mapleader="\""
@@ -252,8 +258,14 @@ vmap Y "*y
 " remove annoying insert mode C-U mapping
 "imap		<C-U>		<Esc>d0i
 
-" NERDtree hotkey
-nmap ,, :NERDTree<CR>
+nmap ,, :FZF<CR>
+nnoremap <C-f> :Buffers<cr>
+
+nmap <silent> <leader>t :TestNearest<CR>
+nmap <silent> <leader>T :TestFile<CR>
+nmap <silent> <leader>a :TestSuite<CR>
+nmap <silent> <leader>l :TestLast<CR>
+nmap <silent> <leader>g :TestVisit<CR>
 
 " foo[bar]  ->  bar
 nmap X dw%x``x
