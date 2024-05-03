@@ -85,8 +85,6 @@ export NVM_DIR="$HOME/.nvm"
 [ -s "/opt/homebrew/opt/nvm/nvm.sh" ] && \. "/opt/homebrew/opt/nvm/nvm.sh"  # This loads nvm
 [ -s "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm" ] && \. "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm"  # This loads nvm bash_completion
 
-[ -f ~/.fzf.colors ] && source ~/.fzf.colors
-
 export RIPGREP_CONFIG_PATH="$HOME/.ripgreprc"
 
 export MANPAGER="/bin/sh -c \"col -b | vim -c 'runtime ftplugin/man.vim | set ft=man ro nomod nolist iskeyword+=:' -\""
@@ -95,8 +93,6 @@ export PATH="/usr/local/opt/mysql-client/bin:$PATH"
 if [ -f ~/.zshrc-local ]; then
   source ~/.zshrc-local
 fi
-
-[ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
 
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
@@ -116,6 +112,11 @@ export EDITOR=/usr/bin/vim
 export PATH="/opt/homebrew/bin:$PATH"
 
 ZVM_LINE_INIT_MODE=$ZVM_MODE_INSERT
+
+function zvm_after_init() {
+  eval "$(fzf --zsh)"
+}
+[ -f ~/.fzf.colors ] && source ~/.fzf.colors
 
 alias staging="AWS_REGION=ap-southeast-2 aws-vault exec montu-staging"
 alias prod="AWS_REGION=ap-southeast-2 aws-vault exec montu-prod"
