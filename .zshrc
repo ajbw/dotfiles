@@ -20,6 +20,7 @@ ZSH_DISABLE_COMPFIX="true"
 # The optional three formats: "mm/dd/yyyy"|"dd.mm.yyyy"|"yyyy-mm-dd"
 HIST_STAMPS="yyyy-mm-dd"
 HISTSIZE=1000000000
+HISTFILESIZE=100000000
 
 antidote load
 
