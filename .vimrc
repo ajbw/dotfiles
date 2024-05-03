@@ -40,6 +40,7 @@ set nostartofline
 set number
 set report=0
 set runtimepath+=/opt/share/vim
+set runtimepath+=/opt/homebrew/opt/fzf
 set scrolljump=1
 set scrolloff=6
 set shell=/bin/sh
