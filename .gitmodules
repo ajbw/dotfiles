@@ -91,3 +91,9 @@
 [submodule ".vim/bundle/vim-wordmotion"]
 	path = .vim/pack/dist/start/vim-wordmotion
 	url = git@github.com:chaoren/vim-wordmotion.git
+[submodule ".vim/pack/dist/start/ctrlp.vim"]
+	path = .vim/pack/dist/start/ctrlp.vim
+	url = git@github.com:ctrlpvim/ctrlp.vim.git
+[submodule ".vim/pack/dist/start/fzf.vim"]
+	path = .vim/pack/dist/start/fzf.vim
+	url = git@github.com:junegunn/fzf.vim.git
