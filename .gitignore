@@ -48,6 +48,7 @@ vbox/
 .bundle/
 .bundler/
 .cache/
+.cdk/
 .chef/
 .cisco/
 .config/
@@ -82,6 +83,7 @@ vbox/
 .mono/
 .mysql_history
 .nbprofiler/
+.netskope/
 .node_repl_history
 .node-gyp/
 .npm/
@@ -118,6 +120,8 @@ vbox/
 .wireshark/
 .wireshark-etc/
 .xenmaster/
+.yarn/
+.yarnrc
 .zcompdump*
 .zhistory
 .zsh_history
