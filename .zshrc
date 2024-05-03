@@ -59,23 +59,6 @@ alias gcl='if git branch -l --merged | grep -qv "^*"; then git branch -d $(git b
 alias gpu='git push -u origin $(git branch --show-current)'
 alias gsps='git --no-pager show --pretty=short --show-signature'
 
-function ymovewin() {
-  _window=$1
-  _space=$2
-  yabai -m query --windows | jq -r ".[] | select(.app == \"${_window}\") | .id" | xargs -R 1 -I ID yabai -m window ID --space ${_space}
-}
-
-function ymovespace() {
-  _space=$1
-  _display=$2
-  yabai -m space "${_space}" --display "${_display}"
-}
-
-function yshowspace() {
-  _label=$1
-  yabai -m query --spaces | jq ".[] | select(.label == \"${_label}\")"
-}
-
 export PATH="/usr/bin:/bin:/usr/sbin:/sbin:/usr/local/bin:/opt/X11/bin:/usr/local/ncbi/blast/bin:/usr/texbin"
 # export MANPATH="/usr/local/man:$MANPATH"
 export PATH="/usr/local/bin:/usr/local/opt/gnu-sed/libexec/gnubin:/usr/local/opt/coreutils/libexec/gnubin:$PATH:$HOME/bin"
