@@ -416,8 +416,6 @@ if has ("syntax") " {{{
   syn sync fromstart
 endif " }}}
 
-match Todo /\[fargate\]/
-
 " functions {{{
 
 function! SwitchTitle () " {{{
