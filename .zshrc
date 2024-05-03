@@ -42,6 +42,7 @@ alias 'gdb!'='git branch -D'
 alias gcob='git checkout -b'
 alias gmt='git mergetool'
 alias gst='git status'
+alias 'gc!'='git commit --amend'
 
 alias k="kubectl"
 
