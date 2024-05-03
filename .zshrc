@@ -19,8 +19,11 @@ ZSH_DISABLE_COMPFIX="true"
 # stamp shown in the history command output.
 # The optional three formats: "mm/dd/yyyy"|"dd.mm.yyyy"|"yyyy-mm-dd"
 HIST_STAMPS="yyyy-mm-dd"
-HISTSIZE=1000000000
+HISTSIZE=999999999
+SAVEHIST=999999999
 HISTFILESIZE=100000000
+setopt hist_ignore_all_dups
+setopt hist_ignore_space
 
 antidote load
 
