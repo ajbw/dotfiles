@@ -10,6 +10,7 @@
 set autoindent
 set background=dark
 set backspace=2
+set balloonevalterm
 set clipboard=unnamed
 set commentstring=\ /*\ %s\ */
 set complete=.,w,b,u,t
@@ -141,6 +142,10 @@ endif
 " execute pathogen#infect()
 " execute pathogen#helptags()
 
+let g:ale_set_balloons = 1
+
+packloadall | silent! helptags ALL
+
 ru indent.vim
 ru ftplugin/man.vim
 "ru minibufexpl.vim
@@ -156,7 +161,7 @@ let g:ale_echo_msg_error_str = 'E'
 let g:ale_echo_msg_warning_str = 'W'
 let g:ale_echo_msg_format = '[%linter%] %s [%severity%]'
 
-let g:ale_fixers = { 'ruby': [ 'rubocop' ], 'sh': [ 'shellcheck' ], 'python': ['autopep8', 'yapf'] }
+let g:ale_fixers = { 'ruby': [ 'rubocop' ], 'sh': [ 'shellcheck' ], 'python': ['autopep8', 'yapf'], 'typescript': [ 'eslint' ] }
 let g:ale_linters = { 'python': ['flake8', 'pylint'] }
 
 let g:ale_sign_error = 'E>'
@@ -171,6 +176,11 @@ let g:ale_lint_on_text_changed = 'never'
 let g:ale_lint_on_insert_leave = 0
 let g:ale_lint_on_enter = 0
 let g:ale_lint_on_save = 1
+
+let g:ale_popup_menu_enabled = 1
+let g:ale_floating_preview = 1
+let g:ale_hover_to_floating_preview = 1
+let g:ale_hover_cursor = 1
 
 let g:airline#extensions#ale#enabled = 1
 
@@ -196,8 +206,9 @@ map!		<Esc>[1;5C	<C-Right>
 map!		<Esc>[1;2D	<S-Left>
 map!		<Esc>[1;2C	<S-Right>
 
-nmap		M			:make<CR><CR><CR>
-nmap		K			:Man <cword><CR>
+nnoremap		K			:ALEHover<CR>
+nnoremap    <leader>rn :ALERename<CR>
+nnoremap    <leader>qf :ALECodeAction<CR>
 
 inoremap	<Tab>		<C-R>=InsertTabWrapper()<CR>
 inoremap <Tab> <C-N>
@@ -354,6 +365,8 @@ if has ("autocmd") " {{{
   au FileType                     conf,sh                   setl fdm=expr foldexpr=getline(v:lnum)[0]==\"#\"
   au FileType                     javascript                let g:jsx_ext_required = 0
   au FileType                     javascript                let g:syntastic_javascript_checkers = ['eslint']
+  au FileType                     javascript,typescript     let g:ale_fix_on_save = 1
+  au FileType                     javascript,typescript     map <buffer> <c-]> :ALEGoToDefinition<CR>
   au FileType                     gitcommit                 setl fo+=n flp=^\\s*\\d\\+\\.\\s\\+\\\|^[-*+]\\s\\+\\\|^\\[^\\ze[^\\]]\\+\\]:
   au BufEnter                     *                         call SwitchTitle ()
   au BufRead                      !/notes.md                setl tw=200
