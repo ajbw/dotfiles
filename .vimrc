@@ -270,10 +270,6 @@ nmap <silent> <leader>g :TestVisit<CR>
 " foo[bar]  ->  bar
 nmap X dw%x``x
 
-" pry
-nmap _ ggOrequire 'pry'<Esc><C-O>Obinding.pry<Esc>
-nmap d_ :g/^\(require 'pry'\\| *binding\.pry\)$/d<CR>
-
 call denite#custom#var('grep', 'command', ['rg'])
 call denite#custom#var('grep', 'default_opts', ['--vimgrep', '--no-heading'])
 call denite#custom#var('grep', 'recursive_opts', [])
@@ -357,6 +353,9 @@ if has ("autocmd") " {{{
   au FileType                     ruby                      let g:syntastic_enable_ruby_checker = 1
   au FileType                     ruby                      let g:syntastic_always_populate_loc_list = 1
   au FileType                     ruby                      set path+=.,**
+  au FileType                     ruby                      nmap _ ggOrequire 'pry'<Esc><C-O>Obinding.pry<Esc>
+  au FileType                     ruby                      nmap d_ :g/^\(require 'pry'\\| *binding\.pry\)$/d<CR>
+
   au BufRead,BufNewFile           manage_cluster.rb         let g:fastfold_savehook = 0
 "  au BufRead,BufNewFile           session.rb                filetype plugin off
   au BufRead,BufNewFile           session.rb                let ruby_fold = 0
