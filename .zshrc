@@ -120,6 +120,7 @@ function zvm_after_init() {
   eval "$(fzf --zsh)"
 }
 [ -f ~/.fzf.colors ] && source ~/.fzf.colors
+export FZF_DEFAULT_COMMAND='rg --files --hidden'
 
 alias staging="AWS_REGION=ap-southeast-2 aws-vault exec montu-staging"
 alias prod="AWS_REGION=ap-southeast-2 aws-vault exec montu-prod"
