@@ -219,6 +219,7 @@ map!		<Esc>[1;2C	<S-Right>
 nnoremap		K			:ALEHover<CR>
 nnoremap    <leader>rn :ALERename<CR>
 nnoremap    <leader>qf :ALECodeAction<CR>
+nnoremap    <leader>re :ALEFindReferences<CR>
 
 inoremap	<Tab>		<C-R>=InsertTabWrapper()<CR>
 inoremap <Tab> <C-N>
