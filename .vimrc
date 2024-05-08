@@ -184,6 +184,9 @@ let g:ale_hover_to_floating_preview = 1
 let g:ale_hover_cursor = 1
 
 let g:airline#extensions#ale#enabled = 1
+let g:airline#extensions#tabline#enabled = 1
+let g:airline#extensions#tabline#show_buffers = 1
+let g:airline#extensions#tabline#show_splits = 1
 
 let g:markdown_folding = 1
 
@@ -269,16 +272,6 @@ nmap <silent> <leader>g :TestVisit<CR>
 
 " foo[bar]  ->  bar
 nmap X dw%x``x
-
-call denite#custom#var('grep', 'command', ['rg'])
-call denite#custom#var('grep', 'default_opts', ['--vimgrep', '--no-heading'])
-call denite#custom#var('grep', 'recursive_opts', [])
-call denite#custom#var('grep', 'pattern_opt', ['--regexp'])
-call denite#custom#var('grep', 'separator', ['--'])
-call denite#custom#var('grep', 'final_opts', [])
-
-call denite#custom#map('insert', '<C-I>', '<denite:do_action:split>')
-call denite#custom#map('insert', '<C-V>', '<denite:do_action:vsplit>')
 
 " }}}
 
@@ -451,7 +444,7 @@ endfunction " }}}
 function UpdateNotes() " {{{
   Gw
   execute ":Git commit -m " . strftime("%Y-%m-%d")
-  Git push
+  Git! push
 endfunction " }}}
 
 " }}}
