@@ -445,7 +445,7 @@ endfunction " }}}
 function UpdateNotes() " {{{
   Gw
   execute ":Git commit -m " . strftime("%Y-%m-%d")
-  Git! push
+  Git push
 endfunction " }}}
 
 " }}}
