@@ -89,6 +89,7 @@ vbox/
 .npm/
 .npmrc
 .nvm/
+.nvmrc
 .oh-my-zsh-custom/docker.zsh
 .oh-my-zsh-custom/homebrew.zsh
 .oh-my-zsh-custom/hub.zsh
