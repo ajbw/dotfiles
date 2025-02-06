@@ -40,14 +40,24 @@ alias 'gpu!!'='git push -u origin $(git branch --show-current) -f --delete'
 alias gpr="hub pull-request"
 alias gce='git commit --allow-empty'
 alias gcma='git checkout main'
+alias gcst='git checkout staging'
 alias gdb='git branch -d'
 alias 'gdb!'='git branch -D'
 alias gcob='git checkout -b'
 alias gmt='git mergetool'
 alias gst='git status'
-alias 'gc!'='git commit --amend'
+alias 'gc!'='git commit --amend --verbose'
+alias 'gcane'='git commit --amend --verbose --no-edit'
 alias gwip='git add -A; git rm $(git ls-files --deleted) 2> /dev/null; git commit --no-verify --no-gpg-sign -m "--wip-- [skip ci]"'
 alias gunwip='git log -n 1 | grep -q -c "\-\-wip\-\-" && git reset HEAD~1'
+alias gcd=cd $(git rev-parse --show-toplevel)
+alias gfa='git fetch --all'
+
+alias pru='gh pr view --json url | jq -r .url | pbcopy'
+alias prd='gh pr create -e -d'
+alias prt='gh pr create -e -l "DO NOT MERGE"'
+alias prv='gh pr view --web'
+alias prr='gh pr ready'
 
 alias k="kubectl"
 
@@ -89,6 +99,31 @@ export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
 [ -s "/opt/homebrew/opt/nvm/nvm.sh" ] && \. "/opt/homebrew/opt/nvm/nvm.sh"  # This loads nvm
 [ -s "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm" ] && \. "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm"  # This loads nvm bash_completion
+[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+
+autoload -U add-zsh-hook
+
+load-nvmrc() {
+  local nvmrc_path
+  nvmrc_path="$(nvm_find_nvmrc)"
+
+  if [ -n "$nvmrc_path" ]; then
+    local nvmrc_node_version
+    nvmrc_node_version=$(nvm version "$(cat "${nvmrc_path}")")
+
+    if [ "$nvmrc_node_version" = "N/A" ]; then
+      nvm install
+    elif [ "$nvmrc_node_version" != "$(nvm version)" ]; then
+      nvm use
+    fi
+  elif [ -n "$(PWD=$OLDPWD nvm_find_nvmrc)" ] && [ "$(nvm version)" != "$(nvm version default)" ]; then
+    echo "Reverting to nvm default version"
+    nvm use default
+  fi
+}
+
+add-zsh-hook chpwd load-nvmrc
+load-nvmrc
 
 export RIPGREP_CONFIG_PATH="$HOME/.ripgreprc"
 
@@ -113,7 +148,6 @@ export EDITOR=/usr/bin/vim
 # __git_files () { 
 #     _wanted files expl 'local files' _files     
 # }
-[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
 export PATH="/opt/homebrew/bin:$PATH"
 
 ZVM_LINE_INIT_MODE=$ZVM_MODE_INSERT
@@ -127,3 +161,9 @@ export FZF_DEFAULT_COMMAND='rg --files --hidden'
 alias staging="AWS_REGION=ap-southeast-2 aws-vault exec montu-staging"
 alias prod="AWS_REGION=ap-southeast-2 aws-vault exec montu-prod"
 alias playground="AWS_REGION=ap-southeast-2 aws-vault exec montu-playground"
+
+# export VOLTA_HOME="$HOME/.volta"
+# export PATH="$VOLTA_HOME/bin:$PATH"
+export NODE_OPTIONS='--max_old_space_size=12288'
+export PATH="/opt/homebrew/opt/mysql-client/bin:$PATH"
+export PATH="/opt/homebrew/opt/mysql-client@8.4/bin:$PATH"
