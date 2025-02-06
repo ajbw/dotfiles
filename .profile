@@ -22,3 +22,5 @@ if [ -d "$HOME/bin" ] ; then
 fi
 
 if which rbenv > /dev/null; then eval "$(rbenv init -)"; fi
+export VOLTA_HOME="$HOME/.volta"
+export PATH="$VOLTA_HOME/bin:$PATH"

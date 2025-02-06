@@ -113,6 +113,9 @@ endif
 
 if &term =~ "xterm-kitty"
   set mouse=a
+  let &t_SI = "\<Esc>[6 q"
+  let &t_SR = "\<Esc>[4 q"
+  let &t_EI = "\<Esc>[2 q"
 endif
 
 if has ("cmdline_info")
@@ -145,6 +148,8 @@ endif
 
 let g:ale_set_balloons = 1
 
+let g:vimspector_enable_mappings = 'HUMAN'
+
 packloadall | silent! helptags ALL
 
 ru indent.vim
@@ -168,11 +173,6 @@ let g:ale_linters = { 'python': ['flake8', 'pylint'] }
 let g:ale_sign_error = 'E>'
 let g:ale_sign_warning = '>>'
 
-let g:ale_open_list = 1
-let g:ale_set_quickfix = 1
-let g:ale_keep_list_window_open = 1
-let g:ale_list_window_size = 2
-
 let g:ale_lint_on_text_changed = 'never'
 let g:ale_lint_on_insert_leave = 0
 let g:ale_lint_on_enter = 0
@@ -187,6 +187,7 @@ let g:airline#extensions#ale#enabled = 1
 let g:airline#extensions#tabline#enabled = 1
 let g:airline#extensions#tabline#show_buffers = 1
 let g:airline#extensions#tabline#show_splits = 1
+let g:airline#extensions#tabline#formatter = 'unique_tail_improved'
 
 let g:markdown_folding = 1
 
@@ -219,7 +220,9 @@ map!		<Esc>[1;2C	<S-Right>
 nnoremap		K			:ALEHover<CR>
 nnoremap    <leader>rn :ALERename<CR>
 nnoremap    <leader>qf :ALECodeAction<CR>
+vnoremap    <leader>qf :ALECodeAction<CR>
 nnoremap    <leader>re :ALEFindReferences<CR>
+nnoremap    <leader>im :ALEImport<CR>
 
 inoremap	<Tab>		<C-R>=InsertTabWrapper()<CR>
 inoremap <Tab> <C-N>
@@ -273,6 +276,8 @@ nmap <silent> <leader>g :TestVisit<CR>
 
 " foo[bar]  ->  bar
 nmap X dw%x``x
+
+nnoremap <cr> o<esc>
 
 " }}}
 
@@ -365,8 +370,7 @@ if has ("autocmd") " {{{
   au BufRead,BufNewFile           *.md                      :set ft=markdown tw=120 spell
   au BufRead,BufNewFile           *.vcl                     :set ft=vcl
   au BufRead,BufNewFile           *.eyaml                   :set ft=yaml nowrap
-  au BufRead,BufNewFile           hopscotch-*/*/conf/*.txt                   :set ft=nginx
-  au FileType                     json                      setl foldmethod=syntax sts=4 sw=4 ts=4
+  au FileType                     json                      setl foldmethod=syntax sts=2 sw=2 ts=2
   au! Syntax                      vcl                       source ~/.vim/syntax/vcl.vim
   au FileType                     conf,sh                   setl fdm=expr foldexpr=getline(v:lnum)[0]==\"#\"
   au FileType                     javascript                let g:jsx_ext_required = 0
@@ -375,8 +379,12 @@ if has ("autocmd") " {{{
   au FileType                     javascript,typescript     map <buffer> <c-]> :ALEGoToDefinition<CR>
   au FileType                     gitcommit                 setl fo+=n flp=^\\s*\\d\\+\\.\\s\\+\\\|^[-*+]\\s\\+\\\|^\\[^\\ze[^\\]]\\+\\]:
   au BufEnter                     *                         call SwitchTitle ()
-  au BufRead                      !/notes.md                setl tw=200
+  au BufRead                      !/notes.md                setl tw=200 sts=2 ts=2 sw=2
+  au BufRead                      !/notes.md                let g:markdown_recommended_style = 0
   au BufWritePost                 !/notes.md                call UpdateNotes ()
+  au BufRead,BufNewFile           .github/workflows/*.yml   let g:ale_linters = { 'yaml': ['actionlint'] }
+  au BufRead,BufEnter,BufNewFile  montu-web                 let test#typescript#jest#executable = 'jest'
+  au BufRead,BufEnter,BufNewFile  montu-web                 let test#javascript#jest#executable = 'jest'
   augroup gpg " automatically decrypt gpg files and then re-encrypt them
     au!
     au BufReadPre,FileReadPre     *.gpg                     set bin
