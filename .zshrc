@@ -167,3 +167,5 @@ alias playground="AWS_REGION=ap-southeast-2 aws-vault exec montu-playground"
 export NODE_OPTIONS='--max_old_space_size=12288'
 export PATH="/opt/homebrew/opt/mysql-client/bin:$PATH"
 export PATH="/opt/homebrew/opt/mysql-client@8.4/bin:$PATH"
+
+export RIPGREP_CONFIG_PATH=~/.rgrc
