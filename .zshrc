@@ -24,6 +24,7 @@ SAVEHIST=999999999
 HISTFILESIZE=100000000
 setopt hist_ignore_all_dups
 setopt hist_ignore_space
+setopt -o sharehistory
 
 antidote load
 
@@ -55,11 +56,9 @@ alias gfa='git fetch --all'
 
 alias pru='gh pr view --json url | jq -r .url | pbcopy'
 alias prd='gh pr create -e -d'
-alias prt='gh pr create -e -l "DO NOT MERGE"'
+alias prdt='gh pr create -e -d -l "DO NOT MERGE"'
 alias prv='gh pr view --web'
 alias prr='gh pr ready'
-
-alias k="kubectl"
 
 function id2ip () {
   REGION=$2
@@ -143,7 +142,7 @@ eval "$(/usr/libexec/path_helper)"
 
 export PATH="${PATH}:${HOME}/.krew/bin"
 
-export EDITOR=/usr/bin/vim
+export EDITOR=/opt/homebrew/bin/vim
 
 # __git_files () { 
 #     _wanted files expl 'local files' _files     
