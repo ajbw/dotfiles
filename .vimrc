@@ -191,10 +191,6 @@ let g:airline#extensions#tabline#formatter = 'unique_tail_improved'
 
 let g:markdown_folding = 1
 
-let test#typescript#jest#executable = 'yarn test'
-let g:test#typescript#runner = 'jest'
-let test#javascript#jest#executable = 'yarn test'
-let g:test#javascript#runner = 'jest'
 let test#strategy = 'vimterminal'
 
 " maps and abbrevs {{{
@@ -383,8 +379,29 @@ if has ("autocmd") " {{{
   au BufRead                      !/notes.md                let g:markdown_recommended_style = 0
   au BufWritePost                 !/notes.md                call UpdateNotes ()
   au BufRead,BufNewFile           .github/workflows/*.yml   let g:ale_linters = { 'yaml': ['actionlint'] }
-  au BufRead,BufEnter,BufNewFile  montu-web                 let test#typescript#jest#executable = 'jest'
-  au BufRead,BufEnter,BufNewFile  montu-web                 let test#javascript#jest#executable = 'jest'
+
+  au BufRead,BufEnter,BufNewFile  montu-web                      let test#typescript#jest#executable = 'pnpm test'
+  au BufRead,BufEnter,BufNewFile  montu-web                      let test#javascript#jest#executable = 'pnpm test'
+  au BufRead,BufEnter,BufNewFile  montu-web                      let g:test#typescript#runner = 'jest'
+  au BufRead,BufEnter,BufNewFile  montu-web                      let g:test#javascript#runner = 'jest'
+  au BufRead,BufEnter,BufNewFile  montu-web/apps/forms           let g:test#typescript#runner = 'vitest'
+  au BufRead,BufEnter,BufNewFile  montu-web/apps/forms           let g:test#javascript#runner = 'vitest'
+  au BufRead,BufEnter,BufNewFile  montu-web/apps/pms             let g:test#typescript#runner = 'vitest'
+  au BufRead,BufEnter,BufNewFile  montu-web/apps/pms             let g:test#javascript#runner = 'vitest'
+  au BufRead,BufEnter,BufNewFile  montu-web/apps/supplier-portal let g:test#typescript#runner = 'vitest'
+  au BufRead,BufEnter,BufNewFile  montu-web/apps/supplier-portal let g:test#javascript#runner = 'vitest'
+  au BufRead,BufEnter,BufNewFile  montu-web/apps/umeds-chatbot   let g:test#typescript#runner = 'vitest'
+  au BufRead,BufEnter,BufNewFile  montu-web/apps/umeds-chatbot   let g:test#javascript#runner = 'vitest'
+  au BufRead,BufEnter,BufNewFile  montu-web/packages             let g:test#typescript#runner = 'vitest'
+  au BufRead,BufEnter,BufNewFile  montu-web/packages             let g:test#javascript#runner = 'vitest'
+  au BufRead,BufEnter,BufNewFile  montu-web/packages/infra       let g:test#typescript#runner = 'jest'
+  au BufRead,BufEnter,BufNewFile  montu-web/packages/infra       let g:test#javascript#runner = 'jest'
+
+  au BufRead,BufEnter,BufNewFile  montu-group-services      let test#typescript#jest#executable = 'yarn test'
+  au BufRead,BufEnter,BufNewFile  montu-group-services      let test#javascript#jest#executable = 'yarn test'
+  au BufRead,BufEnter,BufNewFile  montu-group-services      let g:test#typescript#runner = 'jest'
+  au BufRead,BufEnter,BufNewFile  montu-group-services      let g:test#javascript#runner = 'jest'
+
   augroup gpg " automatically decrypt gpg files and then re-encrypt them
     au!
     au BufReadPre,FileReadPre     *.gpg                     set bin
