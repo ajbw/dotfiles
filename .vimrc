@@ -43,7 +43,7 @@ set runtimepath+=/opt/share/vim
 set runtimepath+=/opt/homebrew/opt/fzf
 set scrolljump=1
 set scrolloff=6
-set shell=/bin/sh
+set shell=/bin/zsh
 set shiftwidth=2
 set shortmess=a
 set showmatch
