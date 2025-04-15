@@ -53,6 +53,7 @@ alias gwip='git add -A; git rm $(git ls-files --deleted) 2> /dev/null; git commi
 alias gunwip='git log -n 1 | grep -q -c "\-\-wip\-\-" && git reset HEAD~1'
 alias gcd=cd $(git rev-parse --show-toplevel)
 alias gfa='git fetch --all'
+alias gblr='git branch --sort=-committerdate | head -10'
 
 alias pru='gh pr view --json url | jq -r .url | pbcopy'
 alias prd='gh pr create -e -d'
@@ -69,7 +70,7 @@ function id2ip () {
     | jq '.Reservations[].Instances[].NetworkInterfaces[].PrivateIpAddress'
 }
 
-alias gcl='if git branch -l --merged | grep -qv "^*"; then git branch -d $(git branch -l --merged | grep -v "^*"); fi; git remote prune origin'
+alias gcl='git for-each-ref --format "%(refname:short) %(upstream:track) %(HEAD)" | fgrep -v "*" | fgrep "[gone]" | cut -f1 -d" " | xargs git branch -D; git remote prune origin'
 alias gpu='git push -u origin $(git branch --show-current)'
 alias gsps='git --no-pager show --pretty=short --show-signature'
 
