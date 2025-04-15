@@ -1,1 +1,4 @@
---type-add=test:*.{test,spec}.{ts,js,tsx,jsx}
+--type-add=test:*.{test,spec}.*
+--type-add=test:**/{test,tests,__test__,__tests__}/**
+--type-add=test:{test,tests,__test__,__tests__}/**
+--type-add=test:**/__tests__/**/*
