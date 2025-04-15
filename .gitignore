@@ -131,3 +131,4 @@ vbox/
 .zsh/localenv
 .zshrc-local
 .zsh_plugins.zsh
+src/modules/finance-invoice/services/tools/invoice-comparison/results/
