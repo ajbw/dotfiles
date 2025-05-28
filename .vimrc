@@ -14,7 +14,7 @@ set balloonevalterm
 set clipboard=unnamed
 set commentstring=\ /*\ %s\ */
 set complete=.,w,b,u,t
-"set cursorline
+set cursorline
 set diffopt+=indent-heuristic,algorithm:patience
 set esckeys
 set expandtab
@@ -378,7 +378,7 @@ if has ("autocmd") " {{{
   au BufRead                      !/notes.md                setl tw=200 sts=2 ts=2 sw=2
   au BufRead                      !/notes.md                let g:markdown_recommended_style = 0
   au BufWritePost                 !/notes.md                call UpdateNotes ()
-  au BufRead,BufNewFile           .github/workflows/*.yml   let g:ale_linters = { 'yaml': ['actionlint'] }
+  au BufRead,BufNewFile,BufEnter  .github/workflows/*.yml   let g:ale_linters = { 'yaml': ['actionlint'] }
 
   au BufRead,BufEnter,BufNewFile  montu-web                      let test#typescript#jest#executable = 'pnpm test'
   au BufRead,BufEnter,BufNewFile  montu-web                      let test#javascript#jest#executable = 'pnpm test'

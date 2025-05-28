@@ -100,9 +100,6 @@
 [submodule ".vim/pack/dist/start/ale-linter-actionlint.vim"]
 	path = .vim/pack/dist/start/ale-linter-actionlint.vim
 	url = git@github.com:hankei6km/ale-linter-actionlint.vim.git
-[submodule ".vim/pack/dist/start/blamer.nvim"]
-	path = .vim/pack/dist/start/blamer.nvim
-	url = git@github.com:APZelos/blamer.nvim.git
 [submodule ".vim/pack/dist/start/vim-terraform"]
 	path = .vim/pack/dist/start/vim-terraform
 	url = git@github.com:hashivim/vim-terraform.git
