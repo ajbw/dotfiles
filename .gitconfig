@@ -45,3 +45,5 @@
   diffFilter = delta --color-only
 [format]
   pretty = format:%C(yellow)commit %C(auto)%H %d%nParent(s): %p%nAuthor:    %aN <%ae>%nDate:      %aD (%ar)%n%n%B
+[commit]
+	template = /Users/alexandra/.gitmessage

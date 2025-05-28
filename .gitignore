@@ -63,6 +63,7 @@ vbox/
 .fonts/
 .gauge/
 .gem/
+.gitmessage
 .gnupg/
 .gnupg-2.0/
 .gradle/
