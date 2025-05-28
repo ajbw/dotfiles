@@ -36,6 +36,8 @@ alias rr="rbenv rehash"
 
 alias grbom="git rebase origin/master"
 alias grboma="git rebase origin/main"
+alias grbc='git rebase --continue'
+alias grba='git rebase --abort'
 alias 'gpu!'='git push -u origin $(git branch --show-current) -f'
 alias 'gpu!!'='git push -u origin $(git branch --show-current) -f --delete'
 alias gpr="hub pull-request"
@@ -60,6 +62,7 @@ alias prd='gh pr create -e -d'
 alias prdt='gh pr create -e -d -l "DO NOT MERGE"'
 alias prv='gh pr view --web'
 alias prr='gh pr ready'
+alias prm='gh pr merge'
 
 function id2ip () {
   REGION=$2
