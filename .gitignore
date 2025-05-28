@@ -41,6 +41,7 @@ vbox/
 .anyconnect
 .aws/
 .aws_key_gen/
+.backport/
 .babel.json
 .bash_history
 .bogofilter/wordlist.db
@@ -64,6 +65,7 @@ vbox/
 .gauge/
 .gem/
 .gitmessage
+.gk/
 .gnupg/
 .gnupg-2.0/
 .gradle/
@@ -118,12 +120,14 @@ vbox/
 .vim/undo
 .viminfo
 .virtualenvs/
+.vscode/
 .warprc
 .wireshark/
 .wireshark-etc/
 .xenmaster/
 .yarn/
 .yarnrc
+.zcompcache/
 .zcompdump*
 .zhistory
 .zsh_history
