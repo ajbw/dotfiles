@@ -167,8 +167,8 @@ let g:ale_echo_msg_error_str = 'E'
 let g:ale_echo_msg_warning_str = 'W'
 let g:ale_echo_msg_format = '[%linter%] %s [%severity%]'
 
-let g:ale_fixers = { 'ruby': [ 'rubocop' ], 'sh': [ 'shellcheck' ], 'python': ['autopep8', 'yapf'], 'typescript': [ 'eslint' ] }
-let g:ale_linters = { 'python': ['flake8', 'pylint'] }
+let g:ale_fixers = { 'ruby': [ 'rubocop' ], 'python': ['autopep8', 'yapf'], 'typescript': [ 'eslint' ] }
+let g:ale_linters = { 'python': ['flake8', 'pylint'], 'sh': [ 'shellcheck' ] }
 
 let g:ale_sign_error = 'E>'
 let g:ale_sign_warning = '>>'
@@ -213,12 +213,17 @@ map!		<Esc>[1;5C	<C-Right>
 map!		<Esc>[1;2D	<S-Left>
 map!		<Esc>[1;2C	<S-Right>
 
-nnoremap		K			:ALEHover<CR>
-nnoremap    <leader>rn :ALERename<CR>
-nnoremap    <leader>qf :ALECodeAction<CR>
-vnoremap    <leader>qf :ALECodeAction<CR>
-nnoremap    <leader>re :ALEFindReferences<CR>
-nnoremap    <leader>im :ALEImport<CR>
+nnoremap K           :ALEHover<CR>
+nnoremap <C-n>       :ALENextWrap<CR>
+nnoremap <C-i>       :ALEImport<CR>
+nnoremap <C-q>       :ALECodeAction<CR>
+vnoremap <C-q>       :ALECodeAction<CR>
+nnoremap <C-m>       :ALERename<CR>
+nnoremap <leader>rn  :ALERename<CR>
+nnoremap <leader>qf  :ALECodeAction<CR>
+vnoremap <leader>qf  :ALECodeAction<CR>
+nnoremap <leader>re  :ALEFindReferences<CR>
+nnoremap <leader>im  :ALEImport<CR>
 
 inoremap	<Tab>		<C-R>=InsertTabWrapper()<CR>
 inoremap <Tab> <C-N>
@@ -263,6 +268,8 @@ vmap Y "*y
 
 nmap ,, :FZF<CR>
 nnoremap <C-f> :Buffers<cr>
+nmap ,. :Buffers<CR>
+nmap ,' :Rg 
 
 nmap <silent> <leader>t :TestNearest<CR>
 nmap <silent> <leader>T :TestFile<CR>
@@ -373,6 +380,9 @@ if has ("autocmd") " {{{
   au FileType                     javascript                let g:syntastic_javascript_checkers = ['eslint']
   au FileType                     javascript,typescript     let g:ale_fix_on_save = 1
   au FileType                     javascript,typescript     map <buffer> <c-]> :ALEGoToDefinition<CR>
+  au FileType                     javascript,typescript     map <buffer> <c-[> :ALEGoToDefinition -vsplit<CR>
+  au FileType                     javascript,typescript     map <buffer> <c-=> :ALEGoToDefinition -split<CR>
+  au FileType                     javascript,typescript     map <buffer> <c-i> :ALEImport<CR>
   au FileType                     gitcommit                 setl fo+=n flp=^\\s*\\d\\+\\.\\s\\+\\\|^[-*+]\\s\\+\\\|^\\[^\\ze[^\\]]\\+\\]:
   au BufEnter                     *                         call SwitchTitle ()
   au BufRead                      !/notes.md                setl tw=200 sts=2 ts=2 sw=2
@@ -422,6 +432,8 @@ if has ("syntax") " {{{
   "colorscheme base16-atelierdune
   " jellybeans, devbox-dark-256, wombat256mod, xoria256
   colorscheme jellybeans
+  hi Normal     ctermfg=188 ctermbg=none guifg=#e8e8d3 guibg=#151515
+  hi NonText    term=bold ctermfg=240 ctermbg=none guifg=#606060 guibg=#151515
   hi SpellBad   ctermfg=Red ctermbg=none
   hi SpellCap   ctermfg=12  ctermbg=none
   hi SpellRare  ctermfg=13  ctermbg=none
