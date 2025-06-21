@@ -271,6 +271,7 @@ nnoremap <C-f> :Buffers<cr>
 nmap ,. :Buffers<CR>
 nmap ,' :Rg 
 
+nmap <silent> <c-t>     :TestFile<CR>
 nmap <silent> <leader>t :TestNearest<CR>
 nmap <silent> <leader>T :TestFile<CR>
 nmap <silent> <leader>a :TestSuite<CR>
@@ -318,8 +319,6 @@ if has ("autocmd") " {{{
   au FileType                     perl                      let perl_fold = 1
   au FileType                     perl                      let perl_include_fold = 1
   au FileType                     perl                      set fdl=1
-  au FileType                     perl                      let g:syntastic_perl_checkers = ['perl']
-  au FileType                     perl                      let g:syntastic_enable_perl_checker = 1
   au FileType                     procmail                  set fmr={,}
   au FileType                     tex,plaintex,bib          setl sp& fo+=tcq tw=80 nolist lbr spell spelllang=en_us,en_au dy=lastline sw=2 isk+=:
   au FileType                     tex,plaintex,bib          setl sts=2 sw=2 ts=2
@@ -345,30 +344,15 @@ if has ("autocmd") " {{{
   au FileType                     mvn_pom                   set sts=2 sw=2 ts=2
   au FileType                     java                      set sts=4 sw=4 ts=4
   au FileType                     java                      filetype indent plugin on
-  au FileType                     java                      let g:syntastic_java_javac_classpath = "/Users/aspillane/git/exp/aws-resource-destroyer-lambda/target/classes/com/expedia/www/aws/resource/destroyer:/Users/aspillane/.m2/repository/"
   au FileType                     puppet                    filetype indent plugin on
   au FileType                     ruby,python,yaml,eruby    filetype indent plugin on
   au FileType                     python,yaml               :setl tw=150 fdm=syntax
   au FileType                     ruby                      :setl sts=2 sw=2 ts=2 tw=150 fdls=2
   au FileType                     ruby                      let ruby_fold = 1
-  au FileType                     ruby                      let g:syntastic_ruby_checkers = ['rubocop']
-  au FileType                     ruby                      let g:syntastic_enable_ruby_checker = 1
-  au FileType                     ruby                      let g:syntastic_always_populate_loc_list = 1
   au FileType                     ruby                      set path+=.,**
   au FileType                     ruby                      nmap _ ggOrequire 'pry'<Esc><C-O>Obinding.pry<Esc>
   au FileType                     ruby                      nmap d_ :g/^\(require 'pry'\\| *binding\.pry\)$/d<CR>
 
-  au BufRead,BufNewFile           manage_cluster.rb         let g:fastfold_savehook = 0
-"  au BufRead,BufNewFile           session.rb                filetype plugin off
-  au BufRead,BufNewFile           session.rb                let ruby_fold = 0
-  au BufRead,BufNewFile           session.rb                let g:fastfold_savehook = 0
-  au BufRead,BufNewFile           session.rb                set re=1
-  au BufRead,BufNewFile           session.rb                let b:ale_enabled = 0
-"  au BufRead,BufNewFile           session.rb                let g:syntastic_enable_ruby_checker = 0
-"  au BufRead,BufNewFile           session.rb                let g:syntastic_ruby_checkers = []
-  au FileType                     eruby                     let g:syntastic_eruby_checkers = ['ruby']
-  au FileType                     eruby                     let g:syntastic_enable_eruby_checker = 1
-  au FileType                     eruby                     let g:syntastic_always_populate_loc_list = 1
   au BufRead,BufNewFile           *.pp                      :set ft=puppet
   au BufRead,BufNewFile           *.md                      :set ft=markdown tw=120 spell
   au BufRead,BufNewFile           *.vcl                     :set ft=vcl
@@ -377,7 +361,6 @@ if has ("autocmd") " {{{
   au! Syntax                      vcl                       source ~/.vim/syntax/vcl.vim
   au FileType                     conf,sh                   setl fdm=expr foldexpr=getline(v:lnum)[0]==\"#\"
   au FileType                     javascript                let g:jsx_ext_required = 0
-  au FileType                     javascript                let g:syntastic_javascript_checkers = ['eslint']
   au FileType                     javascript,typescript     let g:ale_fix_on_save = 1
   au FileType                     javascript,typescript     map <buffer> <c-]> :ALEGoToDefinition<CR>
   au FileType                     javascript,typescript     map <buffer> <c-[> :ALEGoToDefinition -vsplit<CR>
@@ -388,29 +371,36 @@ if has ("autocmd") " {{{
   au BufRead                      !/notes.md                setl tw=200 sts=2 ts=2 sw=2
   au BufRead                      !/notes.md                let g:markdown_recommended_style = 0
   au BufWritePost                 !/notes.md                call UpdateNotes ()
-  au BufRead,BufNewFile,BufEnter  .github/workflows/*.yml   let g:ale_linters = { 'yaml': ['actionlint'] }
 
-  au BufRead,BufEnter,BufNewFile  montu-web                      let test#typescript#jest#executable = 'pnpm test'
-  au BufRead,BufEnter,BufNewFile  montu-web                      let test#javascript#jest#executable = 'pnpm test'
-  au BufRead,BufEnter,BufNewFile  montu-web                      let g:test#typescript#runner = 'jest'
-  au BufRead,BufEnter,BufNewFile  montu-web                      let g:test#javascript#runner = 'jest'
-  au BufRead,BufEnter,BufNewFile  montu-web/apps/forms           let g:test#typescript#runner = 'vitest'
-  au BufRead,BufEnter,BufNewFile  montu-web/apps/forms           let g:test#javascript#runner = 'vitest'
-  au BufRead,BufEnter,BufNewFile  montu-web/apps/pms             let g:test#typescript#runner = 'vitest'
-  au BufRead,BufEnter,BufNewFile  montu-web/apps/pms             let g:test#javascript#runner = 'vitest'
-  au BufRead,BufEnter,BufNewFile  montu-web/apps/supplier-portal let g:test#typescript#runner = 'vitest'
-  au BufRead,BufEnter,BufNewFile  montu-web/apps/supplier-portal let g:test#javascript#runner = 'vitest'
-  au BufRead,BufEnter,BufNewFile  montu-web/apps/umeds-chatbot   let g:test#typescript#runner = 'vitest'
-  au BufRead,BufEnter,BufNewFile  montu-web/apps/umeds-chatbot   let g:test#javascript#runner = 'vitest'
-  au BufRead,BufEnter,BufNewFile  montu-web/packages             let g:test#typescript#runner = 'vitest'
-  au BufRead,BufEnter,BufNewFile  montu-web/packages             let g:test#javascript#runner = 'vitest'
-  au BufRead,BufEnter,BufNewFile  montu-web/packages/infra       let g:test#typescript#runner = 'jest'
-  au BufRead,BufEnter,BufNewFile  montu-web/packages/infra       let g:test#javascript#runner = 'jest'
+  au BufAdd,BufRead,BufNewFile,BufEnter  .github/workflows/*.yml   let g:ale_linters = { 'yaml': ['actionlint'] }
 
-  au BufRead,BufEnter,BufNewFile  montu-group-services      let test#typescript#jest#executable = 'yarn test'
-  au BufRead,BufEnter,BufNewFile  montu-group-services      let test#javascript#jest#executable = 'yarn test'
-  au BufRead,BufEnter,BufNewFile  montu-group-services      let g:test#typescript#runner = 'jest'
-  au BufRead,BufEnter,BufNewFile  montu-group-services      let g:test#javascript#runner = 'jest'
+  au BufAdd,BufRead,BufEnter,BufNewFile  */montu-web                      let test#typescript#jest#executable = 'pnpm test'
+  au BufAdd,BufRead,BufEnter,BufNewFile  */montu-web                      let test#javascript#jest#executable = 'pnpm test'
+  au BufAdd,BufRead,BufEnter,BufNewFile  */montu-web                      let g:test#typescript#runner = 'jest'
+  au BufAdd,BufRead,BufEnter,BufNewFile  */montu-web                      let g:test#javascript#runner = 'jest'
+  au BufAdd,BufRead,BufEnter,BufNewFile  */montu-web/apps/forms           let g:test#typescript#runner = 'vitest'
+  au BufAdd,BufRead,BufEnter,BufNewFile  */montu-web/apps/forms           let g:test#javascript#runner = 'vitest'
+  au BufAdd,BufRead,BufEnter,BufNewFile  */montu-web/apps/pms             let g:test#typescript#runner = 'vitest'
+  au BufAdd,BufRead,BufEnter,BufNewFile  */montu-web/apps/pms             let g:test#javascript#runner = 'vitest'
+  au BufAdd,BufRead,BufEnter,BufNewFile  */montu-web/apps/supplier-portal let g:test#typescript#runner = 'vitest'
+  au BufAdd,BufRead,BufEnter,BufNewFile  */montu-web/apps/supplier-portal let g:test#javascript#runner = 'vitest'
+  au BufAdd,BufRead,BufEnter,BufNewFile  */montu-web/apps/umeds-chatbot   let g:test#typescript#runner = 'vitest'
+  au BufAdd,BufRead,BufEnter,BufNewFile  */montu-web/apps/umeds-chatbot   let g:test#javascript#runner = 'vitest'
+  au BufAdd,BufRead,BufEnter,BufNewFile  */montu-web/packages             let g:test#typescript#runner = 'vitest'
+  au BufAdd,BufRead,BufEnter,BufNewFile  */montu-web/packages             let g:test#javascript#runner = 'vitest'
+  au BufAdd,BufRead,BufEnter,BufNewFile  */montu-web/packages/infra       let g:test#typescript#runner = 'jest'
+  au BufAdd,BufRead,BufEnter,BufNewFile  */montu-web/packages/infra       let g:test#javascript#runner = 'jest'
+
+  au BufAdd,BufRead,BufEnter,BufNewFile  */montu-group-services/*.ts     let test#typescript#jest#executable = 'yarn test'
+  au BufAdd,BufRead,BufEnter,BufNewFile  */montu-group-services/*.ts     let test#javascript#jest#executable = 'yarn test'
+  au BufAdd,BufRead,BufEnter,BufNewFile  */montu-group-services/*.ts     let g:test#typescript#runner = 'jest'
+  au BufAdd,BufRead,BufEnter,BufNewFile  */montu-group-services/*.ts     let g:test#javascript#runner = 'jest'
+  au BufAdd,BufRead,BufEnter,BufNewFile  */montu-group-services/*.ts     setl makeprg=yarn\ --silent\ tsc\ --pretty\ false\ --project\ tsconfig.json
+  au BufAdd,BufRead,BufEnter,BufNewFile  */montu-group-services/*.ts     setl errorformat=%+A\ %#%f\ %#(%l\\\,%c):\ %m,%C%m
+  " src/util/index.ts(3,2): error TS1128: Declaration or statement expected.
+
+  au QuickFixCmdPost [^l]* nested cwindow
+  au QuickFixCmdPost    l* nested lwindow
 
   augroup gpg " automatically decrypt gpg files and then re-encrypt them
     au!

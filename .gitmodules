@@ -106,3 +106,6 @@
 [submodule ".vim/pack/dist/start/vimspector"]
 	path = .vim/pack/dist/start/vimspector
 	url = git@github.com:puremourning/vimspector.git
+[submodule ".vim/pack/dist/start/typescript-vim"]
+	path = .vim/pack/dist/start/typescript-vim
+	url = git@github.com:leafgarland/typescript-vim.git
