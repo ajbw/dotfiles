@@ -52,6 +52,7 @@ set sidescroll=10
 set smarttab
 set softtabstop=2
 set tabstop=2
+set termwinsize=25x0
 set terse
 set textwidth=0
 set title
@@ -398,6 +399,8 @@ if has ("autocmd") " {{{
   au BufAdd,BufRead,BufEnter,BufNewFile  */montu-group-services/*.ts     setl makeprg=yarn\ --silent\ tsc\ --pretty\ false\ --project\ tsconfig.json
   au BufAdd,BufRead,BufEnter,BufNewFile  */montu-group-services/*.ts     setl errorformat=%+A\ %#%f\ %#(%l\\\,%c):\ %m,%C%m
   " src/util/index.ts(3,2): error TS1128: Declaration or statement expected.
+
+  au TerminalWinOpen * setl winfixheight nobuflisted
 
   au QuickFixCmdPost [^l]* nested cwindow
   au QuickFixCmdPost    l* nested lwindow
