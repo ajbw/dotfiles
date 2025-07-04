@@ -10,13 +10,11 @@
 set autoindent
 set background=dark
 set backspace=2
-set balloonevalterm
 set clipboard=unnamed
 set commentstring=\ /*\ %s\ */
 set complete=.,w,b,u,t
 set cursorline
 set diffopt+=indent-heuristic,algorithm:patience
-set esckeys
 set expandtab
 set fileformat=unix
 set fillchars=vert:\|,fold:\ 
@@ -34,7 +32,6 @@ set list
 set listchars=tab:>-,trail:-,extends:>,precedes:<
 set matchtime=2
 set more
-set nocompatible
 set nomodeline
 set nostartofline
 set number
@@ -52,13 +49,9 @@ set sidescroll=10
 set smarttab
 set softtabstop=2
 set tabstop=2
-set termwinsize=25x0
-set terse
 set textwidth=0
 set title
 set titleold=
-set ttyfast
-set ttymouse=sgr
 set undodir=~/.vim/undo
 set undofile
 set visualbell
@@ -73,6 +66,17 @@ set t_ZH=[3m
 set t_ZR=[23m
 "
 "set statusline=%<%f\ %h\ %m%r\ %y\ 0x%B\ \(%bd\)%=%l,%c%V\ %P
+
+if !has('nvim')
+  set balloonevalterm
+  set esckeys
+  set nocompatible
+  set termwinsize=25x0
+  set terse
+  set ttyfast
+  set ttymouse=sgr
+endif
+
 
 if &term =~ "screen-256color"
   "set t_ts=k t_fs=\\
@@ -400,7 +404,9 @@ if has ("autocmd") " {{{
   au BufAdd,BufRead,BufEnter,BufNewFile  */montu-group-services/*.ts     setl errorformat=%+A\ %#%f\ %#(%l\\\,%c):\ %m,%C%m
   " src/util/index.ts(3,2): error TS1128: Declaration or statement expected.
 
-  au TerminalWinOpen * setl winfixheight nobuflisted
+  if !has('nvim')
+    au TerminalWinOpen * setl winfixheight nobuflisted
+  endif
 
   au QuickFixCmdPost [^l]* nested cwindow
   au QuickFixCmdPost    l* nested lwindow
@@ -419,26 +425,28 @@ if has ("autocmd") " {{{
   augroup END
 endif " }}}
 
-if has ("syntax") " {{{
-  syn on
-  "et base16colorspace=256
-  "colorscheme base16-atelierdune
-  " jellybeans, devbox-dark-256, wombat256mod, xoria256
-  colorscheme jellybeans
-  hi Normal     ctermfg=188 ctermbg=none guifg=#e8e8d3 guibg=#151515
-  hi NonText    term=bold ctermfg=240 ctermbg=none guifg=#606060 guibg=#151515
-  hi SpellBad   ctermfg=Red ctermbg=none
-  hi SpellCap   ctermfg=12  ctermbg=none
-  hi SpellRare  ctermfg=13  ctermbg=none
-  hi SpellLocal ctermfg=14  ctermbg=none
-  hi SpecialKey guifg=#000000
-  hi Comment term=bold ctermfg=25 guifg=#005faf gui=italic cterm=italic
-  hi Statement term=bold ctermfg=Magenta guifg=#20201d
-  hi Folded term=standout ctermfg=145 ctermbg=234 gui=italic guifg=#a0a8b0 guibg=#384048
-  hi VertSplit term=reverse ctermfg=231 ctermbg=59 guifg=#777777 guibg=#403c41
-  let g:airline_theme='cool'
-  syn sync fromstart
-endif " }}}
+if !has('nvim')
+  if has ("syntax") " {{{
+    syn on
+    "et base16colorspace=256
+    "colorscheme base16-atelierdune
+    " jellybeans, devbox-dark-256, wombat256mod, xoria256
+    colorscheme jellybeans
+    hi Normal     ctermfg=188 ctermbg=none guifg=#e8e8d3 guibg=#151515
+    hi NonText    term=bold ctermfg=240 ctermbg=none guifg=#606060 guibg=#151515
+    hi SpellBad   ctermfg=Red ctermbg=none
+    hi SpellCap   ctermfg=12  ctermbg=none
+    hi SpellRare  ctermfg=13  ctermbg=none
+    hi SpellLocal ctermfg=14  ctermbg=none
+    hi SpecialKey guifg=#000000
+    hi Comment term=bold ctermfg=25 guifg=#005faf gui=italic cterm=italic
+    hi Statement term=bold ctermfg=Magenta guifg=#20201d
+    hi Folded term=standout ctermfg=145 ctermbg=234 gui=italic guifg=#a0a8b0 guibg=#384048
+    hi VertSplit term=reverse ctermfg=231 ctermbg=59 guifg=#777777 guibg=#403c41
+    let g:airline_theme='cool'
+    syn sync fromstart
+  endif " }}}
+endif
 
 " functions {{{
 
