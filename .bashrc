@@ -104,3 +104,4 @@ if which rbenv > /dev/null; then eval "$(rbenv init -)"; fi
 [ -f ~/.fzf.bash ] && source ~/.fzf.bash
 export VOLTA_HOME="$HOME/.volta"
 export PATH="$VOLTA_HOME/bin:$PATH"
+source /Users/alexandra/.safe-chain/scripts/init-posix.sh # Safe-chain bash initialization script

@@ -1,11 +1,12 @@
-davidde/git
+getantidote/use-omz        # handle OMZ dependencies
+ohmyzsh/ohmyzsh path:lib   # load OMZ's library
+ohmyzsh/ohmyzsh path:plugins/git
+
 wintermi/zsh-brew
 jeffreytse/zsh-vi-mode
 mfaerevaag/wd
 
-# mafredri/zsh-async@main
-
-romkatv/powerlevel10k
+sindresorhus/pure
 
 zdharma-continuum/fast-syntax-highlighting
 zsh-users/zsh-autosuggestions
