@@ -109,3 +109,6 @@
 [submodule ".vim/pack/dist/start/typescript-vim"]
 	path = .vim/pack/dist/start/typescript-vim
 	url = git@github.com:leafgarland/typescript-vim.git
+[submodule ".vim/pack/dist/start/close-buffers.nvim"]
+	path = .vim/pack/dist/start/close-buffers.nvim
+	url = git@github.com:kazhala/close-buffers.nvim.git
