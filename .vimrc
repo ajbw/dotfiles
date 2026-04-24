@@ -219,16 +219,12 @@ map!		<Esc>[1;2D	<S-Left>
 map!		<Esc>[1;2C	<S-Right>
 
 nnoremap K           :ALEHover<CR>
-nnoremap <C-n>       :ALENextWrap<CR>
-nnoremap <C-i>       :ALEImport<CR>
-nnoremap <C-q>       :ALECodeAction<CR>
-vnoremap <C-q>       :ALECodeAction<CR>
-nnoremap <C-m>       :ALERename<CR>
-nnoremap <leader>rn  :ALERename<CR>
-nnoremap <leader>qf  :ALECodeAction<CR>
-vnoremap <leader>qf  :ALECodeAction<CR>
-nnoremap <leader>re  :ALEFindReferences<CR>
-nnoremap <leader>im  :ALEImport<CR>
+nnoremap <leader>m   :ALERename<CR>
+nnoremap <leader>q   :ALECodeAction<CR>
+vnoremap <leader>q   :ALECodeAction<CR>
+nnoremap <leader>r   :ALEFindReferences<CR>
+nnoremap <leader>f   :ALEFindReferences<CR>
+nnoremap <leader>i   :ALEImport<CR>
 
 inoremap	<Tab>		<C-R>=InsertTabWrapper()<CR>
 inoremap <Tab> <C-N>
@@ -287,6 +283,30 @@ nmap <silent> <leader>g :TestVisit<CR>
 nmap X dw%x``x
 
 nnoremap <cr> o<esc>
+
+cnoreabbrev ga Gw
+cnoreabbrev gc G commit --verbose
+cnoreabbrev gca G commit --verbose --amend
+cnoreabbrev gcane G commit --amend --no-edit
+cnoreabbrev gce G commit --allow-empty
+cnoreabbrev gpu G push
+cnoreabbrev gpu! G push --force
+
+cnoreabbrev gpl G pull
+cnoreabbrev gfa G fetch --all
+cnoreabbrev gcma G checkout main
+cnoreabbrev gcst G checkout staging
+cnoreabbrev gco G checkout
+cnoreabbrev gcob G checkout -b
+
+cnoreabbrev grbom G rebase origin/main
+cnoreabbrev grboma G rebase origin/main
+cnoreabbrev grbc G rebase --continue
+cnoreabbrev grba G rebase --abort
+
+cnoreabbrev gmt G mergetool
+
+cnoreabbrev gst G
 
 " }}}
 
@@ -368,9 +388,7 @@ if has ("autocmd") " {{{
   au FileType                     javascript                let g:jsx_ext_required = 0
   au FileType                     javascript,typescript     let g:ale_fix_on_save = 1
   au FileType                     javascript,typescript     map <buffer> <c-]> :ALEGoToDefinition<CR>
-  au FileType                     javascript,typescript     map <buffer> <c-[> :ALEGoToDefinition -vsplit<CR>
   au FileType                     javascript,typescript     map <buffer> <c-=> :ALEGoToDefinition -split<CR>
-  au FileType                     javascript,typescript     map <buffer> <c-i> :ALEImport<CR>
   au FileType                     gitcommit                 setl fo+=n flp=^\\s*\\d\\+\\.\\s\\+\\\|^[-*+]\\s\\+\\\|^\\[^\\ze[^\\]]\\+\\]:
   au BufEnter                     *                         call SwitchTitle ()
   au BufRead                      !/notes.md                setl tw=200 sts=2 ts=2 sw=2
@@ -396,12 +414,14 @@ if has ("autocmd") " {{{
   au BufAdd,BufRead,BufEnter,BufNewFile  */montu-web/packages/infra       let g:test#typescript#runner = 'jest'
   au BufAdd,BufRead,BufEnter,BufNewFile  */montu-web/packages/infra       let g:test#javascript#runner = 'jest'
 
-  au BufAdd,BufRead,BufEnter,BufNewFile  */montu-group-services/*.ts     let test#typescript#jest#executable = 'yarn test'
-  au BufAdd,BufRead,BufEnter,BufNewFile  */montu-group-services/*.ts     let test#javascript#jest#executable = 'yarn test'
+  au BufAdd,BufRead,BufEnter,BufNewFile  */montu-group-services/*.ts     let test#typescript#jest#executable = 'pnpm test'
+  au BufAdd,BufRead,BufEnter,BufNewFile  */montu-group-services/*.ts     let test#javascript#jest#executable = 'pnpm test'
   au BufAdd,BufRead,BufEnter,BufNewFile  */montu-group-services/*.ts     let g:test#typescript#runner = 'jest'
   au BufAdd,BufRead,BufEnter,BufNewFile  */montu-group-services/*.ts     let g:test#javascript#runner = 'jest'
-  au BufAdd,BufRead,BufEnter,BufNewFile  */montu-group-services/*.ts     setl makeprg=yarn\ --silent\ tsc\ --pretty\ false\ --project\ tsconfig.json
+  au BufAdd,BufRead,BufEnter,BufNewFile  */montu-group-services/*.ts     setl makeprg=pnpm\ --silent\ tsc\ --pretty\ false\ --project\ tsconfig.json
   au BufAdd,BufRead,BufEnter,BufNewFile  */montu-group-services/*.ts     setl errorformat=%+A\ %#%f\ %#(%l\\\,%c):\ %m,%C%m
+  au BufAdd,BufRead,BufEnter,BufNewFile  */pms-service/*.ts     setl makeprg=yarn\ --silent\ tsc\ --pretty\ false\ --project\ tsconfig.json
+  au BufAdd,BufRead,BufEnter,BufNewFile  */pms-service/*.ts     setl errorformat=%+A\ %#%f\ %#(%l\\\,%c):\ %m,%C%m
   " src/util/index.ts(3,2): error TS1128: Declaration or statement expected.
 
   if !has('nvim')
