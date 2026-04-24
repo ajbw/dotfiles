@@ -2,7 +2,9 @@ set runtimepath^=~/.vim runtimepath+=~/.vim/after
 let &packpath = &runtimepath
 source ~/.vimrc
 
-nmap T :split term://zsh<CR>
+set undodir=~/.config/nvim/undo
+
+nmap T :25split term://zsh\ -l<CR>
 
 au TermOpen * setl winfixheight nobuflisted
 au TermOpen * startinsert
