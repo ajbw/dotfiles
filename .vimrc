@@ -48,6 +48,7 @@ set showmode
 set sidescroll=10
 set smarttab
 set softtabstop=2
+set spelllang=en_us,en_au
 set tabstop=2
 set textwidth=0
 set title
@@ -334,7 +335,7 @@ if has ("autocmd") " {{{
 "   au FileType                     html,xhtml                inoremap & &amp;
   au FileType                     make                      setl noet
 "  au FileType                     mail                      setl ep=par-wrapper\ T2bgqw65bEe tw=65 fo-=l
-  au FileType                     mail                      setl sp& fo+=tcq tw=80 nolist lbr spell spelllang=en_au dy=lastline
+  au FileType                     mail                      setl sp& fo+=tcq tw=80 nolist lbr spell dy=lastline
   au FileType                     mail                      map k gk
   au FileType                     mail                      map j gj
   au FileType                     mail                      map $ g$
@@ -345,7 +346,7 @@ if has ("autocmd") " {{{
   au FileType                     perl                      let perl_include_fold = 1
   au FileType                     perl                      set fdl=1
   au FileType                     procmail                  set fmr={,}
-  au FileType                     tex,plaintex,bib          setl sp& fo+=tcq tw=80 nolist lbr spell spelllang=en_us,en_au dy=lastline sw=2 isk+=:
+  au FileType                     tex,plaintex,bib          setl sp& fo+=tcq tw=80 nolist lbr spell dy=lastline sw=2 isk+=:
   au FileType                     tex,plaintex,bib          setl sts=2 sw=2 ts=2
   au FileType                     tex,plaintex,bib          imap ä \"a
   au FileType                     tex,plaintex,bib          imap Ä \"A
@@ -379,7 +380,7 @@ if has ("autocmd") " {{{
   au FileType                     ruby                      nmap d_ :g/^\(require 'pry'\\| *binding\.pry\)$/d<CR>
 
   au BufRead,BufNewFile           *.pp                      :set ft=puppet
-  au BufRead,BufNewFile           *.md                      :set ft=markdown tw=120 spell
+  au FileType                     *.md                      :setl ft=markdown tw=120 spell
   au BufRead,BufNewFile           *.vcl                     :set ft=vcl
   au BufRead,BufNewFile           *.eyaml                   :set ft=yaml nowrap
   au FileType                     json                      setl foldmethod=syntax sts=2 sw=2 ts=2
