@@ -20,7 +20,8 @@
 [difftool]
   prompt = false
 [push]
-  default = matching
+  default = current
+  autoSetupRemote = true
 [init]
   templatedir = ~/.git_template
 [mergetool]
