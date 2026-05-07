@@ -19,6 +19,9 @@ setopt hist_ignore_all_dups
 setopt hist_ignore_space
 setopt -o sharehistory
 
+# zsh-nvm plugin settings
+export NVM_COMPLETION=true NVM_AUTO_USE=true
+
 antidote load
 
 # User configuration
@@ -27,6 +30,10 @@ alias ls="ls -G --color=always"
 
 alias rr="rbenv rehash"
 
+alias gd="git diff"
+alias ga="git add"
+alias gc="git commit --verbose"
+alias gco="git checkout"
 alias gpl="git pull"
 alias grbom="git rebase origin/main"
 alias grboma="git rebase origin/main"
@@ -73,43 +80,22 @@ alias gsps='git --no-pager show --pretty=short --show-signature'
 
 alias n=nvim
 
-export PATH="/usr/bin:/bin:/usr/sbin:/sbin:/usr/local/bin:/opt/X11/bin:$HOME/bin"
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"  # This loads nvm
+[ -s "$NVM_DIR/bash_completion" ] && . "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+
+export PATH="$HOME/bin:/opt/homebrew/opt/mysql-client/bin:/opt/homebrew/opt/mysql-client@8.4/bin:$PATH"
+export PATH="$HOME/.rbenv/shims:$PATH"
+export PATH="${PATH}:${HOME}/.krew/bin"
 
 export PINENTRY_USER_DATA=$TTY
 
 GPG_TTY=$(tty)
 export GPG_TTY
 
-export PATH="$HOME/.rbenv/shims:$PATH"
 if which rbenv > /dev/null; then eval "$(rbenv init -)"; fi
 
-export NVM_DIR="$HOME/.nvm"
-[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
-[ -s "/opt/homebrew/opt/nvm/nvm.sh" ] && \. "/opt/homebrew/opt/nvm/nvm.sh"  # This loads nvm
-
 autoload -U add-zsh-hook
-
-load-nvmrc() {
-  local nvmrc_path
-  nvmrc_path="$(nvm_find_nvmrc)"
-
-  if [ -n "$nvmrc_path" ]; then
-    local nvmrc_node_version
-    nvmrc_node_version=$(nvm version "$(cat "${nvmrc_path}")")
-
-    if [ "$nvmrc_node_version" = "N/A" ]; then
-      nvm install
-    elif [ "$nvmrc_node_version" != "$(nvm version)" ]; then
-      nvm use
-    fi
-  elif [ -n "$(PWD=$OLDPWD nvm_find_nvmrc)" ] && [ "$(nvm version)" != "$(nvm version default)" ]; then
-    nvm use default
-  fi
-}
-
-add-zsh-hook chpwd load-nvmrc
-load-nvmrc
-cd .
 
 export RIPGREP_CONFIG_PATH="$HOME/.ripgreprc"
 
@@ -119,29 +105,22 @@ if [ -f ~/.zshrc-local ]; then
   source ~/.zshrc-local
 fi
 
-eval "$(/opt/homebrew/bin/brew shellenv)"
+#eval "$(/opt/homebrew/bin/brew shellenv)"
 eval "$(zoxide init zsh)"
 eval "$(/usr/libexec/path_helper)"
 
-export PATH="${PATH}:${HOME}/.krew/bin"
-
-export EDITOR=/opt/homebrew/bin/vim
-
-export PATH="/opt/homebrew/bin:$PATH"
+export EDITOR=/opt/homebrew/bin/nvim
 
 ZVM_LINE_INIT_MODE=$ZVM_MODE_INSERT
 
 function zvm_after_init() {
   eval "$(fzf --zsh)"
 }
+
 [ -f ~/.fzf.colors ] && source ~/.fzf.colors
 export FZF_DEFAULT_COMMAND='rg --files --hidden'
 
-# export VOLTA_HOME="$HOME/.volta"
-# export PATH="$VOLTA_HOME/bin:$PATH"
 export NODE_OPTIONS='--max_old_space_size=12288'
-export PATH="/opt/homebrew/opt/mysql-client/bin:$PATH"
-export PATH="/opt/homebrew/opt/mysql-client@8.4/bin:$PATH"
 
 export RIPGREP_CONFIG_PATH=~/.rgrc
 export NX_TUI=false

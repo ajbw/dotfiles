@@ -1,10 +1,8 @@
-getantidote/use-omz        # handle OMZ dependencies
-ohmyzsh/ohmyzsh path:lib   # load OMZ's library
-ohmyzsh/ohmyzsh path:plugins/git
-
 wintermi/zsh-brew
 jeffreytse/zsh-vi-mode
 mfaerevaag/wd
+
+lukechilds/zsh-nvm
 
 sindresorhus/pure
 
