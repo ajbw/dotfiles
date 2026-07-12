@@ -20,7 +20,7 @@ setopt hist_ignore_space
 setopt -o sharehistory
 
 # zsh-nvm plugin settings
-export NVM_COMPLETION=true NVM_AUTO_USE=true
+export NVM_COMPLETION=true NVM_AUTO_USE=true NVM_LAZY_LOAD=true
 
 antidote load
 
@@ -99,8 +99,6 @@ autoload -U add-zsh-hook
 
 export RIPGREP_CONFIG_PATH="$HOME/.ripgreprc"
 
-export MANPAGER="/bin/sh -c \"col -b | vim -c 'runtime ftplugin/man.vim | set ft=man ro nomod nolist iskeyword+=:' -\""
-
 if [ -f ~/.zshrc-local ]; then
   source ~/.zshrc-local
 fi
@@ -109,7 +107,14 @@ fi
 eval "$(zoxide init zsh)"
 eval "$(/usr/libexec/path_helper)"
 
-export EDITOR=/opt/homebrew/bin/nvim
+export EDITOR=nvr
+if [ -z "${NVIM}" ]; then
+  alias nvim="nvr --servername ${PWD}/.nvim.sock.$$"
+  export MANPAGER="nvim '+Man!'"
+else
+  alias nvim="nvr -s --servername ${NVIM}"
+  export MANPAGER="nvr -s --remote --servername ${NVIM} -c Man! -O -"
+fi
 
 ZVM_LINE_INIT_MODE=$ZVM_MODE_INSERT
 
@@ -124,3 +129,13 @@ export NODE_OPTIONS='--max_old_space_size=12288'
 
 export RIPGREP_CONFIG_PATH=~/.rgrc
 export NX_TUI=false
+
+function setcdpath() {
+  _git_top_level=$(git rev-parse --show-toplevel || echo -n '')
+  if [ -n "${_git_top_level}" ]; then
+    export CDPATH=".:${_git_top_level}"
+  else
+    export CDPATH="."
+  fi
+}
+add-zsh-hook chpwd setcdpath

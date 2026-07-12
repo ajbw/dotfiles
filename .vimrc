@@ -14,7 +14,7 @@ set clipboard=unnamed
 set commentstring=\ /*\ %s\ */
 set complete=.,w,b,u,t
 set cursorline
-set diffopt+=indent-heuristic,algorithm:patience
+"set diffopt+=indent-heuristic,algorithm:patience
 set expandtab
 set fileformat=unix
 set fillchars=vert:\|,fold:\ 

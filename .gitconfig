@@ -4,7 +4,6 @@
 [color]
   ui = true
 [core]
-  editor = vim
   excludesfile = ~/.gitignore
 [alias]
   lg = log --color --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit
@@ -48,3 +47,4 @@
   pretty = format:%C(yellow)commit %C(auto)%H %d%nParent(s): %p%nAuthor:    %aN <%ae>%nDate:      %aD (%ar)%n%n%B
 [commit]
 	template = /Users/alexandra/.gitmessage
+  verbose = true

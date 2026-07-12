@@ -52,7 +52,6 @@ vbox/
 .cdk/
 .chef/
 .cisco/
-.config/
 .cpan/
 .cups/
 .docker/
@@ -137,3 +136,15 @@ vbox/
 .zshrc-local
 .zsh_plugins.zsh
 src/modules/finance-invoice/services/tools/invoice-comparison/results/
+/.aikido
+/.netskope-ca-certs.pem
+/.pkg-cache/v3.5
+/1Password
+/.config/com.corsair/CUE4/com.corsair
+/.config/github-copilot
+/.config/nxcloud
+/.config/op
+/.config/pip
+/.config/sanity
+/.config/tfenv/versions/1.15.6
+/.config/yarn
