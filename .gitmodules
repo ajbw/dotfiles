@@ -112,3 +112,6 @@
 [submodule ".vim/pack/dist/start/close-buffers.nvim"]
 	path = .vim/pack/dist/start/close-buffers.nvim
 	url = git@github.com:kazhala/close-buffers.nvim.git
+[submodule ".config/nvim"]
+	path = .config/nvim
+	url = git@github.com:ajbw/animated-parakeet.git
