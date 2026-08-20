@@ -1,6 +1,7 @@
 {
     "name": "gui dotfiles",
     "id": "gui",
-    "version": "1.0.5",
-    "description": "Installs gui dotfiles"
+    "version": "1.0.6",
+    "description": "Installs gui dotfiles",
+    "postStartCommand": "stow.sh"
 }

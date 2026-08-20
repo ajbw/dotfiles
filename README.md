@@ -3,13 +3,13 @@
 ## loading base dotfiles
 
 ```
-./base/install.sh
+./base/stow.sh
 ```
 
 ## loading gui dotfiles
 
 ```
-./gui/install.sh
+./gui/stow.sh
 ```
 
 ## leaving a machine
