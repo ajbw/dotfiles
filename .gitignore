@@ -148,3 +148,4 @@ src/modules/finance-invoice/services/tools/invoice-comparison/results/
 /.config/sanity
 /.config/tfenv/versions/1.15.6
 /.config/yarn
+lazy-lock.json
