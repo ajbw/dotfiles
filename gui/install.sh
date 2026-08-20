@@ -6,8 +6,8 @@ cd "$(basename $(dirname $0))"
 
 if [ "${DEVCONTAINER:-false}" = "true" ]; then
   # obliterate everything that conflicts with the stow
-  for file in $(find . -type f); do
-    target_file="~/${file}"
+  for file in $(find . -type f | cut -d/ -f2-); do
+    target_file="${HOME}/${file}"
     [ -f "${target_file}" ] && echo "removing ${target_file}" || echo "${target_file} does not exist"
     rm -f "${target_file}"
   done
