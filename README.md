@@ -27,7 +27,6 @@ xargs brew install < brew-leaves.txt
 ## updating devcontainers feature
 
 ```
-npx @devcontainers/cli features package --force-clean-output-folder .
-gh release create
-gh release upload
+gh auth token | docker login ghcr.io -u ajbw --password-stdin
+npx @devcontainers/cli features publish --namespace ajbw/dotfiles .
 ```
