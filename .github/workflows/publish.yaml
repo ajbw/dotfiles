@@ -13,9 +13,10 @@ jobs:
       packages: write
     steps:
       - uses: actions/checkout@v7
-      - uses: docker/login-action@v4
-        with:
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
       - shell: /bin/bash
-        run: npx @devcontainers/cli features publish --namespace "${GITHUB_REPOSITORY}" .
+        run: |
+          docker login ghcr.io -u "${GITHUB_ACTOR}" --password "${GITHUB_TOKEN}"
+          npx @devcontainers/cli features publish --namespace "${GITHUB_REPOSITORY}" .
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
