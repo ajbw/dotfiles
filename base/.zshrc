@@ -67,7 +67,7 @@ alias 'gc!'='git commit --amend --verbose'
 alias 'gcane'='git commit --amend --verbose --no-edit'
 alias gwip='git add -A; git rm $(git ls-files --deleted) 2> /dev/null; git commit --no-verify --no-gpg-sign -m "--wip-- [skip ci]"'
 alias gunwip='git log -n 1 | grep -q -c "\-\-wip\-\-" && git reset HEAD~1'
-alias gcd=cd $(git rev-parse --show-toplevel)
+alias gcd='cd $(git rev-parse --show-toplevel)'
 alias gfa='git fetch --all'
 alias gblr='git branch --sort=-committerdate | head -10'
 
@@ -141,7 +141,7 @@ export RIPGREP_CONFIG_PATH=~/.rgrc
 export NX_TUI=false
 
 function chpwd_hook() {
-  _git_top_level=$(git rev-parse --show-toplevel || echo -n '')
+  _git_top_level=$(git rev-parse --show-toplevel 2>/dev/null || echo -n '')
   # set CDPATH in git repos
   if [ -n "${_git_top_level}" ]; then
     export CDPATH=".:${_git_top_level}"
