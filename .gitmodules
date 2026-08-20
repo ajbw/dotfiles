@@ -1,3 +1,0 @@
-[submodule ".config/nvim"]
-	path = base/.config/nvim
-	url = git@github.com:ajbw/animated-parakeet.git
