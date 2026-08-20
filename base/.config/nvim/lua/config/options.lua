@@ -4,3 +4,5 @@
 
 vim.g.autoformat = false
 vim.opt.title = true
+
+vim.lsp.enable('oxfmt')
