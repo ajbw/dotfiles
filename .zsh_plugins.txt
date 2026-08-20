@@ -2,9 +2,7 @@ wintermi/zsh-brew
 jeffreytse/zsh-vi-mode
 mfaerevaag/wd
 
-lukechilds/zsh-nvm
-
-sindresorhus/pure
+# lukechilds/zsh-nvm
 
 zdharma-continuum/fast-syntax-highlighting
 zsh-users/zsh-autosuggestions
