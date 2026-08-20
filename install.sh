@@ -4,7 +4,7 @@ set -euo pipefail
 
 stow --target ~ base -v
 
-if [ -n "$1" ]; then
+if [ "${1:-unset}" != "unset" ]; then
   stow --target ~ "$1" -v
 fi
 
