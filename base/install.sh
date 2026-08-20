@@ -5,7 +5,9 @@ set -euo pipefail
 if [ "${DEVCONTAINER:-false}" = "true" ]; then
   # obliterate everything that conflicts with the stow
   for file in $(ls --color=never "$(basename $(dirname $0))"); do
-    rm -f "~/${file}"
+    target_file="~/${file}"
+    [ -f "${target_file}" ] && echo "removing ${target_file}" || echo "${target_file} does not exist"
+    rm -f "${target_file}"
   done
 fi
 
