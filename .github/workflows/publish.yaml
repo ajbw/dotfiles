@@ -15,7 +15,7 @@ jobs:
       - uses: actions/checkout@v7
       - shell: bash
         run: |
-          docker login ghcr.io -u "${GITHUB_ACTOR}" --password "${GITHUB_TOKEN}"
+          echo "${GITHUB_TOKEN}" | docker login ghcr.io -u "${GITHUB_ACTOR}" --password-stdin
           npx @devcontainers/cli features publish --namespace "${GITHUB_REPOSITORY}" .
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
