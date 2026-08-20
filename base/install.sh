@@ -4,7 +4,7 @@ set -euo pipefail
 
 if [ "${DEVCONTAINER:-false}" = "true" ]; then
   # obliterate everything that conflicts with the stow
-  for file in $(git ls-files); do
+  for file in $(ls --color=never "$(basename $(dirname $0))"); do
     rm "~/${file}"
   done
 fi
