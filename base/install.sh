@@ -2,9 +2,11 @@
 
 set -eou pipefail
 
-pwd
-cd "$(basename $(dirname $0))"
-pwd
+echo "WORKING:"
+working_dir="$(basename $(dirname $0))"
+cd "${working_dir}"
+
+ls -al
 
 if [ "${DEVCONTAINER:-false}" = "true" ]; then
   username="${_REMOTE_USER}"
@@ -21,7 +23,7 @@ else
   home_dir="${HOME}"
 fi
 
-command="stow --verbose --ignore $(basename $0) --ignore devcontainer-feature.json --target ${home_dir} ."
+command="stow --verbose --ignore $(basename $0) --ignore devcontainer-feature.json --target ${home_dir} ${working_dir}"
 
 echo BEFORE:
 ls -al ${home_dir}
