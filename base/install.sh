@@ -25,14 +25,14 @@ else
   home_dir="${HOME}"
 fi
 
-command="stow --verbose --ignore $(basename $0) --ignore 'devcontainer-feature.*' --target ${home_dir} ${working_dir}"
+command="stow --verbose --ignore $(basename $0) --ignore 'devcontainer-feature.*' --target ${home_dir} ."
 echo $command
 
 echo BEFORE:
 ls -al ${home_dir}
 
 if [ "${DEVCONTAINER:-false}" = "true" ]; then
-  su - -c "${command}" "${username}"
+  su - -c "cd ${working_dir} && ${command}" "${username}"
 else
   command $command
 fi
