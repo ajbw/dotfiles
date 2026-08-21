@@ -24,6 +24,7 @@ else
 fi
 
 command="stow --verbose --ignore $(basename $0) --ignore devcontainer-feature.json --target ${home_dir} ${working_dir}"
+echo $command
 
 echo BEFORE:
 ls -al ${home_dir}
