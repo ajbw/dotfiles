@@ -35,3 +35,4 @@ fi
 echo AFTER:
 ls -al ${home_dir}
 
+exit 1
