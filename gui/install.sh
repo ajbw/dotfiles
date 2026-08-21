@@ -21,7 +21,7 @@ fi
 
 command="stow --verbose --ignore $(basename $0) "stow.sh" --ignore devcontainer-feature.json --target ${home_dir} ."
 
-if [ "${USER}" != "${username}" ]; then
+if [ "${DEVCONTAINER:-false}" = "true" ]; then
   su - "${username}" $command
 else
   command $command
