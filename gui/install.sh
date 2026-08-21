@@ -19,7 +19,7 @@ else
   home_dir="${HOME}"
 fi
 
-command="stow --verbose --ignore $(basename $0) "stow.sh" --ignore devcontainer-feature.json --target ${home_dir} ."
+command="stow --verbose --ignore $(basename $0) install.sh --ignore devcontainer-feature.json --target ${home_dir} ."
 
 if [ "${DEVCONTAINER:-false}" = "true" ]; then
   su - "${username}" -- $command
