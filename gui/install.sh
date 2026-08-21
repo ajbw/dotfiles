@@ -3,6 +3,7 @@
 set -eou pipefail
 
 cd "$(basename $(dirname $0))"
+working_dir="$(pwd -P)"
 
 if [ "${DEVCONTAINER:-false}" = "true" ]; then
   username="${_REMOTE_USER}"
@@ -19,17 +20,10 @@ else
   home_dir="${HOME}"
 fi
 
-command="stow --verbose --ignore $(basename $0) --ignore devcontainer-feature.json --target ${home_dir} ."
-
-echo BEFORE:
-ls -al ${home_dir}
+command="stow --verbose --ignore $(basename $0) --ignore 'devcontainer-feature.*' --target ${home_dir} ."
 
 if [ "${DEVCONTAINER:-false}" = "true" ]; then
-  su - -c "${command}" "${username}"
+  su - -c "cd ${working_dir} && ${command}" "${username}"
 else
   command $command
 fi
-
-echo AFTER:
-ls -al ${home_dir}
-

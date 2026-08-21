@@ -2,13 +2,8 @@
 
 set -eou pipefail
 
-pwd
 cd "$(basename $(dirname $0))"
 working_dir="$(pwd -P)"
-echo ${working_dir}
-
-echo "WORKING:"
-ls -al
 
 if [ "${DEVCONTAINER:-false}" = "true" ]; then
   username="${_REMOTE_USER}"
@@ -26,18 +21,9 @@ else
 fi
 
 command="stow --verbose --ignore $(basename $0) --ignore 'devcontainer-feature.*' --target ${home_dir} ."
-echo $command
-
-echo BEFORE:
-ls -al ${home_dir}
 
 if [ "${DEVCONTAINER:-false}" = "true" ]; then
   su - -c "cd ${working_dir} && ${command}" "${username}"
 else
   command $command
 fi
-
-echo AFTER:
-ls -al ${home_dir}
-
-exit 1
