@@ -2,10 +2,12 @@
 
 set -eou pipefail
 
-echo "WORKING:"
-working_dir="$(basename $(dirname $0))"
-cd "${working_dir}"
+pwd
+cd "$(basename $(dirname $0))"
+working_dir="$(pwd -P)"
+echo ${working_dir}
 
+echo "WORKING:"
 ls -al
 
 if [ "${DEVCONTAINER:-false}" = "true" ]; then
