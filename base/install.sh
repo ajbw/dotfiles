@@ -25,7 +25,7 @@ else
   home_dir="${HOME}"
 fi
 
-command="stow --verbose --ignore $(basename $0) --ignore devcontainer-feature.json --target ${home_dir} ${working_dir}"
+command="stow --verbose --ignore $(basename $0) --ignore 'devcontainer-feature.*' --target ${home_dir} ${working_dir}"
 echo $command
 
 echo BEFORE:
