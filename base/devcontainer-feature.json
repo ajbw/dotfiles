@@ -1,6 +1,6 @@
 {
     "name": "base dotfiles",
     "id": "base",
-    "version": "1.0.16",
+    "version": "1.0.17",
     "description": "Installs base dotfiles"
 }
