@@ -1,4 +1,9 @@
-test -f /opt/homebrew/opt/antidote/share/antidote/antidote.zsh && source /opt/homebrew/opt/antidote/share/antidote/antidote.zsh
+ANTIDOTE="${ZDOTDIR:-$HOME}/.antidote"
+if [ ! -f "${ANTIDOTE}/antidote.zsh" ]; then
+  git clone --depth=1 https://github.com/mattmc3/antidote.git ${ANTIDOTE}
+fi
+source "${ANTIDOTE}/antidote.zsh"
+antidote load
 
 # Uncomment the following line to use case-sensitive completion.
 CASE_SENSITIVE="true"
@@ -19,9 +24,9 @@ setopt hist_ignore_all_dups
 setopt hist_ignore_space
 setopt -o sharehistory
 
-antidote load
-
-fpath+=("$(brew --prefix)/share/zsh/site-functions")
+if type brew &>/dev/null; then
+  fpath+=("$(brew --prefix)/share/zsh/site-functions")
+fi
 
 # Prompt configuration
 
