@@ -16,7 +16,7 @@ if [ "${DEVCONTAINER:-false}" = "true" ]; then
     rm -f "${target_file}"
   done
 
-  cp -r . "${stow_from}"
+  su - -c "cp -r $(pwd) ${stow_from}" "${username}"
 else
   username="${USER}"
   home_dir="${HOME}"
