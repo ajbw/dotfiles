@@ -1,32 +1,36 @@
-ANTIDOTE="${ZDOTDIR:-$HOME}/.antidote"
+ZDOTDIR="${ZDOTDIR:-$HOME}"
+[ -d "${ZDOTDIR}" ] || mkdir -p "${ZDOTDIR}"
+
+ANTIDOTE="${ZDOTDIR}/.antidote"
 if [ ! -f "${ANTIDOTE}/antidote.zsh" ]; then
   git clone --depth=1 https://github.com/mattmc3/antidote.git ${ANTIDOTE}
 fi
 source "${ANTIDOTE}/antidote.zsh"
 antidote load
 
-# Uncomment the following line to use case-sensitive completion.
-CASE_SENSITIVE="true"
-
-# Uncomment the following line to display red dots whilst waiting for completion.
-COMPLETION_WAITING_DOTS="true"
-
-ZSH_DISABLE_COMPFIX="true"
-
-# Uncomment the following line if you want to change the command execution time
-# stamp shown in the history command output.
-# The optional three formats: "mm/dd/yyyy"|"dd.mm.yyyy"|"yyyy-mm-dd"
-HIST_STAMPS="yyyy-mm-dd"
-HISTSIZE=999999999
-SAVEHIST=999999999
-HISTFILESIZE=100000000
-setopt hist_ignore_all_dups
-setopt hist_ignore_space
-setopt -o sharehistory
+PURE="${ZDOTDIR}/.pure"
+if [ ! -d "${PURE}" ]; then
+  git clone --depth=1 https://github.com/sindresorhus/pure.git ${PURE}
+fi
+fpath+=("${PURE}")
 
 if type brew &>/dev/null; then
   fpath+=("$(brew --prefix)/share/zsh/site-functions")
 fi
+
+# ZSH core config
+
+CASE_SENSITIVE="true" # use case-sensitive completion.
+COMPLETION_WAITING_DOTS="true" # red dots while waiting
+ZSH_DISABLE_COMPFIX="true"
+ZVM_LINE_INIT_MODE=$ZVM_MODE_INSERT # vi mode
+
+HIST_STAMPS="yyyy-mm-dd" # timestamps in history command output
+HISTSIZE=999999999 # all the history
+SAVEHIST=999999999 # all the history
+HISTFILESIZE=100000000 # all the history
+setopt hist_ignore_all_dups # dedupe history
+setopt -o sharehistory # share history with all running instances
 
 # Prompt configuration
 
@@ -42,11 +46,7 @@ prompt_pure_precustom() {
 
 prompt pure
 
-# User configuration
-
-alias ls="ls -G --color=always"
-
-alias rr="rbenv rehash"
+# Aliases
 
 alias gd="git diff"
 alias ga="git add"
@@ -75,6 +75,9 @@ alias gunwip='git log -n 1 | grep -q -c "\-\-wip\-\-" && git reset HEAD~1'
 alias gcd='cd $(git rev-parse --show-toplevel)'
 alias gfa='git fetch --all'
 alias gblr='git branch --sort=-committerdate | head -10'
+alias gcl='git for-each-ref --format "%(refname:short) %(upstream:track) %(HEAD)" | fgrep -v "*" | fgrep "[gone]" | cut -f1 -d" " | xargs git branch -D; git remote prune origin'
+alias gpu='git push -u origin $(git branch --show-current)'
+alias gsps='git --no-pager show --pretty=short --show-signature'
 
 alias pru='gh pr view --json url | jq -r .url | pbcopy'
 alias prd='gh pr create -e -d --fill-verbose'
@@ -92,58 +95,49 @@ function id2ip () {
     | jq '.Reservations[].Instances[].NetworkInterfaces[].PrivateIpAddress'
 }
 
-alias gcl='git for-each-ref --format "%(refname:short) %(upstream:track) %(HEAD)" | fgrep -v "*" | fgrep "[gone]" | cut -f1 -d" " | xargs git branch -D; git remote prune origin'
-alias gpu='git push -u origin $(git branch --show-current)'
-alias gsps='git --no-pager show --pretty=short --show-signature'
+alias ls="ls -G --color=always"
 
-alias n=nvim
+# Env vars
 
+export FZF_DEFAULT_COMMAND='rg --files --hidden'
+GPG_TTY=$(tty); export GPG_TTY
+export NX_TUI=false
+export NODE_OPTIONS='--max_old_space_size=12288'
 export PATH="$HOME/bin:/opt/homebrew/opt/mysql-client/bin:/opt/homebrew/opt/mysql-client@8.4/bin:$PATH"
 export PATH="$HOME/.rbenv/shims:$PATH"
 export PATH="${PATH}:${HOME}/.krew/bin"
-
 export PINENTRY_USER_DATA=$TTY
+export RIPGREP_CONFIG_PATH="${HOME}/.rgrc"
 
-GPG_TTY=$(tty)
-export GPG_TTY
+# Editor config: prefer nvr over nvim over vi
 
-if which rbenv > /dev/null; then eval "$(rbenv init -)"; fi
+if type nvr &>/dev/null; then
+  export EDITOR=nvr
+  if [ -z "${NVIM}" ]; then
+    alias nvim="nvr -s --servername ${PWD}/.nvim.sock.$$"
+    export MANPAGER="nvim '+Man!'"
+  else
+    alias nvim="nvr --servername ${NVIM}"
+    export MANPAGER="nvr --remote --servername ${NVIM} -c Man! -O -"
+  fi
+elif type nvim &>/dev/null; then
+  export EDITOR=nvim
+  export MANPAGER="nvim '+Man!'"
+else
+  export EDITOR=vi
+fi
+
+# Hooks
 
 autoload -U add-zsh-hook
 
-export RIPGREP_CONFIG_PATH="$HOME/.ripgreprc"
-
-if [ -f ~/.zshrc-local ]; then
-  source ~/.zshrc-local
-fi
-
-#eval "$(/opt/homebrew/bin/brew shellenv)"
-
-export EDITOR=nvr
-if [ -z "${NVIM}" ]; then
-  alias nvim="nvr -s --servername ${PWD}/.nvim.sock.$$"
-  export MANPAGER="nvim '+Man!'"
-else
-  alias nvim="nvr --servername ${NVIM}"
-  export MANPAGER="nvr --remote --servername ${NVIM} -c Man! -O -"
-fi
-
-ZVM_LINE_INIT_MODE=$ZVM_MODE_INSERT
-
 function zvm_after_init() {
-  eval "$(zoxide init zsh)"
-  eval "$(/usr/libexec/path_helper)"
-  eval "$(fzf --zsh)"
-  eval "$(fnm env --use-on-cd --shell zsh)"
+  type zoxide >/dev/null && eval "$(zoxide init zsh)"
+  [ -x /usr/libexec/path_helper ] && eval "$(/usr/libexec/path_helper)"
+  type fzf >/dev/null && eval "$(fzf --zsh)"
+  type fnm >/dev/null && eval "$(fnm env --use-on-cd --shell zsh)"
+  [ -f ~/.fzf.colors ] && source ~/.fzf.colors
 }
-
-[ -f ~/.fzf.colors ] && source ~/.fzf.colors
-export FZF_DEFAULT_COMMAND='rg --files --hidden'
-
-export NODE_OPTIONS='--max_old_space_size=12288'
-
-export RIPGREP_CONFIG_PATH=~/.rgrc
-export NX_TUI=false
 
 function chpwd_hook() {
   _git_top_level=$(git rev-parse --show-toplevel 2>/dev/null || echo -n '')
@@ -156,6 +150,8 @@ function chpwd_hook() {
 }
 add-zsh-hook chpwd chpwd_hook
 
-if [ -x './bin/activate' ]; then
-  source ./bin/activate
+# Local config
+
+if [ -f ~/.zshrc-local ]; then
+  source ~/.zshrc-local
 fi
