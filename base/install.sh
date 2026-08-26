@@ -38,3 +38,5 @@ else
 fi
 echo home_dir
 ls -alR ${home_dir}
+
+exit 1
