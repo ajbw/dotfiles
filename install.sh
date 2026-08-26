@@ -15,7 +15,6 @@ if [ "${DEVCONTAINER:-false}" = "true" ]; then
   cp stow.sh /usr/local/bin/stow-dotfiles
   chmod +rx /usr/local/bin/stow-dotfiles
 else
-  export home_dir="${HOME}"
   export stow_from="$(pwd -P)"
 
   ./stow.sh
