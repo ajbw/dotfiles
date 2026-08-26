@@ -13,7 +13,7 @@ if [ "${DEVCONTAINER:-false}" = "true" ]; then
   fi
 
   # obliterate everything that conflicts with the stow
-  for file in $(find . -type f | cut -d/ -f2-); do
+  for file in $(find src -type f | cut -d/ -f2-); do
     target_file="${home_dir}/${file}"
     [ -f "${target_file}" ] && echo "removing ${target_file}" || echo "${target_file} does not exist"
     rm -f "${target_file}"
