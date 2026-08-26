@@ -23,10 +23,11 @@ else
   stow_from="$(pwd -P)"
 fi
 
-command="stow --verbose --ignore $(basename $0) --ignore 'devcontainer-feature.*' --target ${home_dir} ${stow_from}"
+command="stow --verbose --ignore $(basename $0) --ignore 'devcontainer-feature.*' --target ${home_dir} ."
 
 if [ "${DEVCONTAINER:-false}" = "true" ]; then
-  su - -c "${command}" "${username}"
+  su - -c "cd ${stow_from} && ${command}" "${username}"
 else
+  cd $stow_from
   command $command
 fi
