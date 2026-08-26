@@ -7,7 +7,7 @@ if [ "${DEVCONTAINER:-false}" = "false" ]; then
   exit 1
 fi
 
-PROJECT="${1}:-"
+PROJECT="${1:-}"
 if [ -z "${PROJECT}" ]; then
   echo "provide the project name to stow as an argument on the commandline"
   exit 1
