@@ -21,6 +21,7 @@ if [ ! -d "${stow_from}" ]; then
   echo "looks like dotfiles weren't copied in to ${stow_from}"
   exit 1
 elif [ ! -d "${stow_from}/${PROJECT}" ]; then
+  ls -alR "${stow_from}"
   echo "${PROJECT} doesn't exist in ${stow_from}"
   exit 1
 fi
