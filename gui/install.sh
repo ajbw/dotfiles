@@ -16,7 +16,13 @@ if [ "${DEVCONTAINER:-false}" = "true" ]; then
     rm -f "${target_file}"
   done
 
+  echo pwd:
+  ls -alR
+
   su - -c "cp -r $(pwd) ${stow_from}" "${username}"
+
+  echo $stow_from
+  ls -alR $stow_from
 else
   username="${USER}"
   home_dir="${HOME}"
@@ -30,3 +36,5 @@ if [ "${DEVCONTAINER:-false}" = "true" ]; then
 else
   command $command
 fi
+echo home_dir
+ls -alR ${home_dir}
