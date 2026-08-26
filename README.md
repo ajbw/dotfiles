@@ -1,15 +1,9 @@
 # dotfiles
 
-## loading base dotfiles
+## loading dotfiles
 
 ```
-./base/stow.sh
-```
-
-## loading gui dotfiles
-
-```
-./gui/stow.sh
+./install.sh
 ```
 
 ## leaving a machine

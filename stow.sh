@@ -2,28 +2,24 @@
 
 set -eou pipefail
 
-if [ "${DEVCONTAINER:-false}" = "false" ]; then
-  echo "this is only safe to run in ephemeral dev containers"
-  exit 1
+if [ "${DEVCONTAINER:-false}" = "true" ]; then
+  username="${_REMOTE_USER:-vscode}"
+  home_dir="${_REMOTE_USER_HOME:-/home/vscode}"
+  stow_from="${home_dir}/.dotfiles"
+
+  if [ ! -d "${stow_from}" ]; then
+    echo "looks like dotfiles weren't copied in to ${stow_from}"
+    exit 1
+  fi
+
+  # obliterate everything that conflicts with the stow
+  for file in $(find . -type f | cut -d/ -f2-); do
+    target_file="${home_dir}/${file}"
+    [ -f "${target_file}" ] && echo "removing ${target_file}" || echo "${target_file} does not exist"
+    rm -f "${target_file}"
+  done
 fi
-
-username="${_REMOTE_USER:-vscode}"
-home_dir="${_REMOTE_USER_HOME:-/home/vscode}"
-stow_from="${home_dir}/.dotfiles"
-
-if [ ! -d "${stow_from}" ]; then
-  echo "looks like dotfiles weren't copied in to ${stow_from}"
-  exit 1
-fi
-
-# obliterate everything that conflicts with the stow
-for file in $(find . -type f | cut -d/ -f2-); do
-  target_file="${home_dir}/${file}"
-  [ -f "${target_file}" ] && echo "removing ${target_file}" || echo "${target_file} does not exist"
-  rm -f "${target_file}"
-done
 
 # copy files
-command="stow --verbose --target ${home_dir} src"
-su - -c "cd ${stow_from} && ${command}" "${username}"
-
+cd ${stow_from}
+stow --verbose --target "${home_dir}" src
