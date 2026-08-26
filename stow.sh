@@ -7,22 +7,12 @@ if [ "${DEVCONTAINER:-false}" = "false" ]; then
   exit 1
 fi
 
-PROJECT="${1:-}"
-if [ -z "${PROJECT}" ]; then
-  echo "provide the project name to stow as an argument on the commandline"
-  exit 1
-fi
-
 username="${_REMOTE_USER:-vscode}"
 home_dir="${_REMOTE_USER_HOME:-/home/vscode}"
 stow_from="${home_dir}/.dotfiles"
 
 if [ ! -d "${stow_from}" ]; then
   echo "looks like dotfiles weren't copied in to ${stow_from}"
-  exit 1
-elif [ ! -d "${stow_from}/${PROJECT}" ]; then
-  ls -alR "${stow_from}"
-  echo "${PROJECT} doesn't exist in ${stow_from}"
   exit 1
 fi
 
@@ -34,6 +24,6 @@ for file in $(find . -type f | cut -d/ -f2-); do
 done
 
 # copy files
-command="stow --verbose --ignore $(basename $0) --ignore 'devcontainer-feature.*' --target ${home_dir} ${PROJECT}"
+command="stow --verbose --target ${home_dir} src"
 su - -c "cd ${stow_from} && ${command}" "${username}"
 

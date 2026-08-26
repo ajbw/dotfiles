@@ -1,0 +1,7 @@
+{
+    "name": "dotfiles",
+    "id": "dotfiles",
+    "version": "1.0.0",
+    "description": "Installs dotfiles",
+    "postStartCommand": "/usr/local/bin/stow-dotfiles"
+}
