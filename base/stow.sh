@@ -13,8 +13,8 @@ if [ -z "${PROJECT}" ]; then
   exit 1
 fi
 
-username="${_REMOTE_USER}"
-home_dir="${_REMOTE_USER_HOME}"
+username="${_REMOTE_USER:-vscode}"
+home_dir="${_REMOTE_USER_HOME:-/home/vscode}"
 stow_from="${home_dir}/.dotfiles"
 
 if [ ! -d "${stow_from}" ]; then
