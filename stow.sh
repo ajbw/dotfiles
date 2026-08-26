@@ -6,12 +6,16 @@ if [ "${DEVCONTAINER:-false}" = "true" ]; then
   username="${_REMOTE_USER:-vscode}"
   home_dir="${_REMOTE_USER_HOME:-/home/vscode}"
   stow_from="${home_dir}/.dotfiles"
+fi
 
   if [ ! -d "${stow_from}" ]; then
     echo "looks like dotfiles weren't copied in to ${stow_from}"
     exit 1
   fi
 
+  cd ${stow_from}
+
+if [ "${DEVCONTAINER:-false}" = "true" ]; then
   # obliterate everything that conflicts with the stow
   for file in $(find src -type f | cut -d/ -f2-); do
     target_file="${home_dir}/${file}"
@@ -21,5 +25,4 @@ if [ "${DEVCONTAINER:-false}" = "true" ]; then
 fi
 
 # copy files
-cd ${stow_from}
 stow --verbose --target "${home_dir}" src
