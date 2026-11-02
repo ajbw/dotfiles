@@ -1,0 +1,9 @@
+[user]
+  name = "Alexandra Spillane"
+  email = alexandra@spillane.me
+[includeIf "hasconfig:remote.*.url:**MontuGroup/**"]
+  path = ~/.gitconfig.work
+[includeIf "hasconfig:remote.*.url:**HILabs-Ireland/**"]
+  path = ~/.gitconfig.work
+[includeIf "~/.gitconfig.local"]
+  path = ~/.gitconfig.local
