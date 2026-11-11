@@ -5,9 +5,10 @@ return {
       picker = {
         hidden = true,
         actions = {
-          -- <Esc> in insert mode: close if the query is empty, otherwise go to normal mode
+          -- <Esc> in normal mode: close.
+          -- <Esc> in insert mode: close if the query is empty, otherwise go to normal mode.
           close_if_empty = function(picker)
-            if picker.input:get() == "" then
+            if vim.fn.mode() ~= "i" or picker.input:get() == "" then
               picker:close()
             else
               vim.cmd.stopinsert()
@@ -17,7 +18,7 @@ return {
         win = {
           input = {
             keys = {
-              ["<Esc>"] = { "close_if_empty", mode = "i" },
+              ["<Esc>"] = { "close_if_empty", mode = { "n", "i" } },
             },
           },
         },
