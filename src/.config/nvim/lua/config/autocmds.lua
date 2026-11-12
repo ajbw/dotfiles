@@ -93,6 +93,9 @@ vim.api.nvim_create_autocmd("FileType", {
     if vim.bo[ev.buf].buftype ~= "" then
       return -- skip special buffers (help, terminals, pickers, etc.)
     end
+    if vim.tbl_contains({ "gitcommit", "gitrebase" }, ev.match) then
+      return -- keep the ftplugin's settings (textwidth=72 for commit messages)
+    end
     vim.opt_local.formatoptions:append("tc")
     vim.schedule(function() -- run after EditorConfig has applied
       if not vim.api.nvim_buf_is_valid(ev.buf) then
@@ -107,6 +110,30 @@ vim.api.nvim_create_autocmd("FileType", {
       end
       vim.bo[ev.buf].textwidth = detect_width(ev.buf) or default_width
     end)
+  end,
+})
+
+-- Commit messages opened in a split from a terminal (lazygit etc.; GIT_EDITOR in options.lua):
+-- when the buffer is wiped (:wq), return to that terminal's window.
+vim.api.nvim_create_autocmd("FileType", {
+  group = vim.api.nvim_create_augroup("git_editor_return", { clear = true }),
+  pattern = { "gitcommit", "gitrebase" },
+  callback = function(ev)
+    local from = vim.fn.win_getid(vim.fn.winnr("#"))
+    if from == 0 or vim.bo[vim.api.nvim_win_get_buf(from)].buftype ~= "terminal" then
+      return
+    end
+    vim.api.nvim_create_autocmd("BufWipeout", {
+      buffer = ev.buf,
+      once = true,
+      callback = function()
+        vim.schedule(function()
+          if vim.api.nvim_win_is_valid(from) then
+            vim.api.nvim_set_current_win(from)
+          end
+        end)
+      end,
+    })
   end,
 })
 

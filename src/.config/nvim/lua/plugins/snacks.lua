@@ -2,6 +2,9 @@ return {
   {
     "folke/snacks.nvim",
     opts = {
+      lazygit = {
+        win = { position = "bottom" }, -- when there's no terminal to replace (see config/keymaps.lua)
+      },
       picker = {
         hidden = true,
         actions = {
