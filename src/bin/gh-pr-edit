@@ -1,0 +1,42 @@
+#!/bin/sh
+# Edit a PR with `gh pr edit`. When editing the body, the editor shows it in a diff against a body
+# regenerated from the PR's current commits (see gh-pr-body), to take changes from hunk by hunk
+# (:diffget / do) or wholesale (:DiffGetAll).
+#
+# Commits are taken from HEAD if the PR's branch is checked out, otherwise from origin.
+#
+# Usage: gh-pr-edit [--print] [<number> | <url> | <branch>] [gh pr edit flags...]
+#   --print  print the regenerated body instead of editing the PR
+
+set -eu
+
+remote=origin
+
+print=false
+if [ "${1:-}" = --print ]; then
+  print=true
+  shift
+fi
+
+pr=
+case ${1:-} in '' | -*) ;; *) pr=$1 ;; esac
+
+refs=$(gh pr view ${pr:+"${pr}"} --json baseRefName,headRefName --jq '.baseRefName + " " + .headRefName')
+base=${remote}/${refs% *}
+head=${refs#* }
+if [ "${head}" = "$(git branch --show-current)" ]; then
+  tip=HEAD
+else
+  tip=${remote}/${head}
+fi
+
+if ${print}; then
+  gh-pr-body "${base}" "${tip}" | tail -n +2
+  exit
+fi
+
+generated=$(mktemp "${TMPDIR:-/tmp}/gh-pr-body.XXXXXX")
+trap 'rm -f "${generated}"' EXIT
+gh-pr-body "${base}" "${tip}" | tail -n +2 >"${generated}"
+
+GH_EDITOR="gh-editor --diff-with '${generated}'" gh pr edit "$@"

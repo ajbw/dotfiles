@@ -1,0 +1,35 @@
+#!/bin/sh
+# Editor for gh (see ~/.config/gh/config.yml). Opens the file in the parent nvim via nvr with
+# hard wrapping disabled, and joins hard-wrapped paragraphs (:Unwrap, see nvim autocmds.lua).
+#
+# Usage: gh-editor [--title] [--diff-with OTHER] FILE
+#   --title            the first line is a title, followed by the body with no separator (as
+#                      in `gh pr create --editor`; see gh-pr-create)
+#   --diff-with OTHER  show FILE in a diff against an (unwrapped, read-only) copy of OTHER (see
+#                      gh-pr-edit)
+#
+# $GH_EDITOR_NOTE, if set, is appended to the file. Only use it where gh adds its scissors
+# line (`--editor`), so that gh ignores it.
+
+unwrap=Unwrap
+diff_with=
+
+while [ $# -gt 1 ]; do
+  case $1 in
+    --title) unwrap=Unwrap! && shift ;;
+    --diff-with) diff_with=$2 && shift 2 ;;
+    *) break ;;
+  esac
+done
+
+if [ -n "${GH_EDITOR_NOTE:-}" ]; then
+  for file; do :; done # the last argument
+  printf '\n\n%s\n' "${GH_EDITOR_NOTE}" >>"${file}"
+fi
+
+cmd="setlocal bufhidden=wipe textwidth=0 | let b:hard_wrap = v:false | ${unwrap}"
+if [ -n "${diff_with}" ]; then
+  cmd="${cmd} | DiffWith ${diff_with}"
+fi
+
+exec nvr -cc vsplit --remote-wait +"${cmd}" "$@"

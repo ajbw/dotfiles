@@ -1,0 +1,69 @@
+#!/bin/sh
+# Print a PR title (first line) and body (the rest) generated from the commits in BASE..HEAD:
+#
+# - title: the first commit's subject
+# - body:  the first commit's body, then each later commit's subject and body; then any Jira
+#          links (paragraphs consisting only of Jira browse URLs), then the trailers, each
+#          consolidated and deduplicated
+#
+# Usage: gh-pr-body BASE [HEAD]
+# Used by gh-pr-create and gh-pr-edit.
+
+set -eu
+
+if [ $# -lt 1 ] || [ $# -gt 2 ]; then
+  echo "usage: gh-pr-body BASE [HEAD]" >&2
+  exit 2
+fi
+
+# Fields: subject, body, trailers; records start with \036
+git log --reverse --no-merges --format='%x1e%s%x1f%b%x1f%(trailers:only,unfold)' "$1..${2:-HEAD}" |
+  awk '
+    function paragraphs(s, p,   l, k, i, n, cur) {
+      split("", p); k = split(s, l, "\n"); n = 0; cur = ""
+      for (i = 1; i <= k; i++) {
+        if (l[i] ~ /^[ \t]*$/) { if (cur != "") { p[++n] = cur; cur = "" } }
+        else cur = (cur == "" ? l[i] : cur "\n" l[i])
+      }
+      if (cur != "") p[++n] = cur
+      return n
+    }
+    function emit(s) { body = body (body == "" ? "" : "\n\n") s }
+    function trim(s) { gsub(/^[ \t]+|[ \t]+$/, "", s); return s }
+
+    BEGIN {
+      RS = "\036"; FS = "\037"
+      jira = "^[ \t]*https://montugroup\\.atlassian\\.net/browse/[^ \t]+[ \t]*$"
+    }
+    NF < 3 { next }
+    {
+      if (++n == 1) title = $1
+      else emit($1)
+
+      np = paragraphs($2, p)
+      if ($3 ~ /[^ \t\n]/) np-- # the last paragraph is the trailer block
+
+      for (i = 1; i <= np; i++) {
+        k = split(p[i], l, "\n")
+        for (j = 1; j <= k && l[j] ~ jira; j++) ;
+        if (j <= k) { emit(p[i]); continue }
+        for (j = 1; j <= k; j++) {
+          url = trim(l[j])
+          if (!(url in seen_url)) { seen_url[url] = 1; urls = urls (urls == "" ? "" : "\n") url }
+        }
+      }
+
+      k = split($3, t, "\n")
+      for (j = 1; j <= k; j++) {
+        tr = trim(t[j])
+        if (tr != "" && !(tr in seen_tr)) { seen_tr[tr] = 1; trailers = trailers (trailers == "" ? "" : "\n") tr }
+      }
+    }
+    END {
+      if (n == 0) exit
+      if (urls != "") emit(urls)
+      if (trailers != "") emit(trailers)
+      print title
+      print body
+    }
+  '

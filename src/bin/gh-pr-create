@@ -1,0 +1,81 @@
+#!/bin/sh
+# Create a PR with `gh pr create --editor`, pre-filled from the branch's commits:
+#
+# - base:  -B/--base if given, otherwise the origin branch with the closest fork point (fewest of
+#          HEAD's commits not on it; ties go to the default branch, then to the branch with the
+#          fewest commits of its own). It's noted below the editor's scissors line.
+# - title, body: generated from the commits in base..HEAD (see gh-pr-body)
+#
+# Usage: gh-pr-create [--print] [gh pr create flags...]
+#   --print  print the base, title and body instead of creating the PR
+
+set -eu
+
+remote=origin
+
+print=false
+if [ "${1:-}" = --print ]; then
+  print=true
+  shift
+fi
+
+# An explicit base from gh's flags (left in place, so gh sees it too): -B x, -Bx, --base x,
+# --base=x, or combined short flags ending in B (-dB x)
+base=
+prev=
+for arg; do
+  [ "${arg}" = -- ] && break
+  case ${prev} in -B | --base) base=${arg} ;; esac
+  case ${arg} in
+    --base=*) base=${arg#--base=} ;;
+    -B?*) base=${arg#-B} ;;
+  esac
+  case ${arg} in -[!-]*B) prev=-B ;; *) prev=${arg} ;; esac
+done
+
+if [ -n "${base}" ]; then
+  base=${remote}/${base}
+  how="from -B/--base"
+  if ! git rev-parse --quiet --verify "${base}^{commit}" >/dev/null; then
+    echo "gh-pr-create: ${base} not found (git fetch?)" >&2
+    exit 1
+  fi
+else
+  current=$(git branch --show-current)
+  default=$(git symbolic-ref --quiet --short "refs/remotes/${remote}/HEAD" 2>/dev/null || true)
+
+  # %(ahead-behind:HEAD) needs git >= 2.41: "<commits only on ref> <commits only on HEAD>"
+  base=$(
+    git for-each-ref --format='%(refname:short) %(symref) %(ahead-behind:HEAD)' "refs/remotes/${remote}" |
+      awk -v current="${remote}/${current}" -v default="${default}" '
+        NF != 3 || $1 == current || $3 == 0 { next } # symrefs, our own branch, branches with HEAD
+        best == "" || $3 < mine || ($3 == mine && best != default && ($1 == default || $2 < theirs)) {
+          best = $1; mine = $3; theirs = $2
+        }
+        END { print best }
+      '
+  )
+  how="closest fork point; use -B to choose another"
+  if [ -z "${base}" ]; then
+    echo "gh-pr-create: no ${remote} branch to use as a base" >&2
+    exit 1
+  fi
+fi
+
+content=$(gh-pr-body "${base}")
+if [ -z "${content}" ]; then
+  echo "gh-pr-create: no commits on HEAD that aren't on ${base}" >&2
+  exit 1
+fi
+
+title=$(printf '%s\n' "${content}" | head -n 1)
+body=$(printf '%s\n' "${content}" | tail -n +2)
+
+if ${print}; then
+  printf 'base: %s (%s)\ntitle: %s\n\n%s\n' "${base}" "${how}" "${title}" "${body}"
+  exit
+fi
+
+export GH_EDITOR="gh-editor --title"
+export GH_EDITOR_NOTE="Base branch: ${base#"${remote}"/} (${how})"
+exec gh pr create --editor --base "${base#"${remote}"/}" --title "${title}" --body "${body}" "$@"
