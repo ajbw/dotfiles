@@ -5,17 +5,30 @@ set -eou pipefail
 cd "$(basename $(dirname $0))"
 
 if [ "${DEVCONTAINER:-false}" = "true" ]; then
-  username="${_REMOTE_USER}"
-  home_dir="${_REMOTE_USER_HOME}"
-  stow_from="${home_dir}/.dotfiles"
-
-  su - -c "cp -r $(pwd) ${stow_from}" "${username}"
-
-  # the actual stow will happen in `postStart` using this script:
-  cp stow.sh /usr/local/bin/stow-dotfiles
-  chmod +rx /usr/local/bin/stow-dotfiles
+  home_dir="${_REMOTE_USER_HOME:-/home/vscode}"
+  export stow_from="${home_dir}/dotfiles"
 else
+  home_dir=${HOME}
   export stow_from="$(pwd -P)"
-
-  ./stow.sh
 fi
+
+if [ ! -d "${stow_from}" ]; then
+  echo "looks like dotfiles weren't copied in to ${stow_from}"
+  exit 1
+fi
+
+(
+  cd ${stow_from}
+
+  if [ "${DEVCONTAINER:-false}" = "true" ]; then
+    # obliterate everything that conflicts with the stow
+    for file in $(find src -type f | cut -d/ -f2-); do
+      target_file="${home_dir}/${file}"
+      [ -f "${target_file}" ] && echo "removing ${target_file}" || echo "${target_file} does not exist"
+      rm -f "${target_file}"
+    done
+  fi
+
+  # copy files
+  stow --verbose --target "${home_dir}" src
+)
