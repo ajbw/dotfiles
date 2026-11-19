@@ -10,3 +10,15 @@ vim.opt.title = true
 vim.env.GIT_EDITOR = "nvr -cc 'botright vsplit' --remote-wait +'setlocal bufhidden=wipe'"
 
 vim.lsp.enable('oxfmt')
+
+vim.g.clipboard = {
+  name = "osc52",
+  copy = {
+    ["+"] = require("vim.ui.clipboard.osc52").copy("+"),
+    ["*"] = require("vim.ui.clipboard.osc52").copy("*"),
+  },
+  paste = {
+    ["+"] = require("vim.ui.clipboard.osc52").paste("+"),
+    ["*"] = require("vim.ui.clipboard.osc52").paste("*"),
+  },
+}
