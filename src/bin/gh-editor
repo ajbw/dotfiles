@@ -1,6 +1,6 @@
 #!/bin/sh
-# Editor for gh (see ~/.config/gh/config.yml). Opens the file in the parent nvim via nvr with
-# hard wrapping disabled, and joins hard-wrapped paragraphs (:Unwrap, see nvim autocmds.lua).
+# Editor for gh (see ~/.config/gh/config.yml). Opens the file in a split of the parent nvim (see
+# nvim-split-wait) with hard wrapping disabled, and joins hard-wrapped paragraphs (:Unwrap, see nvim autocmds.lua).
 #
 # Usage: gh-editor [--title] [--diff-with OTHER] FILE
 #   --title            the first line is a title, followed by the body with no separator (as
@@ -32,4 +32,4 @@ if [ -n "${diff_with}" ]; then
   cmd="${cmd} | DiffWith ${diff_with}"
 fi
 
-exec nvr -cc vsplit --remote-wait +"${cmd}" "$@"
+exec nvim-split-wait +"${cmd}" "$@"

@@ -1,0 +1,103 @@
+#!/bin/sh
+# Edit FILE in a vertical split of the parent nvim ($NVIM) and wait until its buffer is deleted,
+# like `nvr -cc vsplit --remote-wait +CMD FILE`:
+#
+# - nvr if installed
+# - otherwise nvim's own RPC (nvim --server), with a FIFO to wait on
+# - outside nvim (no $NVIM), nvim in the foreground; without nvim, $VISUAL or vi (CMD ignored)
+#
+# Usage: nvim-split-wait [+CMD] FILE
+# Used by gh-editor.
+
+set -eu
+
+cmd=
+case ${1:-} in +*) cmd=${1#+} && shift ;; esac
+if [ $# -ne 1 ]; then
+  echo "usage: nvim-split-wait [+CMD] FILE" >&2
+  exit 2
+fi
+file=$1
+
+if [ -z "${NVIM:-}" ] || ! command -v nvim >/dev/null; then
+  if command -v nvim >/dev/null; then
+    exec nvim ${cmd:+"+${cmd}"} "${file}"
+  fi
+  exec ${VISUAL:-vi} "${file}"
+fi
+
+if command -v nvr >/dev/null; then
+  exec nvr -cc vsplit --remote-wait ${cmd:+"+${cmd}"} "${file}"
+fi
+
+# The parent nvim has its own working directory
+case ${file} in
+  /*) ;;
+  *) file=$(pwd)/${file} ;;
+esac
+
+dir=$(mktemp -d "${TMPDIR:-/tmp}/nvim-split-wait.XXXXXX")
+trap 'rm -rf "${dir}"' EXIT
+trap 'exit 130' HUP INT TERM
+fifo=${dir}/done
+mkfifo "${fifo}"
+
+# Run in the parent nvim: open the split, and when the buffer is deleted (or nvim exits), write to
+# the FIFO from a child process with a timeout, so nvim never blocks on it.
+cat >"${dir}/open.lua" <<EOF
+local file, cmd, fifo = [==[${file}]==], [==[${cmd}]==], [==[${fifo}]==]
+
+vim.cmd("vsplit " .. vim.fn.fnameescape(file))
+local buf = vim.api.nvim_get_current_buf()
+
+local done, on_leave = false, nil
+local function finish()
+  if done then
+    return
+  end
+  done = true
+  if on_leave then
+    pcall(vim.api.nvim_del_autocmd, on_leave)
+  end
+  return vim.system({ "sh", "-c", ': >"\$0"', fifo }, { timeout = 5000 })
+end
+
+vim.api.nvim_create_autocmd({ "BufDelete", "BufWipeout" }, { buffer = buf, once = true, callback = finish })
+on_leave = vim.api.nvim_create_autocmd("VimLeavePre", {
+  once = true,
+  callback = function()
+    local job = finish()
+    if job then
+      job:wait(1000)
+    end
+  end,
+})
+
+-- Run CMD after this RPC request returns, so its errors and messages are shown normally rather
+-- than failing the request. As with nvr, a failing CMD leaves the file open for editing.
+if cmd ~= "" then
+  local win = vim.api.nvim_get_current_win()
+  vim.schedule(function()
+    if not vim.api.nvim_win_is_valid(win) then
+      return
+    end
+    local ok, err = pcall(vim.api.nvim_win_call, win, function()
+      vim.cmd(cmd)
+    end)
+    if not ok then
+      vim.notify("nvim-split-wait: " .. err, vim.log.levels.ERROR)
+    end
+  end)
+end
+return "ok"
+EOF
+
+# --headless and </dev/null: with a terminal on stdin, the client starts its TUI, which swallows
+# the result and leaves the terminal's replies to its queries on the command line
+result=$(nvim --headless --server "${NVIM}" --remote-expr "luaeval('dofile(_A)', '${dir}/open.lua')" </dev/null 2>&1) || true
+if [ "${result}" != ok ]; then
+  echo "nvim-split-wait: couldn't open ${file} in ${NVIM}: ${result}" >&2
+  exit 1
+fi
+
+cat "${fifo}" >/dev/null

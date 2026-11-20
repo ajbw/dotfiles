@@ -1,9 +1,21 @@
 [user]
   name = "Alexandra Spillane"
   email = alexandra@spillane.me
-[includeIf "hasconfig:remote.*.url:**MontuGroup/**"]
+# Work orgs: match HTTPS / ssh:// URLs and SCP-style SSH URLs
+[includeIf "hasconfig:remote.*.url:**/MontuGroup/**"]
   path = ~/.gitconfig.work
-[includeIf "hasconfig:remote.*.url:**HILabs-Ireland/**"]
+[includeIf "hasconfig:remote.*.url:*:MontuGroup/**"]
   path = ~/.gitconfig.work
-[includeIf "~/.gitconfig.local"]
+[includeIf "hasconfig:remote.*.url:**/HILabs-Ireland/**"]
+  path = ~/.gitconfig.work
+[includeIf "hasconfig:remote.*.url:*:HILabs-Ireland/**"]
+  path = ~/.gitconfig.work
+# Unconditional include; a missing file is silently ignored
+[include]
   path = ~/.gitconfig.local
+[credential "https://github.com"]
+	helper = 
+	helper = !/usr/bin/gh auth git-credential
+[credential "https://gist.github.com"]
+	helper = 
+	helper = !/usr/bin/gh auth git-credential

@@ -1,0 +1,16 @@
+#!/bin/sh
+# pbcopy for containers / remote shells: copy stdin to the local clipboard.
+# Inside nvim's :terminal, set the parent nvim's + register (its clipboard provider is OSC 52);
+# otherwise send OSC 52 straight to the terminal.
+set -eu
+
+if [ -n "${NVIM:-}" ] && command -v nvim >/dev/null; then
+  tmp=$(mktemp)
+  trap 'rm -f "${tmp}"' EXIT
+  cat >"${tmp}"
+  # --headless and </dev/null: see nvim-split-wait
+  nvim --headless --server "${NVIM}" \
+    --remote-expr "setreg('+', join(readfile('${tmp}', 'b'), \"\n\"))" </dev/null >/dev/null
+else
+  printf '\033]52;c;%s\a' "$(base64 | tr -d '\n')" >/dev/tty
+fi

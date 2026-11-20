@@ -3,8 +3,9 @@
 #
 # - title: the first commit's subject
 # - body:  the first commit's body, then each later commit's subject and body; then any Jira
-#          links (paragraphs consisting only of Jira browse URLs), then the trailers, each
-#          consolidated and deduplicated
+#          links (the head branch's ticket, e.g. velo-1482/x -> VELO-1482, then paragraphs
+#          consisting only of Jira browse URLs), then the trailers, each consolidated and
+#          deduplicated
 #
 # Usage: gh-pr-body BASE [HEAD]
 # Used by gh-pr-create and gh-pr-edit.
@@ -16,9 +17,13 @@ if [ $# -lt 1 ] || [ $# -gt 2 ]; then
   exit 2
 fi
 
+# The Jira link for a ticket in the head branch's name (e.g. velo-1482/x -> VELO-1482), if any
+ticket=$(git rev-parse --abbrev-ref "${2:-HEAD}" | grep -oiE 'velo-[0-9]+' | head -n 1 | tr '[:lower:]' '[:upper:]' || true)
+branch_url=${ticket:+https://montugroup.atlassian.net/browse/${ticket}}
+
 # Fields: subject, body, trailers; records start with \036
 git log --reverse --no-merges --format='%x1e%s%x1f%b%x1f%(trailers:only,unfold)' "$1..${2:-HEAD}" |
-  awk '
+  awk -v branch_url="${branch_url}" '
     function paragraphs(s, p,   l, k, i, n, cur) {
       split("", p); k = split(s, l, "\n"); n = 0; cur = ""
       for (i = 1; i <= k; i++) {
@@ -61,6 +66,7 @@ git log --reverse --no-merges --format='%x1e%s%x1f%b%x1f%(trailers:only,unfold)'
     }
     END {
       if (n == 0) exit
+      if (branch_url != "" && !(branch_url in seen_url)) urls = branch_url (urls == "" ? "" : "\n" urls)
       if (urls != "") emit(urls)
       if (trailers != "") emit(trailers)
       print title
