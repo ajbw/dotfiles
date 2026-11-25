@@ -2,6 +2,7 @@ return {
   "mason-org/mason.nvim",
   opts = {
     ensure_installed = {
+      "actionlint",
       "commitlint",
       "debugpy",
       "docker-compose-language-service",
