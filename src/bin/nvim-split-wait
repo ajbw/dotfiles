@@ -1,13 +1,13 @@
 #!/bin/sh
 # Edit FILE in a vertical split of the parent nvim ($NVIM) and wait until its buffer is deleted,
-# like `nvr -cc vsplit --remote-wait +CMD FILE`:
+# like `nvr -cc "botright vsplit" --remote-wait +CMD FILE`:
 #
 # - nvr if installed
 # - otherwise nvim's own RPC (nvim --server), with a FIFO to wait on
 # - outside nvim (no $NVIM), nvim in the foreground; without nvim, $VISUAL or vi (CMD ignored)
 #
 # Usage: nvim-split-wait [+CMD] FILE
-# Used by gh-editor.
+# Used by gh-editor and GIT_EDITOR (nvim options.lua).
 
 set -eu
 
@@ -27,7 +27,7 @@ if [ -z "${NVIM:-}" ] || ! command -v nvim >/dev/null; then
 fi
 
 if command -v nvr >/dev/null; then
-  exec nvr -cc vsplit --remote-wait ${cmd:+"+${cmd}"} "${file}"
+  exec nvr -cc "botright vsplit" --remote-wait ${cmd:+"+${cmd}"} "${file}"
 fi
 
 # The parent nvim has its own working directory
@@ -47,7 +47,7 @@ mkfifo "${fifo}"
 cat >"${dir}/open.lua" <<EOF
 local file, cmd, fifo = [==[${file}]==], [==[${cmd}]==], [==[${fifo}]==]
 
-vim.cmd("vsplit " .. vim.fn.fnameescape(file))
+vim.cmd("botright vsplit " .. vim.fn.fnameescape(file))
 local buf = vim.api.nvim_get_current_buf()
 
 local done, on_leave = false, nil
