@@ -34,17 +34,18 @@ fi
 )
 
 # Claude Code config (CLAUDE.md, skills) is version controlled in its own repo; clone it if
-# needed, then symlink it in. Cloning uses HTTPS (gh credentials; SSH isn't available in the
-# container) but keeps the SSH remote URL. A failed clone only skips this step.
+# needed (gh is authenticated by now: it cloned this repo), then symlink it in. The remote is
+# set to the SSH URL, with git rewriting it to HTTPS because SSH isn't available in the
+# container. A failed clone only skips this step.
 if [ "${DEVCONTAINER:-false}" = "true" ]; then
   claude_repo="${CLAUDE_REPO:-/workspace/claude}"
-  claude_remote="${CLAUDE_REPO_REMOTE:-git@github.com:ajbw/vigilant-fortnight.git}"
-  https_rewrite='url.https://github.com/.insteadOf=git@github.com:'
+  claude_gh_repo="${CLAUDE_GH_REPO:-ajbw/vigilant-fortnight}"
   if [ ! -e "${claude_repo}" ]; then
-    if git -c "${https_rewrite}" clone "${claude_remote}" "${claude_repo}"; then
-      git -C "${claude_repo}" config "${https_rewrite%%=*}" "${https_rewrite#*=}"
+    if gh repo clone "${claude_gh_repo}" "${claude_repo}"; then
+      git -C "${claude_repo}" remote set-url origin "git@github.com:${claude_gh_repo}.git"
+      git -C "${claude_repo}" config url.https://github.com/.insteadOf git@github.com:
     else
-      echo "failed to clone ${claude_remote} to ${claude_repo}"
+      echo "failed to clone ${claude_gh_repo} to ${claude_repo}"
     fi
   fi
   if [ -x "${claude_repo}/install.sh" ]; then
