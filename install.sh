@@ -34,19 +34,14 @@ fi
 )
 
 # Claude Code config (CLAUDE.md, skills) is version controlled in its own repo; clone it if
-# needed (gh is authenticated by now: it cloned this repo), then symlink it in. The remote is
-# set to the SSH URL, with git rewriting it to HTTPS because SSH isn't available in the
-# container. A failed clone only skips this step.
+# needed (gh is authenticated by now: it cloned this repo), then symlink it in. A failed clone
+# only skips this step.
 if [ "${DEVCONTAINER:-false}" = "true" ]; then
   claude_repo="${CLAUDE_REPO:-/workspace/claude}"
   claude_gh_repo="${CLAUDE_GH_REPO:-ajbw/vigilant-fortnight}"
   if [ ! -e "${claude_repo}" ]; then
-    if gh repo clone "${claude_gh_repo}" "${claude_repo}"; then
-      git -C "${claude_repo}" remote set-url origin "git@github.com:${claude_gh_repo}.git"
-      git -C "${claude_repo}" config url.https://github.com/.insteadOf git@github.com:
-    else
-      echo "failed to clone ${claude_gh_repo} to ${claude_repo}"
-    fi
+    gh repo clone "${claude_gh_repo}" "${claude_repo}" \
+      || echo "failed to clone ${claude_gh_repo} to ${claude_repo}"
   fi
   if [ -x "${claude_repo}/install.sh" ]; then
     CLAUDE_CONFIG_DIR="${CLAUDE_CONFIG_DIR:-${home_dir}/.claude}" "${claude_repo}/install.sh"
