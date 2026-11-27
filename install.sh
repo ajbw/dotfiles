@@ -32,3 +32,13 @@ fi
   # copy files
   stow --verbose --target "${home_dir}" src
 )
+
+# Claude Code config (CLAUDE.md, skills) is version controlled in its own repo; symlink it in.
+if [ "${DEVCONTAINER:-false}" = "true" ]; then
+  claude_repo="${CLAUDE_REPO:-/workspace/claude}"
+  if [ -x "${claude_repo}/install.sh" ]; then
+    CLAUDE_CONFIG_DIR="${CLAUDE_CONFIG_DIR:-${home_dir}/.claude}" "${claude_repo}/install.sh"
+  else
+    echo "${claude_repo}/install.sh not found; skipping Claude Code config"
+  fi
+fi
