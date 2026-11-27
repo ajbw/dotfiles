@@ -33,9 +33,20 @@ fi
   stow --verbose --target "${home_dir}" src
 )
 
-# Claude Code config (CLAUDE.md, skills) is version controlled in its own repo; symlink it in.
+# Claude Code config (CLAUDE.md, skills) is version controlled in its own repo; clone it if
+# needed, then symlink it in. Cloning uses HTTPS (gh credentials; SSH isn't available in the
+# container) but keeps the SSH remote URL. A failed clone only skips this step.
 if [ "${DEVCONTAINER:-false}" = "true" ]; then
   claude_repo="${CLAUDE_REPO:-/workspace/claude}"
+  claude_remote="${CLAUDE_REPO_REMOTE:-git@github.com:ajbw/vigilant-fortnight.git}"
+  https_rewrite='url.https://github.com/.insteadOf=git@github.com:'
+  if [ ! -e "${claude_repo}" ]; then
+    if git -c "${https_rewrite}" clone "${claude_remote}" "${claude_repo}"; then
+      git -C "${claude_repo}" config "${https_rewrite%%=*}" "${https_rewrite#*=}"
+    else
+      echo "failed to clone ${claude_remote} to ${claude_repo}"
+    fi
+  fi
   if [ -x "${claude_repo}/install.sh" ]; then
     CLAUDE_CONFIG_DIR="${CLAUDE_CONFIG_DIR:-${home_dir}/.claude}" "${claude_repo}/install.sh"
   else
