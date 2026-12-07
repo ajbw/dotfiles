@@ -2,6 +2,55 @@
 -- Default keymaps that are always set: https://github.com/LazyVim/LazyVim/blob/main/lua/lazyvim/config/keymaps.lua
 -- Add any additional keymaps here
 
+-- Go to the tab whose cwd is `dir` (e.g. a git worktree), else open a new tab with that cwd.
+-- The tab is labelled (bufferline) with the directory name.
+local function goto_dir_tab(dir)
+  if not dir or dir == "" then
+    return
+  end
+  local name = vim.fn.fnamemodify(dir, ":t")
+  for _, tab in ipairs(vim.api.nvim_list_tabpages()) do
+    if vim.fn.getcwd(-1, vim.api.nvim_tabpage_get_number(tab)) == dir then
+      vim.api.nvim_set_current_tabpage(tab)
+      vim.t.name = vim.t.name or name
+      return
+    end
+  end
+  vim.cmd.tabnew()
+  vim.cmd.tcd(vim.fn.fnameescape(dir))
+  vim.t.name = name
+end
+
+-- Snacks.lazygit, but if lazygit switched repo/worktree before quitting, go to (or open) the tab
+-- for the one it ended in (lazygit writes it to $LAZYGIT_NEW_DIR_FILE on exit).
+-- The autocmd is global, not buffer-local: Snacks' own TermClose handler (registered first) closes
+-- the window and deletes the buffer, which would drop a buffer-local autocmd before it ran. That
+-- close also runs on_close, which may schedule a focus restore; the vim.schedule below runs after
+-- it, so the tab switch sticks.
+local function open_lazygit(opts)
+  opts = opts or {}
+  local start_dir = opts.cwd or vim.fn.getcwd()
+  local file = vim.fn.tempname()
+  local win = Snacks.lazygit(vim.tbl_deep_extend("force", opts, { env = { LAZYGIT_NEW_DIR_FILE = file } }))
+  local buf = win.buf
+  vim.api.nvim_create_autocmd("TermClose", {
+    callback = function(args)
+      if args.buf ~= buf then
+        return
+      end
+      vim.schedule(function()
+        local ok, lines = pcall(vim.fn.readfile, file)
+        os.remove(file)
+        if ok and lines[1] and lines[1] ~= "" and lines[1] ~= start_dir then
+          goto_dir_tab(lines[1])
+        end
+      end)
+      return true -- delete this autocmd
+    end,
+  })
+  return win
+end
+
 -- Lazygit in a bottom split (see `lazygit.win` in plugins/snacks.lua), in place of the terminal
 -- (<leader>ft) if one is open: the terminal is hidden while lazygit runs, then shown again (at
 -- the same height) with focus back where it was.
@@ -17,12 +66,12 @@ local function lazygit(opts)
     end
   end
   if not term then
-    return Snacks.lazygit(opts)
+    return open_lazygit(opts)
   end
 
   local prev_win, height = vim.api.nvim_get_current_win(), vim.api.nvim_win_get_height(term.win)
   term:hide()
-  return Snacks.lazygit(vim.tbl_deep_extend("force", opts or {}, {
+  return open_lazygit(vim.tbl_deep_extend("force", opts or {}, {
     win = {
       height = height,
       on_close = function()
@@ -46,3 +95,11 @@ end, { desc = "Lazygit (Root Dir)" })
 vim.keymap.set("n", "<leader>gG", function()
   lazygit()
 end, { desc = "Lazygit (cwd)" })
+
+vim.keymap.set("n", "<leader>gw", function()
+  local dirs = {}
+  for _, line in ipairs(vim.fn.systemlist({ "git", "worktree", "list", "--porcelain" })) do
+    dirs[#dirs + 1] = line:match("^worktree (.+)")
+  end
+  vim.ui.select(dirs, { prompt = "Worktree" }, goto_dir_tab)
+end, { desc = "Switch git worktree (tab)" })
