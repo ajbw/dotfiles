@@ -87,6 +87,8 @@ alias prv='gh pr view --web'
 alias prr='gh pr ready'
 alias prm='gh pr merge'
 
+alias ls="ls -G --color=always"
+
 function id2ip () {
   REGION=$2
   if [ "${REGION}" = "" ]; then
@@ -96,7 +98,11 @@ function id2ip () {
     | jq '.Reservations[].Instances[].NetworkInterfaces[].PrivateIpAddress'
 }
 
-alias ls="ls -G --color=always"
+function dce () {
+  kitten @ set-tab-color --self active_bg=#5f3a00 inactive_bg=#3a2400
+  npx @devcontainers/cli exec "${@:-zsh}" --login
+  kitten @ set-tab-color --self active_bg=NONE inactive_bg=NONE
+}
 
 # Env vars
 
