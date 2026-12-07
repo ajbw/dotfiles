@@ -99,7 +99,7 @@ function id2ip () {
 }
 
 function dce () {
-  kitten @ set-tab-color --self active_bg=#5f3a00 inactive_bg=#3a2400
+  kitten @ set-tab-color --self active_bg=#f7f0b8 inactive_bg=#a19b5a
   npx @devcontainers/cli exec "${@:-zsh}" --login
   kitten @ set-tab-color --self active_bg=NONE inactive_bg=NONE
 }
