@@ -103,6 +103,7 @@ function dce () {
   npx @devcontainers/cli exec "${@:-zsh}" --login
   kitten @ set-tab-color --self active_bg=NONE inactive_bg=NONE
 }
+alias dcu='npx @devcontainers/cli up --dotfiles-repository ajbw/dotfiles'
 
 # Env vars
 
