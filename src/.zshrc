@@ -116,6 +116,7 @@ export PATH="$HOME/.rbenv/shims:$PATH"
 export PATH="${PATH}:${HOME}/.krew/bin"
 export PINENTRY_USER_DATA=$TTY
 export RIPGREP_CONFIG_PATH="${HOME}/.rgrc"
+export SANDBOX_SKIP_NVM=1
 
 # Editor config: prefer nvr over nvim over vi
 
