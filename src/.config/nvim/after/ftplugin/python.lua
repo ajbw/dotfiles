@@ -1,5 +1,6 @@
 local dir = vim.fn.expand("%:p")
-if (string.match(string.lower(dir), "/Users/alexandra/notebooks")) then
+local notebooks_dir = string.lower(vim.env.HOME .. "/notebooks")
+if string.find(string.lower(dir), notebooks_dir, 1, true) then
   local nn = require "notebook-navigator"
   nn.setup({
     activate_hydra_keys = "<leader>h",
