@@ -16,19 +16,25 @@ fi
 
 cd ${dotfiles_dir}
 
-# Remove existing files that will conflict with the stow
-if [ "${in_devcontainer}" = "true" ]; then
-  # Find them
-  files_to_remove=$(find src -type f | cut -d/ -f2- | tr '\n' '\0' | xargs -0 -I% ls -1df ${home_dir}/% 2>/dev/null || exit 0)
-
-  if [ -n "${files_to_remove}" ]; then
-    # Obliterate them
-    echo "Removing existing files that will conflict with stow:"
-    echo "${files_to_remove}"
-    for file in ${files_to_remove}; do
-      rm -f "${file}"
-    done
+# Move existing files that would conflict with the stow out of the way: symlinks are removed, other
+# files are moved aside to <file>.bak.<timestamp>. Files already stowed (resolving to the source in
+# src/, possibly via a folded directory symlink) are left alone.
+move_aside() { # move_aside <source> <target>
+  if [ "$(realpath -q "$2")" = "$(realpath "$1")" ]; then
+    return
+  elif [ -L "$2" ]; then
+    rm "$2"
+    echo "removed existing symlink $2"
+  elif [ -e "$2" ]; then
+    mv "$2" "$2.bak.$(date +%Y%m%d%H%M%S)"
+    echo "moved existing $2 aside"
   fi
+}
+
+if [ "${in_devcontainer}" = "true" ]; then
+  find src -type f -print0 | while IFS= read -r -d '' file; do
+    move_aside "${file}" "${home_dir}/${file#src/}"
+  done
 fi
 
 # Link files from the dotfiles/src directory to the home directory
