@@ -17,10 +17,3 @@ brew leaves > brew-leaves.txt
 ```
 xargs brew install < brew-leaves.txt
 ```
-
-## updating devcontainers feature
-
-```
-gh auth token | docker login ghcr.io -u ajbw --password-stdin
-npx @devcontainers/cli features publish --namespace ajbw/dotfiles .
-```
