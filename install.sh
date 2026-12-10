@@ -4,39 +4,42 @@ set -eou pipefail
 
 cd "$(basename $(dirname $0))"
 
-if [ "${DEVCONTAINER:-false}" = "true" ]; then
-  home_dir="${_REMOTE_USER_HOME:-/home/vscode}"
-  export stow_from="${home_dir}/dotfiles"
-else
-  home_dir=${HOME}
-  export stow_from="$(pwd -P)"
-fi
+# Get the lay of the land
+in_devcontainer="${DEVCONTAINER:-false}"
+home_dir=$([ "${in_devcontainer}" = "true" ] && echo "${_REMOTE_USER_HOME:-/home/vscode}" || echo "${HOME}")
+dotfiles_dir=$([ "${in_devcontainer}" = "true" ] && echo "${home_dir}/dotfiles" || echo "$(pwd -P)")
 
-if [ ! -d "${stow_from}" ]; then
-  echo "looks like dotfiles weren't copied in to ${stow_from}"
+if [ ! -d "${dotfiles_dir}" ]; then
+  echo "looks like dotfiles weren't cloned into ${dotfiles_dir}"
   exit 1
 fi
 
-(
-  cd ${stow_from}
+cd ${dotfiles_dir}
 
-  if [ "${DEVCONTAINER:-false}" = "true" ]; then
-    # obliterate everything that conflicts with the stow
-    for file in $(find src -type f | cut -d/ -f2-); do
-      target_file="${home_dir}/${file}"
-      [ -f "${target_file}" ] && echo "removing ${target_file}" || echo "${target_file} does not exist"
-      rm -f "${target_file}"
-    done
+# Remove existing files that will conflict with the stow
+if [ "${in_devcontainer}" = "true" ]; then
+  # Find them
+  files_to_remove=$(find src -type f | cut -d/ -f2- | tr '\n' '\0' | xargs -0 -I% "ls -1df ${home_dir}/%" 2>/dev/null)
+
+  if [ -z "${files_to_remove}" ]; then
+    break
   fi
 
-  # copy files
-  stow --verbose --target "${home_dir}" src
-)
+  # Obliterate them
+  echo "Removing existing files that will conflict with stow:"
+  echo "${files_to_remove}"
+  for file in ${files_to_remove}; do
+    rm -f "${file}"
+  done
+fi
 
-# Claude Code config (CLAUDE.md, skills) is version controlled in its own repo; clone it if
-# needed (gh is authenticated by now: it cloned this repo), then symlink it in. A failed clone
+# Link files from the dotfiles/src directory to the home directory
+stow --verbose --target "${home_dir}" src
+
+# Claude Code config (CLAUDE.md, skills, handoff notes) is version controlled in its own repo; clone
+# it if needed (gh is authenticated by now: it cloned this repo), then symlink it in. A failed clone
 # only skips this step.
-if [ "${DEVCONTAINER:-false}" = "true" ]; then
+if [ "${in_devcontainer}" = "true" ]; then
   claude_repo="${CLAUDE_REPO:-/workspace/claude}"
   claude_gh_repo="${CLAUDE_GH_REPO:-ajbw/vigilant-fortnight}"
   if [ ! -e "${claude_repo}" ]; then
