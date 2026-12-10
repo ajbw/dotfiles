@@ -23,8 +23,8 @@ move_aside() { # move_aside <source> <target>
   if [ "$(realpath -q "$2")" = "$(realpath "$1")" ]; then
     return
   elif [ -L "$2" ]; then
+    echo "removed existing symlink $2 -> $(readlink "$2")"
     rm "$2"
-    echo "removed existing symlink $2"
   elif [ -e "$2" ]; then
     mv "$2" "$2.bak.$(date +%Y%m%d%H%M%S)"
     echo "moved existing $2 aside"
