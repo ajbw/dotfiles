@@ -19,18 +19,16 @@ cd ${dotfiles_dir}
 # Remove existing files that will conflict with the stow
 if [ "${in_devcontainer}" = "true" ]; then
   # Find them
-  files_to_remove=$(find src -type f | cut -d/ -f2- | tr '\n' '\0' | xargs -0 -I% "ls -1df ${home_dir}/%" 2>/dev/null)
+  files_to_remove=$(find src -type f | cut -d/ -f2- | tr '\n' '\0' | xargs -0 -I% ls -1df ${home_dir}/% 2>/dev/null || exit 0)
 
-  if [ -z "${files_to_remove}" ]; then
-    break
+  if [ -n "${files_to_remove}" ]; then
+    # Obliterate them
+    echo "Removing existing files that will conflict with stow:"
+    echo "${files_to_remove}"
+    for file in ${files_to_remove}; do
+      rm -f "${file}"
+    done
   fi
-
-  # Obliterate them
-  echo "Removing existing files that will conflict with stow:"
-  echo "${files_to_remove}"
-  for file in ${files_to_remove}; do
-    rm -f "${file}"
-  done
 fi
 
 # Link files from the dotfiles/src directory to the home directory
