@@ -3,9 +3,13 @@
 #
 # - title: the first commit's subject
 # - body:  the first commit's body, then each later commit's subject and body; then any Jira
-#          links (the head branch's ticket, e.g. velo-1482/x -> VELO-1482, then paragraphs
+#          links (the head branch's ticket, e.g. abc-1482/x -> ABC-1482, then paragraphs
 #          consisting only of Jira browse URLs), then the trailers, each consolidated and
 #          deduplicated
+#
+# Jira links are handled only when git config jira.url (e.g. https://example.atlassian.net) is set
+# for the repo; jira.ticketPattern (an ERE, matched case-insensitively, e.g. abc-[0-9]+) selects the
+# ticket in the branch name. Both come from ~/.gitconfig.work, included for work org repos only.
 #
 # Usage: gh-pr-body BASE [HEAD]
 # Used by gh-pr-create and gh-pr-edit.
@@ -17,13 +21,19 @@ if [ $# -lt 1 ] || [ $# -gt 2 ]; then
   exit 2
 fi
 
-# The Jira link for a ticket in the head branch's name (e.g. velo-1482/x -> VELO-1482), if any
-ticket=$(git rev-parse --abbrev-ref "${2:-HEAD}" | grep -oiE 'velo-[0-9]+' | head -n 1 | tr '[:lower:]' '[:upper:]' || true)
-branch_url=${ticket:+https://montugroup.atlassian.net/browse/${ticket}}
+jira_url=$(git config --get jira.url || true)
+ticket_re=$(git config --get jira.ticketPattern || true)
+
+# The Jira link for a ticket in the head branch's name (e.g. abc-1482/x -> ABC-1482), if any
+ticket=
+if [ -n "${jira_url}" ] && [ -n "${ticket_re}" ]; then
+  ticket=$(git rev-parse --abbrev-ref "${2:-HEAD}" | grep -oiE "${ticket_re}" | head -n 1 | tr '[:lower:]' '[:upper:]' || true)
+fi
+branch_url=${ticket:+${jira_url%/}/browse/${ticket}}
 
 # Fields: subject, body, trailers; records start with \036
 git log --reverse --no-merges --format='%x1e%s%x1f%b%x1f%(trailers:only,unfold)' "$1..${2:-HEAD}" |
-  awk -v branch_url="${branch_url}" '
+  awk -v branch_url="${branch_url}" -v jira_url="${jira_url%/}" '
     function paragraphs(s, p,   l, k, i, n, cur) {
       split("", p); k = split(s, l, "\n"); n = 0; cur = ""
       for (i = 1; i <= k; i++) {
@@ -35,10 +45,16 @@ git log --reverse --no-merges --format='%x1e%s%x1f%b%x1f%(trailers:only,unfold)'
     }
     function emit(s) { body = body (body == "" ? "" : "\n\n") s }
     function trim(s) { gsub(/^[ \t]+|[ \t]+$/, "", s); return s }
+    # Is s (ignoring surrounding blanks) a single Jira browse URL? Plain prefix comparison, so the
+    # URL needs no regex escaping
+    function is_jira(s) {
+      s = trim(s)
+      return jira != "" && index(s, jira) == 1 && length(s) > length(jira) && s !~ /[ \t]/
+    }
 
     BEGIN {
       RS = "\036"; FS = "\037"
-      jira = "^[ \t]*https://montugroup\\.atlassian\\.net/browse/[^ \t]+[ \t]*$"
+      jira = (jira_url == "" ? "" : jira_url "/browse/")
     }
     NF < 3 { next }
     {
@@ -50,7 +66,7 @@ git log --reverse --no-merges --format='%x1e%s%x1f%b%x1f%(trailers:only,unfold)'
 
       for (i = 1; i <= np; i++) {
         k = split(p[i], l, "\n")
-        for (j = 1; j <= k && l[j] ~ jira; j++) ;
+        for (j = 1; j <= k && is_jira(l[j]); j++) ;
         if (j <= k) { emit(p[i]); continue }
         for (j = 1; j <= k; j++) {
           url = trim(l[j])

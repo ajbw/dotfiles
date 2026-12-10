@@ -1,0 +1,8 @@
+# Rendered by install.sh into ~/.gitconfig.work (see .gitconfig.identity); included for work org
+# repos only.
+[user]
+  email = ___WORK_EMAIL___
+# gh-pr-body links Jira tickets in PR descriptions only when jira.url is set
+[jira]
+  url = ___JIRA_URL___
+  ticketPattern = ___JIRA_TICKET_PATTERN___
