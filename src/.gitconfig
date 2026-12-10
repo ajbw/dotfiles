@@ -1,20 +1,9 @@
 [user]
   name = "Alexandra Spillane"
-  email = alexandra@spillane.me
-# Work orgs: match HTTPS / ssh:// URLs and SCP-style SSH URLs
-[includeIf "hasconfig:remote.*.url:**/MontuGroup/**"]
-  path = ~/.gitconfig.work
-[includeIf "hasconfig:remote.*.url:*:MontuGroup/**"]
-  path = ~/.gitconfig.work
-[includeIf "hasconfig:remote.*.url:**/HILabs-Ireland/**"]
-  path = ~/.gitconfig.work
-[includeIf "hasconfig:remote.*.url:*:HILabs-Ireland/**"]
-  path = ~/.gitconfig.work
-[includeIf "hasconfig:remote.*.url:**/HealthInnovationLabs/**"]
-  path = ~/.gitconfig.work
-[includeIf "hasconfig:remote.*.url:*:HealthInnovationLabs/**"]
-  path = ~/.gitconfig.work
-# Unconditional include; a missing file is silently ignored
+# Email, work org rules and Jira settings: rendered by install.sh from templates/.gitconfig.identity
+# Unconditional includes; a missing file is silently ignored
+[include]
+  path = ~/.gitconfig.identity
 [include]
   path = ~/.gitconfig.local
 [credential "https://github.com"]

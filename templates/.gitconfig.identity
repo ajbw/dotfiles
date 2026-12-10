@@ -1,0 +1,17 @@
+# Rendered by install.sh into ~/.gitconfig.identity: each ${...} placeholder is replaced with
+# this repo's GitHub Actions variable of that name (gh variable list). Edit this template, not the output.
+[user]
+  email = ${PERSONAL_EMAIL}
+# Work orgs: match HTTPS / ssh:// URLs and SCP-style SSH URLs
+[includeIf "hasconfig:remote.*.url:**/${WORK_ORG_1}/**"]
+  path = ~/.gitconfig.work
+[includeIf "hasconfig:remote.*.url:*:${WORK_ORG_1}/**"]
+  path = ~/.gitconfig.work
+[includeIf "hasconfig:remote.*.url:**/${WORK_ORG_2}/**"]
+  path = ~/.gitconfig.work
+[includeIf "hasconfig:remote.*.url:*:${WORK_ORG_2}/**"]
+  path = ~/.gitconfig.work
+[includeIf "hasconfig:remote.*.url:**/${WORK_ORG_3}/**"]
+  path = ~/.gitconfig.work
+[includeIf "hasconfig:remote.*.url:*:${WORK_ORG_3}/**"]
+  path = ~/.gitconfig.work

@@ -40,6 +40,9 @@ fi
 # Link files from the dotfiles/src directory to the home directory
 stow --verbose --target "${home_dir}" src
 
+# Render templates/ (private values from GitHub variables) into the home directory
+scripts/render-templates.sh "${home_dir}"
+
 # Claude Code config (CLAUDE.md, skills, handoff notes) is version controlled in its own repo; clone
 # it if needed (gh is authenticated by now: it cloned this repo), then symlink it in. A failed clone
 # only skips this step.
