@@ -43,19 +43,7 @@ stow --verbose --target "${home_dir}" src
 # Render templates/ (private values from GitHub variables) into the home directory
 scripts/render-templates.sh "${home_dir}"
 
-# Claude Code config (CLAUDE.md, skills, handoff notes) is version controlled in its own repo; clone
-# it if needed (gh is authenticated by now: it cloned this repo), then symlink it in. A failed clone
-# only skips this step.
+# Claude Code config (devcontainers only)
 if [ "${in_devcontainer}" = "true" ]; then
-  claude_repo="${CLAUDE_REPO:-/workspace/claude}"
-  claude_gh_repo="${CLAUDE_GH_REPO:-ajbw/vigilant-fortnight}"
-  if [ ! -e "${claude_repo}" ]; then
-    gh repo clone "${claude_gh_repo}" "${claude_repo}" \
-      || echo "failed to clone ${claude_gh_repo} to ${claude_repo}"
-  fi
-  if [ -x "${claude_repo}/install.sh" ]; then
-    CLAUDE_CONFIG_DIR="${CLAUDE_CONFIG_DIR:-${home_dir}/.claude}" "${claude_repo}/install.sh"
-  else
-    echo "${claude_repo}/install.sh not found; skipping Claude Code config"
-  fi
+  scripts/setup-claude.sh "${home_dir}"
 fi
