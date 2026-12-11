@@ -2,11 +2,22 @@
 -- Default keymaps that are always set: https://github.com/LazyVim/LazyVim/blob/main/lua/lazyvim/config/keymaps.lua
 -- Add any additional keymaps here
 
+-- The first tab, and its label: the branch checked out in nvim's startup cwd, or "main" outside
+-- a git repo. Captured now so later checkouts/worktree switches don't change it.
+local first_tab = vim.api.nvim_list_tabpages()[1]
+local first_tab_name = vim.fn.systemlist({ "git", "-C", vim.fn.getcwd(-1, -1), "branch", "--show-current" })[1]
+if vim.v.shell_error ~= 0 or not first_tab_name or first_tab_name == "" then
+  first_tab_name = "main"
+end
+
 -- Go to the tab whose cwd is `dir` (e.g. a git worktree), else open a new tab with that cwd.
--- The tab is labelled (bufferline) with the directory name.
+-- The tab is labelled (bufferline) with the directory name; the first tab gets `first_tab_name`.
 local function goto_dir_tab(dir)
   if not dir or dir == "" then
     return
+  end
+  if vim.api.nvim_tabpage_is_valid(first_tab) and not pcall(vim.api.nvim_tabpage_get_var, first_tab, "name") then
+    vim.api.nvim_tabpage_set_var(first_tab, "name", first_tab_name)
   end
   local name = vim.fn.fnamemodify(dir, ":t")
   for _, tab in ipairs(vim.api.nvim_list_tabpages()) do
