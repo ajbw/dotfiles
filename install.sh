@@ -16,29 +16,29 @@ fi
 
 cd ${dotfiles_dir}
 
-# Move existing files that would conflict with the stow out of the way: symlinks are removed, other
-# files are moved aside to <file>.bak.<timestamp>. Files already stowed (resolving to the source in
-# src/, possibly via a folded directory symlink) are left alone.
-move_aside() { # move_aside <source> <target>
-  if [ "$(realpath -q "$2")" = "$(realpath "$1")" ]; then
-    return
-  elif [ -L "$2" ]; then
-    echo "removed existing symlink $2 -> $(readlink "$2")"
-    rm "$2"
-  elif [ -e "$2" ]; then
-    mv "$2" "$2.bak.$(date +%Y%m%d%H%M%S)"
-    echo "moved existing $2 aside"
-  fi
-}
-
+# Link files from the dotfiles/src directory to the home directory. In devcontainers, existing files
+# that conflict are replaced: stow --adopt moves each one into src/ (in place of the repo's version)
+# and links it, then a hard reset discards the adopted contents, restoring the repo's versions.
+# --adopt doesn't handle symlinks, so ones pointing elsewhere are removed first.
 if [ "${in_devcontainer}" = "true" ]; then
-  find src -type f -print0 | while IFS= read -r -d '' file; do
-    move_aside "${file}" "${home_dir}/${file#src/}"
-  done
-fi
+  if [ -n "$(git status --porcelain --untracked-files=no)" ]; then
+    echo "dotfiles repo has uncommitted changes"
+    exit 1
+  fi
 
-# Link files from the dotfiles/src directory to the home directory
-stow --verbose --target "${home_dir}" src
+  find src -type f -print0 | while IFS= read -r -d '' file; do
+    target="${home_dir}/${file#src/}"
+    if [ -L "${target}" ] && [ "$(realpath -q "${target}")" != "$(realpath "${file}")" ]; then
+      echo "removing existing symlink ${target} -> $(readlink "${target}")"
+      rm "${target}"
+    fi
+  done
+
+  stow --adopt --verbose --target "${home_dir}" src
+  git reset --quiet --hard
+else
+  stow --verbose --target "${home_dir}" src
+fi
 
 # Render templates/ (private values from GitHub variables) into the home directory
 scripts/render-templates.sh "${home_dir}"
