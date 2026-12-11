@@ -25,6 +25,6 @@ replaced by this repo's GitHub Actions variable `NAME` (needs `gh` logged in). T
 add one used by a new placeholder:
 
 ```
-gh variable set NAME -R ajbw/dotfiles --body 'value'
+gh variable set NAME --body 'value'
 ./install.sh
 ```
