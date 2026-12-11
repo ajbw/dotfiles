@@ -22,23 +22,20 @@ cd ${dotfiles_dir}
 # --adopt doesn't handle symlinks, so ones pointing elsewhere are removed first.
 if [ "${in_devcontainer}" = "true" ]; then
   if [ -n "$(git status --porcelain --untracked-files=no)" ]; then
-    echo "dotfiles repo has uncommitted changes, which the reset after stow --adopt would discard;"
-    echo "commit or stash them first"
+    echo "dotfiles repo has uncommitted changes"
     exit 1
   fi
+
   find src -type f -print0 | while IFS= read -r -d '' file; do
     target="${home_dir}/${file#src/}"
     if [ -L "${target}" ] && [ "$(realpath -q "${target}")" != "$(realpath "${file}")" ]; then
-      echo "removed existing symlink ${target} -> $(readlink "${target}")"
+      echo "removing existing symlink ${target} -> $(readlink "${target}")"
       rm "${target}"
     fi
   done
+
   stow --adopt --verbose --target "${home_dir}" src
-  if [ -n "$(git status --porcelain --untracked-files=no)" ]; then
-    echo "replacing existing files in ${home_dir}:"
-    git status --short --untracked-files=no
-    git reset --quiet --hard
-  fi
+  git reset --quiet --hard
 else
   stow --verbose --target "${home_dir}" src
 fi
