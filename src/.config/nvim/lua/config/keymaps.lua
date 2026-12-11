@@ -2,23 +2,97 @@
 -- Default keymaps that are always set: https://github.com/LazyVim/LazyVim/blob/main/lua/lazyvim/config/keymaps.lua
 -- Add any additional keymaps here
 
+-- Positions of the terminal splits (Snacks terminals: shell, lazygit, Claude Code) shown in `tab`.
+local function term_split_positions(tab)
+  local ret = {}
+  for _, t in ipairs(Snacks.terminal.list()) do
+    if t:valid() and vim.api.nvim_win_get_tabpage(t.win) == tab and vim.api.nvim_win_get_config(t.win).relative == "" then
+      ret[t.opts.position or "bottom"] = true
+    end
+  end
+  return ret
+end
+
+-- Run `switch` (which changes tab), bringing the current tab's terminal splits (shell terminal,
+-- lazygit, Claude Code) along to the new tab, at the same sizes and with focus kept. A split stays
+-- behind if the new tab already has a terminal split on that side. Floats aren't moved.
+local function with_term_splits(switch)
+  local from_tab, from_win = vim.api.nvim_get_current_tabpage(), vim.api.nvim_get_current_win()
+  local splits = {}
+  for _, t in ipairs(Snacks.terminal.list()) do
+    if t:valid() and t:on_current_tab() and vim.api.nvim_win_get_config(t.win).relative == "" then
+      splits[#splits + 1] = {
+        term = t,
+        nr = vim.fn.win_id2win(t.win),
+        width = vim.api.nvim_win_get_width(t.win),
+        height = vim.api.nvim_win_get_height(t.win),
+        focused = t.win == from_win,
+      }
+    end
+  end
+  table.sort(splits, function(a, b)
+    return a.nr < b.nr -- show them again in layout order
+  end)
+
+  switch()
+  local tab = vim.api.nvim_get_current_tabpage()
+  if tab == from_tab or #splits == 0 then
+    return
+  end
+  local taken, win, focus = term_split_positions(tab), vim.api.nvim_get_current_win(), nil
+  vim.api.nvim_set_current_tabpage(from_tab)
+  local moving = {}
+  for _, s in ipairs(splits) do
+    if not taken[s.term.opts.position or "bottom"] then
+      s.term:hide()
+      if not s.term:win_valid() then -- not hidden if it was the tab's last window
+        moving[#moving + 1] = s
+      end
+    end
+  end
+  vim.api.nvim_set_current_tabpage(tab)
+  for _, s in ipairs(moving) do
+    s.term:show()
+  end
+  for _, s in ipairs(moving) do
+    if s.term:win_valid() then
+      local pos = s.term.opts.position
+      if pos == "left" or pos == "right" then
+        vim.api.nvim_win_set_width(s.term.win, s.width)
+      else
+        vim.api.nvim_win_set_height(s.term.win, s.height)
+      end
+      focus = s.focused and s.term.win or focus
+    end
+  end
+  focus = focus or win
+  if vim.api.nvim_win_is_valid(focus) then
+    vim.api.nvim_set_current_win(focus)
+    if vim.bo[vim.api.nvim_win_get_buf(focus)].buftype ~= "terminal" then
+      vim.cmd.stopinsert() -- cancel the terminal-mode entry queued by showing a terminal
+    end
+  end
+end
+
 -- Go to the tab whose cwd is `dir` (e.g. a git worktree), else open a new tab with that cwd.
--- The tab is labelled (bufferline) with the directory name.
+-- The tab is labelled (bufferline) with the directory name. Terminal splits come along (see above).
 local function goto_dir_tab(dir)
   if not dir or dir == "" then
     return
   end
   local name = vim.fn.fnamemodify(dir, ":t")
-  for _, tab in ipairs(vim.api.nvim_list_tabpages()) do
-    if vim.fn.getcwd(-1, vim.api.nvim_tabpage_get_number(tab)) == dir then
-      vim.api.nvim_set_current_tabpage(tab)
-      vim.t.name = vim.t.name or name
-      return
+  with_term_splits(function()
+    for _, tab in ipairs(vim.api.nvim_list_tabpages()) do
+      if vim.fn.getcwd(-1, vim.api.nvim_tabpage_get_number(tab)) == dir then
+        vim.api.nvim_set_current_tabpage(tab)
+        vim.t.name = vim.t.name or name
+        return
+      end
     end
-  end
-  vim.cmd.tabnew()
-  vim.cmd.tcd(vim.fn.fnameescape(dir))
-  vim.t.name = name
+    vim.cmd.tabnew()
+    vim.cmd.tcd(vim.fn.fnameescape(dir))
+    vim.t.name = name
+  end)
 end
 
 -- Snacks.lazygit, but if lazygit switched repo/worktree before quitting, go to (or open) the tab
@@ -74,8 +148,11 @@ local function lazygit(opts)
   return open_lazygit(vim.tbl_deep_extend("force", opts or {}, {
     win = {
       height = height,
-      on_close = function()
+      on_close = function(self)
         vim.schedule(function()
+          if self:buf_valid() then
+            return -- only hidden (e.g. moved to another tab by goto_dir_tab), not quit
+          end
           term:show()
           if term:win_valid() then
             vim.api.nvim_win_set_height(term.win, height)
