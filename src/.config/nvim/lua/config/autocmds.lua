@@ -9,6 +9,7 @@
 
 -- Hard wrap: set textwidth from project config.
 -- Precedence: .editorconfig max_line_length > nearest formatter config > 100.
+-- Markdown isn't wrapped while typing (only by gq).
 
 local default_width = 100
 
@@ -103,6 +104,11 @@ vim.api.nvim_create_autocmd("FileType", {
       end
       if vim.b[ev.buf].hard_wrap == false then
         return -- opted out (e.g. gh PR bodies, see gh/config.yml)
+      end
+      if ev.match == "markdown" then
+        -- no auto-wrap while typing (one sentence per line, soft-wrapped); textwidth is still set
+        -- below, for gq. Removed here, after the ftplugin (and LazyVim) add "t".
+        vim.bo[ev.buf].formatoptions = vim.bo[ev.buf].formatoptions:gsub("t", "")
       end
       local ec = vim.b[ev.buf].editorconfig
       if ec and ec.max_line_length then
