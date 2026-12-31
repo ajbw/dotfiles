@@ -5,6 +5,11 @@
 vim.g.autoformat = false
 vim.opt.title = true
 
+-- Soft-wrapped lines (display only) keep their indent; in lists ('formatlistpat'), they line up
+-- with the text after the marker.
+vim.opt.breakindent = true
+vim.opt.breakindentopt = "list:-1"
+
 -- Child processes (lazygit, :terminal, gh) need ~/bin (nvim-split-wait, gh-editor, pbcopy) even
 -- when nvim wasn't started from a login shell (e.g. in a devcontainer)
 local bin = vim.fn.expand("~/bin")
